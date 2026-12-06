@@ -36,9 +36,15 @@
   .tool.lock .p { color: #cfc6ee; }
   #toast { position: fixed; left: 50%; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 112px); transform: translateX(-50%); padding: 7px 11px; font-size: 13px; line-height: 1.35; opacity: 0; transition: opacity .25s; pointer-events: none; width: max-content; max-width: min(92vw, 460px); text-align: center; }
   #toast.show { opacity: 1; }
-  #intro { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(10, 8, 30, .45); }
-  #intro[hidden] { display: none; }
-  #intro .panel { max-width: 370px; margin: 16px; padding: 18px 18px 16px; font-size: 13.5px; line-height: 1.55; }
+  .overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(10, 8, 30, .45); }
+  .overlay[hidden] { display: none; }
+  .overlay .panel { max-width: 370px; margin: 16px; padding: 18px 18px 16px; font-size: 13.5px; line-height: 1.55; }
+  #konfirm h1 { margin: 0 0 6px; font-size: 18px; color: #ffe27a; }
+  #konfirm p { margin: 0 0 14px; opacity: .85; }
+  #konfirm .row { display: flex; gap: 8px; }
+  #konfirm button { flex: 1; font: inherit; font-weight: 700; font-size: 14px; padding: 10px; cursor: pointer; border: 2px solid #2a1d3f; }
+  #k-ya { background: #ff8fa3; color: #2a1d3f; box-shadow: 0 0 0 2px #ff8fa3; }
+  #k-batal { background: rgba(255,255,255,.08); color: #efe6ff; box-shadow: 0 0 0 2px #efe6ff; }
   #intro h1 { margin: 0 0 4px; font-size: 22px; color: #ffe27a; letter-spacing: 1px; }
   #intro p { margin: 0 0 6px; opacity: .85; }
   #intro ul { padding-left: 18px; margin: 8px 0 14px; }
@@ -65,7 +71,7 @@
 <div id="toolbar" class="panel"></div>
 <div id="toast" class="panel"></div>
 
-<div id="intro" hidden>
+<div id="intro" class="overlay" hidden>
   <div class="panel">
     <h1>Pulau Langit</h1>
     <p>Bangun kota sihir di atas lautan awan, tempat paus-paus terbang lewat.</p>
@@ -75,6 +81,17 @@
       <li>Geser layar untuk melihat-lihat, tombol ☾ untuk malam.</li>
     </ul>
     <button id="b-mulai" type="button">Mulai</button>
+  </div>
+</div>
+
+<div id="konfirm" class="overlay" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="k-judul">
+    <h1 id="k-judul">Mulai ulang pulau?</h1>
+    <p>Semua bangunan dan kristal akan hilang, pulau kembali seperti awal.</p>
+    <div class="row">
+      <button id="k-batal" type="button">Batal</button>
+      <button id="k-ya" type="button">Ulang</button>
+    </div>
   </div>
 </div>
 
@@ -899,13 +916,16 @@ cv.addEventListener('wheel', e => { e.preventDefault(); setZoom(e.deltaY < 0 ? 1
 $('b-plus').onclick = () => setZoom(1);
 $('b-minus').onclick = () => setZoom(-1);
 $('b-waktu').onclick = () => { skipTo = skyAt(S.tod).dark > 0.4 ? 1.1 : 0.66; };
-$('b-ulang').onclick = () => {
-  if (!confirm('Mulai ulang pulau dari awal? Semua bangunan akan hilang.')) return;
+$('b-ulang').onclick = () => { $('konfirm').hidden = false; $('k-batal').focus(); };
+$('k-batal').onclick = () => { $('konfirm').hidden = true; };
+$('konfirm').addEventListener('pointerdown', e => { if (e.target.id === 'konfirm') $('konfirm').hidden = true; });
+$('k-ya').onclick = () => {
+  $('konfirm').hidden = true;
   newGame(); S.seen = true; whales.length = 0; walkers.length = 0; mapChanged(); camX = 0; camY = 150; syncWhales(); toast('Pulau baru siap dibangun.');
 };
 window.addEventListener('resize', resize);
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
-window.addEventListener('keydown', e => { if (e.key === 'Escape') selectTool(null); });
+window.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('konfirm').hidden) $('konfirm').hidden = true; else selectTool(null); } });
 
 // ---------------------------------------------------------------------
 // Pembaruan tiap bingkai
