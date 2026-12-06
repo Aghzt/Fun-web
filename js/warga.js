@@ -408,7 +408,7 @@ function drawKotaLangit(W, ox, oy, glows, fx) {
   if (!HOLO) HOLO = [SPR.whaleR, SPR.whaleL].map(set => set.map(s => tinted(s, 'rgba(127,245,255,0.6)')));
   const dir = Math.cos(T * 0.25) >= 0 ? 0 : 1, hs = HOLO[dir][Math.floor(T * 2.5) % 4], k = 0.5;
   const hx = Math.round(fx0 + Math.sin(T * 0.25) * 10), hy = Math.round(fy0 - 54 + Math.sin(T * 1.2) * 3);
-  W.globalAlpha = 0.62 + 0.12 * Math.sin(T * 9) * (Math.random() < 0.06 ? 3 : 1);
+  W.globalAlpha = 0.5 + 0.1 * Math.sin(T * 9) * (Math.random() < 0.06 ? 3 : 1);
   W.drawImage(hs.c, hx - hs.ox * k, hy - hs.oy * k, hs.c.width * k, hs.c.height * k);
   W.globalAlpha = 0.25; W.fillStyle = KT.nc;
   for (let i = 0; i < 9; i++) W.fillRect(Math.round(fx0 - 4 + i), Math.round(fy0 - 18 - i * 3.5), 1, 2);
