@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c143a">
+<title>Pulau Langit</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0b26; color: #fff;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  #game { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; image-rendering: pixelated; }
+  .panel { background: rgba(28, 20, 58, 0.88); border: 2px solid #efe6ff; box-shadow: 0 0 0 2px #2a1d3f, 3px 3px 0 2px rgba(0, 0, 0, .25); }
+  #hud { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 10px; display: flex; gap: 8px; flex-wrap: wrap; pointer-events: none; max-width: calc(100vw - 72px); }
+  .stat { display: flex; align-items: center; gap: 6px; padding: 4px 9px 4px 7px; font-weight: 700; font-size: 15px; }
+  .stat img { width: 18px; height: 22px; object-fit: contain; image-rendering: pixelated; }
+  .stat small { font-weight: 400; opacity: .75; font-size: 11px; }
+  #mission { position: fixed; top: calc(max(10px, env(safe-area-inset-top)) + 44px); left: 10px; width: min(330px, calc(100vw - 72px)); padding: 6px 9px 7px; font-size: 12.5px; line-height: 1.35; pointer-events: none; }
+  #mission .lbl { color: #ffe27a; font-weight: 700; }
+  #mission .rw { color: #7ff5ff; }
+  .bar { height: 5px; background: #2a1d3f; margin-top: 5px; }
+  .bar i { display: block; height: 100%; width: 0; background: #7ff5ff; transition: width .3s; }
+  #side { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .btn { font: inherit; color: #fff; cursor: pointer; width: 40px; height: 40px; font-size: 18px; font-weight: 700; padding: 0; line-height: 1; }
+  .btn:active, .tool:active { transform: translate(1px, 1px); }
+  #toolbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(10px, env(safe-area-inset-bottom)); display: flex; gap: 4px; padding: 5px; max-width: calc(100vw - 16px); overflow-x: auto; scrollbar-width: none; }
+  #toolbar::-webkit-scrollbar { display: none; }
+  .tool { flex: 0 0 auto; width: 64px; padding: 4px 2px 5px; background: rgba(255, 255, 255, 0.05); border: 2px solid transparent; color: #fff; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative; }
+  .tool img { width: 42px; height: 42px; object-fit: contain; image-rendering: pixelated; }
+  .tool .n { font-size: 10px; line-height: 1.15; text-align: center; min-height: 23px; display: flex; align-items: center; }
+  .tool .p { font-size: 11px; color: #7ff5ff; font-weight: 700; }
+  .tool.on { border-color: #ffe27a; background: rgba(255, 226, 122, 0.16); }
+  .tool.poor .p { color: #ff8a9a; }
+  .tool.lock { opacity: .42; }
+  .tool.lock .p { color: #cfc6ee; }
+  #toast { position: fixed; left: 50%; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 112px); transform: translateX(-50%); padding: 7px 11px; font-size: 13px; line-height: 1.35; opacity: 0; transition: opacity .25s; pointer-events: none; width: max-content; max-width: min(92vw, 460px); text-align: center; }
+  #toast.show { opacity: 1; }
+  #intro { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(10, 8, 30, .45); }
+  #intro[hidden] { display: none; }
+  #intro .panel { max-width: 370px; margin: 16px; padding: 18px 18px 16px; font-size: 13.5px; line-height: 1.55; }
+  #intro h1 { margin: 0 0 4px; font-size: 22px; color: #ffe27a; letter-spacing: 1px; }
+  #intro p { margin: 0 0 6px; opacity: .85; }
+  #intro ul { padding-left: 18px; margin: 8px 0 14px; }
+  #intro button { font: inherit; font-weight: 700; font-size: 15px; width: 100%; padding: 10px; background: #ffe27a; color: #2a1d3f; border: 2px solid #2a1d3f; box-shadow: 0 0 0 2px #ffe27a; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Pulau Langit"></canvas>
+
+<div id="hud">
+  <div class="stat panel" title="Kristal"><img id="ic-kristal" alt=""><span id="kristal">0</span><small id="rate"></small></div>
+  <div class="stat panel" title="Warga"><img id="ic-warga" alt=""><span id="warga">0</span></div>
+  <div class="stat panel" title="Kebahagiaan warga"><img id="ic-hati" alt=""><span id="bahagia">-</span></div>
+</div>
+<div id="mission" class="panel"></div>
+
+<div id="side">
+  <button class="btn panel" id="b-waktu" title="Lompat ke malam / siang">☾</button>
+  <button class="btn panel" id="b-plus" title="Perbesar">+</button>
+  <button class="btn panel" id="b-minus" title="Perkecil">−</button>
+  <button class="btn panel" id="b-ulang" title="Mulai ulang pulau">↺</button>
+</div>
+
+<div id="toolbar" class="panel"></div>
+<div id="toast" class="panel"></div>
+
+<div id="intro" hidden>
+  <div class="panel">
+    <h1>Pulau Langit</h1>
+    <p>Bangun kota sihir di atas lautan awan, tempat paus-paus terbang lewat.</p>
+    <ul>
+      <li>Pilih bangunan di bawah, lalu ketuk pulau.</li>
+      <li>Ketuk <b>paus yang berkilau</b> untuk dapat kristal.</li>
+      <li>Geser layar untuk melihat-lihat, tombol ☾ untuk malam.</li>
+    </ul>
+    <button id="b-mulai" type="button">Mulai</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+// =====================================================================
+// PULAU LANGIT — kota sihir di atas awan.
+// Semua gambar pixel art dibuat langsung di kode (tanpa file gambar).
+// =====================================================================
+
+// ---------------------------------------------------------------------
+// Palet
+// ---------------------------------------------------------------------
+const C = {
+  ol: '#2a1d3f',
+  g1: '#c6f59a', g2: '#8fe08a', g3: '#5fc271', g4: '#3e9d63',
+  d1: '#b8806a', d2: '#8d5a4d', d3: '#643c45',
+  r1: '#a493cf', r2: '#7c6aae', r3: '#574a8a', r4: '#3a3166',
+  k1: '#e2fdff', k2: '#7ff5ff', k3: '#3fb6f0', k4: '#2a6fc0',
+  kp1: '#ffd9f4', kp2: '#ff9fe0', kp3: '#d45fb8',
+  w1: '#fff6e3', w2: '#f0d4ad', w3: '#c99f7a',
+  wd1: '#c98a5c', wd2: '#94583e', wd3: '#653a2e',
+  s1: '#efeaff', s2: '#c3bbe8', s3: '#9188c4', s4: '#675e9e',
+  v1: '#9c7bff', v2: '#7350e0', v3: '#4e33a8',
+  y1: '#fff3b0', y2: '#ffe27a', y3: '#f5b340',
+  wa1: '#d4f6ff', wa2: '#82d8ff', wa3: '#3e9fe6', wa4: '#2a6bb8',
+  t1: '#b9fff0', t2: '#6ff0d0', t3: '#33bfa4', t4: '#1f8a7e',
+  p1: '#ffd6ef', p2: '#ff9fd2', p3: '#e066a8', p4: '#a8457f',
+  m1: '#ffffff', m2: '#ffe0f4', m3: '#cdb8ff',
+  cap: [['#ff9fb4', '#f05a7e', '#b8365d'], ['#c4acff', '#8a66f0', '#5d3fb8'], ['#8ff0e0', '#3cc4b4', '#238a86']],
+  wh1: '#8fb0ff', wh2: '#6283e0', wh3: '#4459b0', wb1: '#fdf0ff', wb2: '#e3c8f2', wb3: '#b896d8',
+};
+
+// ---------------------------------------------------------------------
+// Utilitas
+// ---------------------------------------------------------------------
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+function hash(a, b) {
+  let x = Math.imul((a + 0x9e3779b9) | 0, 0x85ebca6b) ^ Math.imul((b + 0x7f4a7c15) | 0, 0xc2b2ae35);
+  x ^= x >>> 15; x = Math.imul(x, 0x2c1b3c6d); x ^= x >>> 12; x = Math.imul(x, 0x297a2d39); x ^= x >>> 15;
+  return (x >>> 0) / 4294967296;
+}
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const hexRgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+const rgbHex = (r, g, b) => '#' + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1);
+const mixHex = (a, b, t) => { const A = hexRgb(a), B = hexRgb(b); return rgbHex(...A.map((v, i) => Math.round(v + (B[i] - v) * t))); };
+const fmt = n => Math.floor(n).toLocaleString('id-ID');
+function mk(w, h) {
+  const c = document.createElement('canvas'); c.width = Math.max(1, w); c.height = Math.max(1, h);
+  const g = c.getContext('2d'); g.imageSmoothingEnabled = false; return { c, g };
+}
+
+// ---------------------------------------------------------------------
+// Alat gambar pixel
+// ---------------------------------------------------------------------
+function px(g, x, y, col) { g.fillStyle = col; g.fillRect(x, y, 1, 1); }
+function rect(g, x, y, w, h, col) { g.fillStyle = col; g.fillRect(x, y, w, h); }
+function vline(g, x, y0, y1, col) { if (y1 >= y0) { g.fillStyle = col; g.fillRect(x, y0, 1, y1 - y0 + 1); } }
+function disc(g, cx, cy, r, col) {
+  const R = Math.ceil(r);
+  for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) if (x * x + y * y <= r * r) px(g, cx + x, cy + y, col);
+}
+// Belah ketupat isometrik 2:1. Pusat (cx, cy), setengah lebar hw (genap).
+// Mengisi kolom x = cx-hw .. cx+hw-1 dan baris cy-hw/2 .. cy+hw/2-1.
+function diamond(g, cx, cy, hw, col, fn) {
+  const hh = hw / 2;
+  for (let i = 0; i < hw * 2; i++) {
+    const d = i < hw ? hw - 1 - i : i - hw, x = cx - hw + i;
+    const y0 = cy - hh + (d >> 1), y1 = cy + hh - 1 - (d >> 1);
+    if (fn) fn(x, y0, y1, i, d); else vline(g, x, y0, y1, col);
+  }
+}
+// Kotak isometrik dengan tinggi H.
+function isoBox(g, cx, cy, hw, H, top, left, right) {
+  const hh = hw / 2;
+  for (let i = 0; i < hw * 2; i++) {
+    const d = i < hw ? hw - 1 - i : i - hw, yb = cy + hh - 1 - (d >> 1);
+    vline(g, cx - hw + i, yb - H + 1, yb, i < hw ? left : right);
+  }
+  diamond(g, cx, cy - H, hw, top);
+}
+const pick3 = (u, a, b, c, lo = -0.45, hi = 0.3) => u < lo ? a : u < hi ? b : c;
+// Garis tepi gelap otomatis di sekeliling bentuk (ciri khas pixel art).
+function outline(c, col = C.ol) {
+  const g = c.getContext('2d'), w = c.width, h = c.height, img = g.getImageData(0, 0, w, h), d = img.data;
+  const solid = i => d[i * 4 + 3] > 40, out = [];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x; if (solid(i)) continue;
+    if ((x > 0 && solid(i - 1)) || (x < w - 1 && solid(i + 1)) || (y > 0 && solid(i - w)) || (y < h - 1 && solid(i + w))) out.push(i);
+  }
+  const [r, gg, b] = hexRgb(col);
+  for (const i of out) { d[i * 4] = r; d[i * 4 + 1] = gg; d[i * 4 + 2] = b; d[i * 4 + 3] = 255; }
+  g.putImageData(img, 0, 0);
+}
+// Sprite = kanvas kecil + titik jangkar (ox, oy) di pusat petak + daftar titik cahaya.
+function sprite(w, h, ox, oy, draw, opt = {}) {
+  const { c, g } = mk(w, h), glows = [], extra = {};
+  draw(g, ox, oy, glows, extra);
+  if (opt.outline !== false) outline(c);
+  return { c, ox, oy, glows, ...extra };
+}
+function flipSprite(s) {
+  const { c, g } = mk(s.c.width, s.c.height);
+  g.translate(s.c.width, 0); g.scale(-1, 1); g.drawImage(s.c, 0, 0);
+  return { c, ox: s.c.width - s.ox, oy: s.oy, glows: s.glows.map(q => ({ ...q, x: -q.x })) };
+}
+
+// ---------------------------------------------------------------------
+// Sprite: tanah
+// ---------------------------------------------------------------------
+function makeTop(v) {
+  return sprite(34, 18, 17, 9, (g, cx, cy) => {
+    diamond(g, cx, cy, 16, null, (x, y0, y1, i) => {
+      for (let y = y0; y <= y1; y++) {
+        const h = hash(x * 7 + v * 131, y * 13 + v);
+        let col = C.g2;
+        if (y === y0 && i < 16) col = C.g1;
+        else if (h > 0.94) col = C.g3; else if (h < 0.04) col = C.g1;
+        px(g, x, y, col);
+      }
+    });
+    const at = (u, w) => [Math.round(cx + (u - w) * 16), Math.round(cy - 8 + (u + w) * 8)];
+    for (let k = 0; k < 4; k++) {
+      const [x, y] = at(0.2 + 0.6 * hash(v * 9 + k, 1), 0.2 + 0.6 * hash(v * 9 + k, 2));
+      if (hash(v, k) > 0.4) { px(g, x, y, C.g3); px(g, x - 1, y - 1, C.g3); px(g, x + 1, y - 1, C.g3); }
+      else px(g, x, y, [C.m1, C.p2, C.y2, C.m3][(v + k) % 4]);
+    }
+  }, { outline: false });
+}
+// Sisi pulau yang terlihat (kiri-depan 'L' atau kanan-depan 'R') + batu menggantung kecil.
+function makeEdge(side, v) {
+  return sprite(34, 34, 17, 9, (g, cx, cy) => {
+    const spikes = [0, 1, 2].map(k => ({ c: 1 + 14 * hash(v * 5 + k, side === 'L' ? 3 : 4), h: 3 + 7 * hash(v * 5 + k, 9), w: 2 + 3 * hash(k, v + 11) }));
+    for (let i = 0; i < 16; i++) {
+      const x = side === 'L' ? cx - 16 + i : cx + i;
+      const yb = side === 'L' ? cy + 7 - ((15 - i) >> 1) : cy + 7 - (i >> 1);
+      const R = side === 'R';
+      px(g, x, yb + 1, R ? C.g4 : C.g3);
+      px(g, x, yb + 2, hash(x + v * 17, 3) > 0.45 ? C.g4 : (R ? C.d2 : C.d1));
+      for (let y = yb + 3; y <= yb + 7; y++) {
+        const deep = y > yb + 4 || (y === yb + 4 && ((x + y) & 1));
+        let col = R ? (deep ? C.d3 : C.d2) : (deep ? C.d2 : C.d1);
+        if (hash(x * 3 + v, y) > 0.93) col = R ? C.r3 : C.r2;
+        px(g, x, y, col);
+      }
+      let L = 0;
+      for (const s of spikes) L = Math.max(L, Math.round(s.h * (1 - Math.abs(i - s.c) / s.w)));
+      for (let y = yb + 8; y < yb + 8 + L; y++) px(g, x, y, y === yb + 7 + L ? C.r4 : (R ? C.r3 : C.r2));
+    }
+  }, { outline: false });
+}
+
+// ---------------------------------------------------------------------
+// Sprite: bangunan
+// ---------------------------------------------------------------------
+function makeRumah(v) {
+  const cap = C.cap[v];
+  return sprite(36, 44, 18, 37, (g, cx, cy, glows) => {
+    for (let dx = -7; dx < 7; dx++) { // badan jamur
+      const u = (dx + 0.5) / 7, k = Math.sqrt(1 - u * u), yb = Math.round(cy + 3.5 * k) - 1;
+      vline(g, cx + dx, cy - 12, yb, pick3(u, C.w1, C.w2, C.w3));
+      if (hash(dx, v) > 0.7) px(g, cx + dx, cy - 6 - Math.round(hash(v, dx) * 4), C.w3);
+    }
+    for (let dx = -5; dx <= -2; dx++) { // pintu melengkung
+      const u = (dx + 0.5) / 7, yb = Math.round(cy + 3.5 * Math.sqrt(1 - u * u)) - 1;
+      vline(g, cx + dx, yb - 6 + (dx === -5 || dx === -2 ? 1 : 0), yb, dx === -5 ? C.wd3 : C.wd2);
+    }
+    px(g, cx - 3, cy - 1, C.y2);
+    rect(g, cx + 2, cy - 8, 3, 3, C.k3); px(g, cx + 2, cy - 8, C.k1); // jendela
+    glows.push({ x: 3, y: -7, r: 7, col: 'rgba(255,205,120,0.85)', core: C.y1 });
+    const ccy = cy - 14;
+    for (let dx = -12; dx < 12; dx++) { // topi jamur
+      const u = (dx + 0.5) / 12, k = Math.sqrt(1 - u * u);
+      const yt = Math.round(ccy - 10 * k), yb = Math.round(ccy + 3 * k);
+      for (let y = yt; y <= yb; y++) {
+        let col = pick3(u, cap[0], cap[1], cap[2], -0.55, 0.45);
+        if (y >= yb - 1) col = cap[2];
+        else if (y <= yt + 1 && u > -0.75 && u < 0.05) col = cap[0];
+        px(g, cx + dx, y, col);
+      }
+    }
+    for (const [sx, sy, r] of [[-6, -5, 1.6], [1, -8, 2.1], [7, -4, 1.4], [-1, -2, 1.1], [-9, -1, 1]]) disc(g, cx + sx, ccy + sy, r, C.m1);
+    px(g, cx + 10, ccy + 3, C.wd3); px(g, cx + 10, ccy + 4, C.y2); px(g, cx + 10, ccy + 5, C.y3); // lentera
+    glows.push({ x: 10, y: ccy + 4 - cy, r: 6, col: 'rgba(255,200,110,0.9)', core: C.y1 });
+  });
+}
+function makePohon(v) {
+  const L = v ? [C.p1, C.p2, C.p3, C.p4] : [C.t1, C.t2, C.t3, C.t4];
+  return sprite(36, 46, 18, 40, (g, cx, cy, glows, ex) => {
+    vline(g, cx - 1, cy - 14, cy, C.wd1); vline(g, cx, cy - 14, cy + 1, C.wd2); vline(g, cx + 1, cy - 12, cy, C.wd3);
+    px(g, cx - 2, cy, C.wd2); px(g, cx + 2, cy, C.wd3); px(g, cx - 2, cy - 10, C.wd2); px(g, cx - 3, cy - 11, C.wd2);
+    const circles = [[0, -24, 9.5], [-6, -18, 6.5], [6, -18, 6.5], [0, -15, 6]];
+    for (let y = cy - 36; y <= cy - 8; y++) for (let x = cx - 14; x <= cx + 14; x++) {
+      const dx = x - cx, dy = y - cy;
+      if (!circles.some(([a, b, r]) => (dx - a) ** 2 + (dy - b) ** 2 <= r * r)) continue;
+      const s = dx * 0.55 + (dy + 22) * 0.75 + (hash(x, y) - 0.5) * 2.5 + (((x + y) & 1) ? 0.8 : -0.8);
+      px(g, x, y, s < -6 ? L[0] : s < 0.5 ? L[1] : s < 6 ? L[2] : L[3]);
+    }
+    const fruit = v ? C.m1 : C.y2;
+    for (const [fx, fy] of [[-5, -25], [3, -29], [6, -20], [-7, -17], [1, -17], [-2, -31], [8, -15]]) {
+      px(g, cx + fx, cy + fy, fruit); px(g, cx + fx, cy + fy - 1, C.y1);
+      glows.push({ x: fx, y: fy, r: 5, col: v ? 'rgba(255,190,235,0.8)' : 'rgba(255,225,130,0.8)' });
+    }
+    ex.pink = !!v;
+  });
+}
+function makeKebun(v) {
+  return sprite(34, 22, 17, 12, (g, cx, cy, glows) => {
+    diamond(g, cx, cy, 12, null, (x, y0, y1) => { for (let y = y0; y <= y1; y++) px(g, x, y, ((y + (x >> 1)) % 3 === 0) ? C.d3 : C.d2); });
+    const cols = [[C.m1, C.m2], [C.m2, C.p2], [C.m3, C.m1]][v];
+    for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) {
+      const u = 0.2 + a * 0.3, w = 0.2 + b * 0.3;
+      const x = Math.round(cx + (u - w) * 12), y = Math.round(cy - 6 + (u + w) * 6), hg = 1 + ((a + b + v) % 2);
+      vline(g, x, y - hg, y, C.g4);
+      const fy = y - hg - 1, pc = cols[(a + b) % 2];
+      px(g, x, fy, C.y2); px(g, x - 1, fy, pc); px(g, x + 1, fy, pc); px(g, x, fy - 1, pc);
+      if ((a + b) % 2 === 0) glows.push({ x: x - cx, y: fy - cy, r: 5, col: 'rgba(225,215,255,0.75)', core: C.m1 });
+    }
+  });
+}
+function makeKolam() {
+  return sprite(34, 18, 17, 9, (g, cx, cy, glows, ex) => {
+    diamond(g, cx, cy, 16, null, (x, y0, y1) => { for (let y = y0; y <= y1; y++) px(g, x, y, hash(x >> 1, y) > 0.55 ? C.s2 : C.s3); });
+    diamond(g, cx, cy, 12, null, (x, y0, y1) => { for (let y = y0; y <= y1; y++) px(g, x, y, y < y0 + 2 ? C.wa3 : C.wa2); });
+    for (const [x, y] of [[-6, 1], [3, -1], [-1, 3], [5, 2]]) { px(g, cx + x, cy + y, C.wa1); px(g, cx + x + 1, cy + y, C.wa1); }
+    rect(g, cx + 5, cy - 1, 3, 2, C.g3); px(g, cx + 6, cy - 2, C.p2);
+    glows.push({ x: 0, y: 1, r: 13, col: 'rgba(120,220,255,0.45)' });
+    ex.stars = [[-5, 0], [2, -2], [-2, 3], [4, 3], [-8, 1]];
+  });
+}
+function makeJalan(v) {
+  return sprite(34, 18, 17, 9, (g, cx, cy) => {
+    diamond(g, cx, cy, 16, null, (x, y0, y1) => {
+      for (let y = y0; y <= y1; y++) {
+        const dx = x - cx, dy = y - (cy - 8), U = (dx / 16 + dy / 8) / 2, W = (dy / 8 - dx / 16) / 2;
+        const a = U * 4 + (Math.floor(W * 4) % 2) * 0.5, b = W * 4, fa = a - Math.floor(a), fb = b - Math.floor(b);
+        px(g, x, y, (fa < 0.13 || fb < 0.15) ? C.s4 : (hash(Math.floor(a) + v * 7, Math.floor(b)) > 0.5 ? C.s2 : C.s1));
+      }
+    });
+  }, { outline: false });
+}
+function makeMenara() {
+  return sprite(36, 76, 18, 69, (g, cx, cy, glows, ex) => {
+    const H = 30;
+    for (let dx = -8; dx < 8; dx++) {
+      const u = (dx + 0.5) / 8, k = Math.sqrt(1 - u * u), yb = Math.round(cy + 4 * k) - 1;
+      vline(g, cx + dx, cy - H, yb, pick3(u, C.s1, C.s2, C.s3, -0.5, 0.35));
+      for (const hh of [8, 16, 24]) px(g, cx + dx, yb - hh, u > 0.35 ? C.s4 : C.s3);
+      for (const hh of [4, 12, 20]) if ((dx + (hh >> 2)) % 4 === 0) px(g, cx + dx, yb - hh, C.s3);
+    }
+    for (let dx = -3; dx <= 0; dx++) {
+      const u = (dx + 0.5) / 8, yb = Math.round(cy + 4 * Math.sqrt(1 - u * u)) - 1;
+      vline(g, cx + dx, yb - 7 + (dx === -3 || dx === 0 ? 1 : 0), yb, dx === -3 ? C.wd3 : C.wd2);
+    }
+    for (const [wx, wy] of [[-5, -15], [2, -21], [-3, -27]]) {
+      rect(g, cx + wx, cy + wy, 2, 3, C.v3); px(g, cx + wx, cy + wy, C.k3);
+      glows.push({ x: wx + 1, y: wy + 1, r: 7, col: 'rgba(255,215,130,0.85)', core: C.y1 });
+    }
+    for (let dx = -10; dx < 10; dx++) {
+      const u = (dx + 0.5) / 10, y = Math.round(cy - H + 5 * Math.sqrt(1 - u * u));
+      px(g, cx + dx, y, C.wd2); px(g, cx + dx, y - 1, C.wd1);
+    }
+    const base = cy - H - 1, tip = base - 24, rr = 11;
+    for (let dx = -rr; dx < rr; dx++) {
+      const u = (dx + 0.5) / rr, k = Math.sqrt(1 - u * u);
+      const yt = Math.round(tip + 24 * Math.abs(u)), yb = Math.round(base + 4 * k);
+      for (let y = yt; y <= yb; y++) {
+        let col = pick3(u, C.v1, C.v2, C.v3, -0.35, 0.3);
+        if (y >= yb - 1) col = C.v3;
+        if ((y * 3 + dx * 7 + 230) % 23 === 0 && y < yb - 1) col = C.y2;
+        px(g, cx + dx, y, col);
+      }
+    }
+    px(g, cx, tip - 1, C.y1); px(g, cx - 1, tip - 2, C.y2); px(g, cx + 1, tip - 2, C.y2); px(g, cx, tip - 2, C.y1); px(g, cx, tip - 3, C.y2);
+    glows.push({ x: 0, y: tip - 2 - cy, r: 10, col: 'rgba(255,230,140,0.95)', core: C.y1 });
+    ex.orb = { y: base - cy + 2 };
+  });
+}
+function makeLonceng() {
+  return sprite(36, 54, 18, 47, (g, cx, cy, glows, ex) => {
+    isoBox(g, cx, cy, 8, 3, C.s1, C.s2, C.s3);
+    for (const x0 of [cx - 7, cx + 5]) { vline(g, x0, cy - 28, cy - 2, C.wd1); vline(g, x0 + 1, cy - 28, cy - 2, C.wd2); }
+    rect(g, cx - 8, cy - 28, 16, 2, C.wd2); rect(g, cx - 8, cy - 28, 16, 1, C.wd1);
+    for (let dx = -12; dx < 12; dx++) {
+      const u = Math.abs(dx + 0.5) / 12;
+      vline(g, cx + dx, cy - 37 + Math.round(4 * u), cy - 30 - (u > 0.82 ? 2 : u > 0.65 ? 1 : 0), dx < -3 ? C.t2 : dx < 4 ? C.t3 : C.t4);
+    }
+    px(g, cx, cy - 38, C.y2); px(g, cx, cy - 39, C.y1);
+    const rows = [1, 3, 3, 5, 5, 7];
+    rows.forEach((w, j) => { for (let i = 0; i < w; i++) { const x = cx - (w >> 1) + i; px(g, x, cy - 25 + j, i === 0 && j > 1 ? C.y1 : x <= cx ? C.y2 : C.y3); } });
+    px(g, cx, cy - 26, C.wd3); px(g, cx, cy - 19, C.wd3);
+    glows.push({ x: 0, y: -21, r: 9, col: 'rgba(255,220,130,0.8)' });
+    ex.ribbons = [[-5, -27, C.p2], [4, -27, C.k2], [-2, -27, C.y2]];
+  });
+}
+
+// ---------------------------------------------------------------------
+// Sprite: paus langit (4 bingkai animasi)
+// ---------------------------------------------------------------------
+function makeWhale(frame) {
+  const tailY = [-3, -1, 2, -1][frame], fin = [0, 1, 2, 1][frame];
+  return sprite(72, 40, 36, 20, (g, ox, oy, glows) => {
+    const by = 19, X0 = 3;
+    for (let xx = 0; xx < 64; xx++) {
+      const x = X0 + xx; let top, bot, notch = null;
+      if (xx >= 20) {
+        const u = (xx - 42) / 22.5, k = Math.sqrt(Math.max(0, 1 - u * u)), kk = u > 0 ? Math.pow(k, 0.55) : k;
+        top = by - Math.round(10 * kk); bot = by + Math.round(8.5 * kk);
+      } else if (xx >= 8) {
+        const t = (xx - 8) / 12, c = by - 1 + tailY * (1 - t), h = 1.5 + 4.5 * t * t;
+        top = Math.round(c - h); bot = Math.round(c + h);
+      } else {
+        const f = (8 - xx) / 8, c = by - 1 + tailY, h = 1 + 6 * f;
+        top = Math.round(c - h); bot = Math.round(c + h);
+        if (xx < 2) notch = [Math.round(c) - 1, Math.round(c) + 1];
+      }
+      for (let y = top; y <= bot; y++) {
+        if (notch && y >= notch[0] && y <= notch[1]) continue;
+        const belly = y > by + (xx < 30 ? 3 : 1);
+        let col;
+        if (belly) col = (y === bot) ? C.wb3 : (xx > 34 && ((y - by) % 2 === 0)) ? C.wb3 : C.wb2;
+        else col = y <= top + 1 ? C.wh1 : (xx < 20 && y > by - 2 ? C.wh3 : C.wh2);
+        if (!belly && y === by + 1 && xx > 30) col = C.wb1;
+        px(g, x, y, col);
+      }
+    }
+    px(g, X0 + 24, by - 9, C.wh2); px(g, X0 + 25, by - 9, C.wh2); px(g, X0 + 25, by - 10, C.wh2); // sirip punggung
+    px(g, X0 + 54, by + 1, C.ol); px(g, X0 + 54, by, C.m1); // mata
+    for (let xx = 47; xx < 63; xx++) px(g, X0 + xx, by + 4 - Math.round((xx - 47) / 10), C.wb3); // mulut
+    const tip = [[33, by + 15], [35, by + 13], [37, by + 11]][fin]; // sirip dada
+    for (let t = 0; t <= 1; t += 0.05) for (let b = 38; b <= 44; b++) {
+      const x = Math.round(b + (tip[0] - b) * t), y = Math.round(by + 6 + (tip[1] - by - 6) * t);
+      px(g, X0 + x - 0, y, t > 0.7 ? C.wh3 : C.wh2);
+    }
+    for (const [sx, sy] of [[27, -6], [32, -8], [38, -9], [45, -9], [51, -7], [23, -4], [41, -6]]) {
+      px(g, X0 + sx, by + sy, C.k1);
+      glows.push({ x: X0 + sx - ox, y: by + sy - oy, r: 5, col: 'rgba(150,240,255,0.85)', core: C.k1 });
+    }
+  });
+}
+
+// ---------------------------------------------------------------------
+// Sprite: awan, pulau jauh, batu melayang, ikon
+// ---------------------------------------------------------------------
+function makeCloud(v) {
+  const w = [52, 38, 70, 30][v], h = [22, 17, 26, 13][v];
+  const { c, g } = mk(w, h), n = 3 + (v % 3), bumps = [];
+  for (let k = 0; k < n; k++) { const r = h * (0.3 + 0.25 * hash(v, k)); bumps.push([w * (0.18 + 0.64 * k / (n - 1)), h - r - 2 - h * 0.15 * hash(k, v), r]); }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const inside = bumps.some(([a, b, r]) => (x - a) ** 2 + (y - b) ** 2 <= r * r) || (y >= h - 6 && y <= h - 2 && x > 4 && x < w - 5);
+    if (!inside) continue;
+    const t = y / h + (BAYER[(y & 3) * 4 + (x & 3)] / 16 - 0.5) * 0.12;
+    px(g, x, y, t < 0.4 ? '#ffffff' : t < 0.66 ? '#eef0ff' : t < 0.84 ? '#d6d9f7' : '#b9bde8');
+  }
+  return { c, ox: w >> 1, oy: h };
+}
+function makeFar(v) {
+  const w = [46, 32, 24][v], hg = [36, 26, 18][v];
+  return sprite(w + 2, hg + 8, (w >> 1) + 1, 6, (g, cx, cy) => {
+    for (let dx = -(w >> 1); dx < (w >> 1); dx++) {
+      const u = (dx + 0.5) / (w >> 1), k = Math.sqrt(Math.max(0, 1 - u * u));
+      const top = cy - Math.round(3 * k), bot = cy + 2 + Math.round((hg - 6) * Math.pow(k, 1.6));
+      vline(g, cx + dx, top, top + 1, '#d3cdf5');
+      vline(g, cx + dx, top + 2, bot, u > 0.3 ? '#8f86c9' : '#a9a1dc');
+    }
+    disc(g, cx - 4, cy - 6, 3.2, '#bdb6ea'); vline(g, cx - 4, cy - 3, cy - 1, '#a9a1dc');
+  }, { outline: false });
+}
+function makeFloater(v) {
+  return sprite(24, 28, 12, 8, (g, cx, cy) => {
+    for (let dx = -8; dx < 8; dx++) {
+      const u = (dx + 0.5) / 8, k = Math.sqrt(1 - u * u);
+      const top = cy - Math.round(3 * k), bot = cy + 2 + Math.round(12 * Math.pow(k, 1.4) * (0.8 + 0.4 * hash(dx, v)));
+      vline(g, cx + dx, top, top + 2, u < -0.3 ? C.g1 : C.g2);
+      vline(g, cx + dx, top + 3, top + 3, C.g4);
+      vline(g, cx + dx, top + 4, bot, u < -0.3 ? C.r2 : u < 0.4 ? C.r3 : C.r4);
+    }
+    if (v === 0) { vline(g, cx, cy - 7, cy - 2, C.wd2); disc(g, cx, cy - 9, 3.4, C.t2); px(g, cx - 1, cy - 10, C.t1); px(g, cx + 1, cy - 8, C.y2); }
+    else if (v === 1) { for (let j = 0; j < 6; j++) { px(g, cx - 1, cy - 2 - j, C.k2); if (j < 5) px(g, cx, cy - 2 - j, C.k3); } px(g, cx + 2, cy - 3, C.kp2); px(g, cx + 2, cy - 4, C.kp2); }
+    else { vline(g, cx, cy - 4, cy - 1, C.w1); for (let dx = -3; dx <= 3; dx++) vline(g, cx + dx, cy - 6 + (Math.abs(dx) > 2 ? 1 : 0), cy - 5, C.cap[0][1]); px(g, cx - 1, cy - 6, C.m1); }
+  });
+}
+function makeCrystalIcon() {
+  return sprite(14, 20, 7, 10, (g, cx, cy) => {
+    const rows = [1, 3, 5, 7, 7, 7, 7, 7, 7, 5, 3, 1];
+    rows.forEach((w, j) => { for (let i = 0; i < w; i++) { const x = cx - (w >> 1) + i; px(g, x, cy - 6 + j, x < cx ? C.k2 : x === cx ? C.k1 : C.k3); } });
+    px(g, cx - 2, cy - 2, C.m1); px(g, cx - 2, cy - 1, C.m1);
+  });
+}
+function makeWargaIcon() {
+  return sprite(12, 16, 6, 14, (g, cx, cy) => {
+    px(g, cx, cy - 13, C.v1); rect(g, cx - 1, cy - 12, 3, 1, C.v1); rect(g, cx - 2, cy - 11, 5, 2, C.v2);
+    rect(g, cx - 2, cy - 9, 5, 2, '#ffd9b8'); px(g, cx - 1, cy - 8, C.ol); px(g, cx + 1, cy - 8, C.ol);
+    rect(g, cx - 2, cy - 7, 5, 5, C.t3); rect(g, cx - 2, cy - 7, 2, 5, C.t2); px(g, cx, cy - 6, C.y2);
+    px(g, cx - 1, cy - 2, C.wd3); px(g, cx + 1, cy - 2, C.wd3);
+  });
+}
+function makeHeartIcon() {
+  return sprite(13, 12, 6, 6, (g, cx, cy) => {
+    const rows = ['.##...##.', '####.####', '#########', '#########', '.#######.', '..#####..', '...###...', '....#....'];
+    rows.forEach((r, j) => [...r].forEach((ch, i) => { if (ch === '#') px(g, cx - 4 + i, cy - 4 + j, i < 3 && j < 3 ? C.p1 : i > 5 ? C.p3 : C.p2); }));
+  });
+}
+function makeEraseIcon() {
+  return sprite(20, 20, 10, 10, (g, cx, cy) => {
+    for (let i = -5; i <= 5; i++) { rect(g, cx + i - 1, cy + i - 1, 3, 3, '#ff7a8a'); rect(g, cx + i - 1, cy - i - 1, 3, 3, '#ff7a8a'); }
+    for (let i = -5; i <= 5; i++) { px(g, cx + i, cy + i, '#ffc2ca'); }
+  });
+}
+
+// ---------------------------------------------------------------------
+// Bangun semua sprite sekali di awal
+// ---------------------------------------------------------------------
+const SPR = {
+  top: [0, 1, 2, 3].map(makeTop),
+  edgeL: [0, 1, 2].map(v => makeEdge('L', v)), edgeR: [0, 1, 2].map(v => makeEdge('R', v)),
+  rumah: [0, 1, 2].map(makeRumah), pohon: [0, 1].map(makePohon), kebun: [0, 1, 2].map(makeKebun),
+  kolam: [makeKolam()], jalan: [0, 1].map(makeJalan), menara: [makeMenara()], lonceng: [makeLonceng()],
+  whaleR: [0, 1, 2, 3].map(makeWhale), cloud: [0, 1, 2, 3].map(makeCloud), far: [0, 1, 2].map(makeFar),
+  floater: [0, 1, 2].map(makeFloater),
+};
+SPR.whaleL = SPR.whaleR.map(flipSprite);
+const variantOf = (type, x, y) => SPR[type][Math.floor(hash(x * 3 + 1, y * 5 + 2) * SPR[type].length)];
+
+// ---------------------------------------------------------------------
+// Data permainan
+// ---------------------------------------------------------------------
+const GRID = 16;
+const BANGUNAN = {
+  rumah: { nama: 'Rumah Jamur', harga: 15, buka: 0, ket: '+4 warga' },
+  pohon: { nama: 'Pohon Cahaya', harga: 8, buka: 0, ket: 'Warga senang · menyala saat malam' },
+  kebun: { nama: 'Kebun Bulan', harga: 10, buka: 0, ket: '+0,3 kristal/dtk · warga senang' },
+  jalan: { nama: 'Jalan Batu', harga: 2, buka: 0, ket: 'Jalan setapak · sedikit hiasan' },
+  kolam: { nama: 'Kolam Bintang', harga: 25, buka: 8, ket: 'Warga sangat senang · di tepi pulau jadi air terjun' },
+  menara: { nama: 'Menara Penyihir', harga: 60, buka: 12, ket: '+2 kristal/dtk · butuh 4 warga' },
+  lonceng: { nama: 'Lonceng Angin', harga: 80, buka: 20, ket: 'Memanggil 1 paus langit lagi' },
+};
+const GROUND = new Set(['jalan', 'kebun', 'kolam']); // digambar rata dengan tanah
+const HIAS = { pohon: 1, kebun: 1, kolam: 2, jalan: 0.25, lonceng: 1 };
+const TOOLS = ['rumah', 'pohon', 'kebun', 'jalan', 'kolam', 'menara', 'lonceng', 'perluas', 'hapus'];
+const MISSIONS = [
+  { teks: 'Bangun 2 Rumah Jamur lagi', cek: () => [D.counts.rumah, 3], hadiah: 20 },
+  { teks: 'Ketuk paus langit yang berkilau', cek: () => [S.whaleClicks, 1], hadiah: 15 },
+  { teks: 'Tanam Pohon Cahaya sampai 5 pohon', cek: () => [D.counts.pohon, 5], hadiah: 15 },
+  { teks: 'Perluas pulau 3 petak', cek: () => [S.landBought, 3], hadiah: 30 },
+  { teks: 'Capai 12 warga', cek: () => [D.warga, 12], hadiah: 30 },
+  { teks: 'Bangun Menara Penyihir', cek: () => [D.counts.menara, 1], hadiah: 40 },
+  { teks: 'Buat air terjun kedua: Kolam Bintang di tepi pulau', cek: () => [D.waterfalls, 2], hadiah: 40 },
+  { teks: 'Bangun Lonceng Angin untuk memanggil paus', cek: () => [D.counts.lonceng, 1], hadiah: 60 },
+  { teks: 'Capai 40 warga', cek: () => [D.warga, 40], hadiah: 120 },
+];
+const SAVE_KEY = 'pulau-langit-v1';
+const DAY_LEN = 300; // detik untuk satu hari penuh
+
+let S; // keadaan yang disimpan
+const D = { counts: {}, warga: 0, bahagia: 1, income: 0, waterfalls: 0, order: [], walkable: [], houses: [], glowers: [], pinkTrees: [], bounds: null };
+const idx = (x, y) => y * GRID + x;
+const inB = (x, y) => x >= 0 && y >= 0 && x < GRID && y < GRID;
+const isLand = (x, y) => inB(x, y) && S.land[idx(x, y)] === 1;
+const bldAt = (x, y) => inB(x, y) ? S.bld[idx(x, y)] : null;
+const tileXY = (gx, gy) => ({ x: (gx - gy) * 16, y: (gx + gy) * 8 + 8 });
+const landCost = () => 12 + 4 * S.landBought;
+
+function newGame() {
+  S = { kristal: 40, land: new Array(GRID * GRID).fill(0), bld: new Array(GRID * GRID).fill(null), landBought: 0, whaleClicks: 0, mi: 0, tod: 0.12, seen: false, time: Date.now() };
+  for (let y = 0; y < GRID; y++) for (let x = 0; x < GRID; x++) if ((x - 7) ** 2 + (y - 7) ** 2 <= 7) S.land[idx(x, y)] = 1;
+  const put = (x, y, b) => { S.bld[idx(x, y)] = b; };
+  put(6, 7, 'rumah'); put(7, 5, 'pohon'); put(5, 8, 'pohon'); put(7, 7, 'jalan'); put(8, 7, 'jalan'); put(9, 7, 'kolam'); put(7, 9, 'kebun');
+}
+function save() {
+  S.time = Date.now();
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { /* penyimpanan tidak tersedia */ }
+}
+function load() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY); if (!raw) return false;
+    const o = JSON.parse(raw);
+    if (!o || !Array.isArray(o.land) || o.land.length !== GRID * GRID) return false;
+    S = o; return true;
+  } catch (e) { return false; }
+}
+
+function recompute() {
+  const counts = { rumah: 0, pohon: 0, kebun: 0, jalan: 0, kolam: 0, menara: 0, lonceng: 0 };
+  const order = [], walkable = [], houses = [], glowers = [], pinkTrees = [];
+  let waterfalls = 0, minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+  for (let y = 0; y < GRID; y++) for (let x = 0; x < GRID; x++) {
+    if (!isLand(x, y)) continue;
+    const b = bldAt(x, y);
+    order.push([x, y]);
+    if (b) counts[b]++;
+    if (!b || b === 'jalan' || b === 'kebun') walkable.push([x, y]);
+    if (b === 'rumah') houses.push([x, y]);
+    if (b === 'pohon' || b === 'kebun') glowers.push([x, y]);
+    if (b === 'pohon' && variantOf('pohon', x, y).pink) pinkTrees.push([x, y]);
+    if (b === 'kolam' && (!isLand(x, y + 1) || !isLand(x + 1, y))) waterfalls++;
+    const p = tileXY(x, y); minX = Math.min(minX, p.x - 16); maxX = Math.max(maxX, p.x + 16); minY = Math.min(minY, p.y - 8); maxY = Math.max(maxY, p.y + 8);
+  }
+  order.sort((a, b) => (a[0] + a[1]) - (b[0] + b[1]) || a[0] - b[0]);
+  const warga = counts.rumah * 4;
+  let sum = 0;
+  for (const [hx, hy] of houses) {
+    let pts = 0;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) pts += HIAS[bldAt(hx + dx, hy + dy)] || 0;
+    sum += Math.min(1, pts / 3);
+  }
+  const bahagia = houses.length ? sum / houses.length : 1;
+  const menaraAktif = Math.min(counts.menara, Math.floor(warga / 4));
+  Object.assign(D, {
+    counts, order, walkable, houses, glowers, pinkTrees, waterfalls, warga, bahagia, menaraAktif,
+    income: (warga * 0.08 + counts.kebun * 0.3 + menaraAktif * 2) * (0.6 + 0.6 * bahagia),
+    bounds: { minX, maxX, minY, maxY },
+  });
+}
+function mapChanged() { recompute(); massDirty = true; save(); refreshTools(); }
+
+// ---------------------------------------------------------------------
+// Massa batu di bawah pulau (dibuat ulang tiap pulau berubah)
+// ---------------------------------------------------------------------
+let mass = null, massDirty = true;
+function buildMass() {
+  const cols = new Map(); let n = 0;
+  const put = (x, y) => { if (!(cols.get(x) >= y)) cols.set(x, y); };
+  for (const [gx, gy] of D.order) {
+    n++;
+    const { x: cx, y: cy } = tileXY(gx, gy);
+    if (!isLand(gx, gy + 1)) for (let i = 0; i < 16; i++) put(cx - 16 + i, cy + 7 - ((15 - i) >> 1) + 8);
+    if (!isLand(gx + 1, gy)) for (let i = 0; i < 16; i++) put(cx + i, cy + 7 - (i >> 1) + 8);
+  }
+  const xs = [...cols.keys()], minX = Math.min(...xs), maxX = Math.max(...xs);
+  const ys = [...cols.values()], minTop = Math.min(...ys), maxTop = Math.max(...ys);
+  const midX = (minX + maxX) / 2, half = (maxX - minX) / 2 + 1;
+  const Dmax = Math.round(26 + 8 * Math.sqrt(n));
+  const y0 = minTop - 4, { c, g } = mk(maxX - minX + 1, maxTop - y0 + Dmax + 24), glows = [];
+  const bottom = {};
+  let last = minTop;
+  for (let x = minX; x <= maxX; x++) {
+    let top = cols.get(x); if (top === undefined) top = last; last = top;
+    const u = (x - midX) / half;
+    const jag = (hash(x >> 2, 77) - 0.5) * 7 + (hash(x >> 1, 78) - 0.5) * 3;
+    const depth = Math.max(5, Math.round(Dmax * Math.pow(Math.max(0, 1 - u * u), 0.8) + jag));
+    const side = u < -0.3 ? 0 : u > 0.3 ? 2 : 1;
+    for (let y = top - 4; y < top + depth; y++) {
+      const r = (y - top) / depth + (BAYER[(y & 3) * 4 + (x & 3)] / 16 - 0.5) * 0.1;
+      let col;
+      if (r < 0.1) col = [C.d1, C.d2, C.d3][side];
+      else if (r < 0.42) col = [C.r1, C.r2, C.r3][side];
+      else if (r < 0.74) col = [C.r2, C.r3, C.r4][side];
+      else col = [C.r3, C.r4, C.r4][side];
+      if (r > 0.12 && (((y - top) + Math.round(Math.sin(x * 0.17) * 2) + 90) % 9) === 0) col = [C.r2, C.r3, C.r4][Math.min(2, side + 1)];
+      if (y === top + depth - 1) col = C.r4;
+      px(g, x - minX, y - y0, col);
+    }
+    bottom[x] = top + depth;
+  }
+  // kristal menggantung di ujung bawah
+  for (let k = 0; k < 7; k++) {
+    const x = Math.round(midX + (k - 3) * (5 + n * 0.08) + (hash(k, 5) - 0.5) * 4), by = bottom[x] - 2;
+    if (by === undefined || isNaN(by)) continue;
+    const len = Math.round(5 + 8 * hash(k, 6) * (1 - Math.abs(k - 3) / 4)), pink = k % 3 === 1;
+    for (let j = 0; j < len; j++) {
+      const w = j < len - 2 ? 1 : 0;
+      for (let i = -w; i <= w; i++) px(g, x + i - minX, by + j - y0, i < 0 ? (pink ? C.kp1 : C.k1) : i === 0 ? (pink ? C.kp2 : C.k2) : (pink ? C.kp3 : C.k3));
+    }
+    glows.push({ x, y: by + len / 2, r: 12, col: pink ? 'rgba(255,150,230,0.8)' : 'rgba(120,240,255,0.8)' });
+  }
+  // kristal kecil di dinding batu
+  for (let k = 0; k < 9; k++) {
+    const x = Math.round(minX + (0.12 + 0.76 * hash(k, 21)) * (maxX - minX)), top = cols.get(x) ?? minTop;
+    const y = Math.round(top + (bottom[x] - top) * (0.25 + 0.4 * hash(k, 22)));
+    px(g, x - minX, y - y0, C.k2); px(g, x - minX, y - y0 - 1, C.k1); px(g, x - minX + 1, y - y0, C.k3); px(g, x - minX, y - y0 + 1, C.k3);
+    glows.push({ x, y, r: 6, col: 'rgba(120,240,255,0.7)' });
+  }
+  // akar menjuntai
+  for (let k = 0; k < 12; k++) {
+    const x = Math.round(minX + (0.08 + 0.84 * hash(k, 31)) * (maxX - minX)), len = 3 + Math.round(6 * hash(k, 32));
+    for (let j = 0; j < len; j++) px(g, x - minX + (j > len / 2 && k % 2 ? 1 : 0), bottom[x] + j - y0, j === len - 1 ? C.g3 : C.wd3);
+  }
+  mass = { c, x0: minX, y0, glows, bottomY: Math.max(...Object.values(bottom)), midX };
+  massDirty = false;
+}
+
+// ---------------------------------------------------------------------
+// Kanvas, kamera, ukuran pixel
+// ---------------------------------------------------------------------
+const cv = document.getElementById('game'), ctx = cv.getContext('2d');
+const ZOOMS = [1, 2, 3, 4, 5];
+let zi = innerWidth < 640 ? 1 : 2, dpr = 1, PX = 2, bufW = 1, bufH = 1;
+const buf = mk(1, 1), wl = mk(1, 1), skyC = mk(1, 1);
+let skyKey = '';
+let camX = 0, camY = 150;
+function resize() {
+  dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr);
+  PX = Math.max(1, Math.round(ZOOMS[zi] * dpr));
+  bufW = Math.ceil(cv.width / PX); bufH = Math.ceil(cv.height / PX);
+  for (const b of [buf, wl, skyC]) { b.c.width = bufW; b.c.height = bufH; b.g.imageSmoothingEnabled = false; }
+  skyKey = '';
+}
+function setZoom(d) { zi = clamp(zi + d, 0, ZOOMS.length - 1); resize(); }
+function clampCam() {
+  const b = D.bounds; if (!b) return;
+  camX = clamp(camX, b.minX - 120, b.maxX + 120); camY = clamp(camY, b.minY - 160, b.maxY + 220);
+}
+
+// ---------------------------------------------------------------------
+// Waktu: siang, senja, malam
+// ---------------------------------------------------------------------
+const SKY = [
+  { t: 0.00, top: '#8a9cf0', bot: '#ffc0b4', dark: 0.3, warm: 0.6 },
+  { t: 0.10, top: '#6fbdff', bot: '#ffe6f4', dark: 0, warm: 0 },
+  { t: 0.46, top: '#6fbdff', bot: '#ffe6f4', dark: 0, warm: 0 },
+  { t: 0.55, top: '#5a4aa8', bot: '#ff9a7a', dark: 0.35, warm: 1 },
+  { t: 0.64, top: '#0b0b2a', bot: '#3b2a6e', dark: 0.82, warm: 0 },
+  { t: 0.92, top: '#0b0b2a', bot: '#3b2a6e', dark: 0.82, warm: 0 },
+  { t: 1.00, top: '#8a9cf0', bot: '#ffc0b4', dark: 0.3, warm: 0.6 },
+];
+function skyAt(t) {
+  let i = 0; while (SKY[i + 1].t < t) i++;
+  const a = SKY[i], b = SKY[i + 1], k = (t - a.t) / (b.t - a.t);
+  return { top: mixHex(a.top, b.top, k), bot: mixHex(a.bot, b.bot, k), dark: a.dark + (b.dark - a.dark) * k, warm: a.warm + (b.warm - a.warm) * k };
+}
+let skipTo = null;
+
+// ---------------------------------------------------------------------
+// Makhluk & partikel
+// ---------------------------------------------------------------------
+const whales = [], backWhales = [], walkers = [], lanterns = [], sparks = [], popups = [];
+let T = 0, lanternTimer = 2;
+function islandCenter() { const b = D.bounds; return { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 }; }
+function spawnWhale(w, first) {
+  const b = D.bounds, c = islandCenter(), span = (b.maxX - b.minX) / 2 + 200;
+  w.dir = first ? 1 : (Math.random() < 0.5 ? 1 : -1);
+  w.x = first ? c.x - 150 : c.x - w.dir * span;
+  w.baseY = first ? b.minY - 46 : (Math.random() < 0.65 ? b.minY - 40 - Math.random() * 90 : (mass ? mass.bottomY : b.maxY + 60) + 10 + Math.random() * 40);
+  w.speed = 10 + Math.random() * 6; w.ph = Math.random() * 6; w.calf = Math.random() < 0.4;
+  w.span = span; w.cx = c.x;
+}
+function syncWhales() {
+  const want = 1 + Math.min(5, D.counts.lonceng);
+  while (whales.length < want) { const w = { cool: 0 }; spawnWhale(w, whales.length === 0 && T < 1); if (whales.length > 0) w.x = w.cx + (Math.random() - 0.5) * w.span; whales.push(w); }
+  while (whales.length > want) whales.pop();
+  while (backWhales.length < 2) backWhales.push({ x: (Math.random() - 0.5) * 500, y: -60 + backWhales.length * 90, dir: backWhales.length ? -1 : 1, speed: 6 + Math.random() * 3, ph: Math.random() * 6 });
+}
+function pickWalkTarget(w) {
+  const list = D.walkable.length ? D.walkable : D.order, [tx, ty] = list[Math.floor(Math.random() * list.length)];
+  w.tx = tx + 0.3 + Math.random() * 0.4; w.ty = ty + 0.3 + Math.random() * 0.4;
+}
+function syncWalkers() {
+  const want = Math.min(D.warga, 24);
+  while (walkers.length < want && D.order.length) {
+    const src = D.houses.length ? D.houses[walkers.length % D.houses.length] : D.order[0];
+    const w = { x: src[0] + 0.5, y: src[1] + 0.9, wait: Math.random() * 2, sp: 0.35 + Math.random() * 0.25,
+      hat: [C.v1, C.cap[0][1], C.t3, C.y3, C.k3][walkers.length % 5], robe: [C.t3, C.v2, C.p3, C.k4, C.cap[0][2]][(walkers.length * 3) % 5],
+      skin: ['#ffd9b8', '#e0a77a', '#a8704a'][walkers.length % 3], id: walkers.length };
+    pickWalkTarget(w); walkers.push(w);
+  }
+  while (walkers.length > want) walkers.pop();
+  for (const w of walkers) if (!isLand(Math.floor(w.x), Math.floor(w.y))) { const s = D.order[0]; w.x = s[0] + 0.5; w.y = s[1] + 0.5; pickWalkTarget(w); }
+}
+function burst(wx, wy, n, cols, speed = 30) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, s = speed * (0.4 + Math.random() * 0.8);
+    sparks.push({ x: wx, y: wy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 10, life: 0.6 + Math.random() * 0.5, col: cols[i % cols.length] });
+  }
+}
+function popup(wx, wy, text, col = '#7ff5ff') { popups.push({ x: wx, y: wy, text, col, life: 1.4 }); }
+
+// ---------------------------------------------------------------------
+// Antarmuka
+// ---------------------------------------------------------------------
+const $ = id => document.getElementById(id);
+let tool = null, hover = null, toastTimer = 0;
+function toast(msg, ms = 2600) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms); }
+function iconURL(tl) {
+  if (tl === 'hapus') return makeEraseIcon().c.toDataURL();
+  const sp = tl === 'perluas' ? null : SPR[tl][0], h = Math.max(34, (sp ? sp.oy : 0) + 14), { c, g } = mk(38, h), ox = 19, oy = h - 12;
+  g.drawImage(SPR.top[0].c, ox - 17, oy - 9);
+  if (tl === 'perluas') { g.drawImage(SPR.edgeL[0].c, ox - 17, oy - 9); g.drawImage(SPR.edgeR[1].c, ox - 17, oy - 9); g.drawImage(SPR.top[1].c, ox - 17, oy - 9); }
+  else g.drawImage(sp.c, ox - sp.ox, oy - sp.oy);
+  return c.toDataURL();
+}
+function buildToolbar() {
+  const bar = $('toolbar');
+  for (const tl of TOOLS) {
+    const b = document.createElement('button'); b.className = 'tool'; b.type = 'button'; b.dataset.tool = tl;
+    const nama = BANGUNAN[tl] ? BANGUNAN[tl].nama : tl === 'perluas' ? 'Perluas Pulau' : 'Hapus';
+    b.innerHTML = `<img alt=""><span class="n">${nama}</span><span class="p"></span>`;
+    b.querySelector('img').src = iconURL(tl);
+    b.addEventListener('click', () => selectTool(tool === tl ? null : tl));
+    bar.appendChild(b);
+  }
+  $('ic-kristal').src = makeCrystalIcon().c.toDataURL();
+  $('ic-warga').src = makeWargaIcon().c.toDataURL();
+  $('ic-hati').src = makeHeartIcon().c.toDataURL();
+}
+function selectTool(tl) {
+  tool = tl; refreshTools();
+  if (!tl) return;
+  if (BANGUNAN[tl]) {
+    const B = BANGUNAN[tl];
+    toast(D.warga < B.buka ? `${B.nama} terbuka di ${B.buka} warga` : `${B.nama}: ${B.ket}. Ketuk petak kosong.`);
+  } else if (tl === 'perluas') toast(`Ketuk awan di tepi pulau untuk menambah tanah (${landCost()} kristal).`);
+  else toast('Ketuk bangunan untuk menghapusnya (kristal kembali separuh).');
+}
+function refreshTools() {
+  for (const b of document.querySelectorAll('.tool')) {
+    const tl = b.dataset.tool, B = BANGUNAN[tl];
+    const locked = B && D.warga < B.buka, price = B ? B.harga : tl === 'perluas' ? landCost() : null;
+    b.classList.toggle('on', tool === tl); b.classList.toggle('lock', !!locked);
+    b.classList.toggle('poor', price !== null && !locked && S.kristal < price);
+    b.querySelector('.p').textContent = locked ? `🔒 ${B.buka} warga` : price !== null ? `${price} ✦` : '½ kembali';
+  }
+}
+let hudT = 0;
+function updateHUD() {
+  $('kristal').textContent = fmt(S.kristal);
+  $('rate').textContent = `+${D.income.toLocaleString('id-ID', { maximumFractionDigits: 1 })}/dtk`;
+  $('warga').textContent = fmt(D.warga);
+  $('bahagia').textContent = D.houses.length ? Math.round(D.bahagia * 100) + '%' : '-';
+  const m = MISSIONS[S.mi];
+  if (!m) { $('mission').innerHTML = '<span class="lbl">Semua misi selesai!</span> Bangun kota impianmu di atas awan.'; return; }
+  const [cur, goal] = m.cek();
+  $('mission').innerHTML = `<span class="lbl">Misi ${S.mi + 1}/${MISSIONS.length}</span> · ${m.teks} <span class="rw">(+${m.hadiah} ✦)</span><div class="bar"><i style="width:${Math.min(100, cur / goal * 100)}%"></i></div>`;
+  $('b-waktu').textContent = skyAt(S.tod).dark > 0.4 ? '☀' : '☾';
+}
+function checkMission() {
+  const m = MISSIONS[S.mi]; if (!m) return;
+  const [cur, goal] = m.cek();
+  if (cur >= goal) { S.kristal += m.hadiah; S.mi++; toast(`Misi selesai! +${m.hadiah} kristal ✦`); save(); refreshTools(); }
+}
+
+// ---------------------------------------------------------------------
+// Aksi pemain
+// ---------------------------------------------------------------------
+function screenToBuf(cx, cy) { return [cx * dpr / PX, cy * dpr / PX]; }
+function bufToTile(bx, by) {
+  const wx = bx - Math.round(bufW / 2 - camX), wy = by - Math.round(bufH / 2 - camY);
+  const X = (wx / 16 + wy / 8) / 2, Y = (wy / 8 - wx / 16) / 2;
+  return [Math.floor(X), Math.floor(Y)];
+}
+function hasLandNeighbor(x, y) { return isLand(x - 1, y) || isLand(x + 1, y) || isLand(x, y - 1) || isLand(x, y + 1); }
+function canBuy(x, y) { return inB(x, y) && !isLand(x, y) && hasLandNeighbor(x, y); }
+function tap(bx, by) {
+  const ox = Math.round(bufW / 2 - camX), oy = Math.round(bufH / 2 - camY);
+  for (const w of whales) { // paus dulu
+    if (w.cool > 0) continue;
+    if (Math.abs(bx - (w.x + ox)) < 32 && Math.abs(by - (w.y + oy)) < 16) {
+      const gain = Math.round(8 + D.warga * 0.6);
+      S.kristal += gain; S.whaleClicks++; w.cool = 25;
+      popup(w.x, w.y - 14, `+${gain} ✦`); burst(w.x, w.y, 18, [C.k1, C.k2, C.y1, C.kp2], 45);
+      if (S.whaleClicks === 1) toast('Paus langit memberimu kristal! Ia akan berkilau lagi nanti.');
+      refreshTools(); save(); return;
+    }
+  }
+  const [x, y] = bufToTile(bx, by), p = tileXY(x, y);
+  if (!tool) {
+    if (!isLand(x, y)) return;
+    const b = bldAt(x, y);
+    if (!b) { toast('Tanah kosong. Pilih bangunan di bawah untuk membangun.'); return; }
+    let msg = `${BANGUNAN[b].nama}: ${BANGUNAN[b].ket}`;
+    if (b === 'rumah') {
+      let pts = 0; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) pts += HIAS[bldAt(x + dx, y + dy)] || 0;
+      msg += ` · kebahagiaan ${Math.round(Math.min(1, pts / 3) * 100)}% (tambah pohon/kebun/kolam di dekatnya)`;
+    }
+    toast(msg); return;
+  }
+  if (tool === 'perluas') {
+    if (!canBuy(x, y)) { if (!isLand(x, y)) toast('Pilih awan yang menempel di tepi pulau.'); return; }
+    const cost = landCost();
+    if (S.kristal < cost) { toast(`Kristal kurang: perlu ${cost} ✦`); return; }
+    S.kristal -= cost; S.land[idx(x, y)] = 1; S.landBought++;
+    burst(p.x, p.y, 16, [C.g1, C.g2, '#ffffff'], 35); popup(p.x, p.y - 10, `-${cost} ✦`, '#ffb3c0');
+    mapChanged(); return;
+  }
+  if (tool === 'hapus') {
+    const b = bldAt(x, y); if (!b) return;
+    const back = Math.floor(BANGUNAN[b].harga / 2);
+    S.bld[idx(x, y)] = null; S.kristal += back;
+    burst(p.x, p.y - 6, 12, ['#ffffff', C.s2], 30); if (back) popup(p.x, p.y - 12, `+${back} ✦`);
+    mapChanged(); return;
+  }
+  const B = BANGUNAN[tool];
+  if (!isLand(x, y)) { toast('Bangun di atas tanah pulau. Pakai "Perluas Pulau" untuk menambah tanah.'); return; }
+  if (bldAt(x, y)) { toast('Petak ini sudah terisi.'); return; }
+  if (D.warga < B.buka) { toast(`${B.nama} terbuka di ${B.buka} warga.`); return; }
+  if (S.kristal < B.harga) { toast(`Kristal kurang: perlu ${B.harga} ✦`); return; }
+  S.kristal -= B.harga; S.bld[idx(x, y)] = tool;
+  burst(p.x, p.y - 4, 14, ['#ffffff', C.y1, C.k1], 30); popup(p.x, p.y - 16, `-${B.harga} ✦`, '#ffb3c0');
+  mapChanged();
+  if (tool === 'kolam' && (!isLand(x, y + 1) || !isLand(x + 1, y))) toast('Air terjun baru mengalir ke lautan awan!');
+  if (tool === 'lonceng') toast('Dentang lonceng memanggil seekor paus langit baru.');
+}
+
+// Geser, ketuk, cubit untuk zoom
+const pointers = new Map(); let drag = null, pinch = null;
+cv.addEventListener('pointerdown', e => {
+  cv.setPointerCapture(e.pointerId); pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 1) drag = { x: e.clientX, y: e.clientY, cx: camX, cy: camY, moved: false };
+  else if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) }; drag = null; }
+});
+cv.addEventListener('pointermove', e => {
+  if (e.pointerType === 'mouse') hover = screenToBuf(e.clientX, e.clientY);
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pinch && pointers.size === 2) {
+    const [a, b] = [...pointers.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (d / pinch.d > 1.35) { setZoom(1); pinch.d = d; } else if (d / pinch.d < 0.74) { setZoom(-1); pinch.d = d; }
+  } else if (drag) {
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.hypot(dx, dy) > 7) drag.moved = true;
+    if (drag.moved) { camX = drag.cx - dx * dpr / PX; camY = drag.cy - dy * dpr / PX; clampCam(); }
+  }
+});
+const endPointer = e => {
+  if (drag && !drag.moved && pointers.size === 1 && e.type === 'pointerup') { const [bx, by] = screenToBuf(e.clientX, e.clientY); tap(bx, by); }
+  pointers.delete(e.pointerId); if (pointers.size < 2) pinch = null; if (!pointers.size) drag = null;
+};
+cv.addEventListener('pointerup', endPointer); cv.addEventListener('pointercancel', endPointer);
+cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hover = null; });
+cv.addEventListener('wheel', e => { e.preventDefault(); setZoom(e.deltaY < 0 ? 1 : -1); }, { passive: false });
+$('b-plus').onclick = () => setZoom(1);
+$('b-minus').onclick = () => setZoom(-1);
+$('b-waktu').onclick = () => { skipTo = skyAt(S.tod).dark > 0.4 ? 1.1 : 0.66; };
+$('b-ulang').onclick = () => {
+  if (!confirm('Mulai ulang pulau dari awal? Semua bangunan akan hilang.')) return;
+  newGame(); S.seen = true; whales.length = 0; walkers.length = 0; mapChanged(); camX = 0; camY = 150; syncWhales(); toast('Pulau baru siap dibangun.');
+};
+window.addEventListener('resize', resize);
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+window.addEventListener('keydown', e => { if (e.key === 'Escape') selectTool(null); });
+
+// ---------------------------------------------------------------------
+// Pembaruan tiap bingkai
+// ---------------------------------------------------------------------
+let saveT = 0, missionT = 0;
+function update(dt) {
+  if (skipTo !== null) { S.tod += dt * 0.22; if (S.tod >= skipTo) { S.tod = skipTo % 1; skipTo = null; } }
+  else S.tod += dt / DAY_LEN;
+  S.tod %= 1;
+  S.kristal += D.income * dt;
+  for (const w of whales) {
+    w.x += w.dir * w.speed * dt; w.cool = Math.max(0, w.cool - dt);
+    w.y = w.baseY + Math.sin(T * 0.6 + w.ph) * 5;
+    if (Math.abs(w.x - w.cx) > w.span + 10) spawnWhale(w, false);
+  }
+  for (const w of backWhales) { w.x += w.dir * w.speed * dt; if (Math.abs(w.x) > 420) { w.x = -w.dir * 400; w.y = -120 + Math.random() * 200; } }
+  for (const w of walkers) {
+    if (w.wait > 0) { w.wait -= dt; w.moving = false; continue; }
+    const dx = w.tx - w.x, dy = w.ty - w.y, d = Math.hypot(dx, dy);
+    if (d < 0.04) { w.wait = 1 + Math.random() * 3; pickWalkTarget(w); continue; }
+    const s = Math.min(d, w.sp * dt); w.x += dx / d * s; w.y += dy / d * s; w.moving = true;
+  }
+  const sk = skyAt(S.tod);
+  lanternTimer -= dt;
+  if (sk.dark > 0.55 && lanternTimer <= 0 && D.houses.length) {
+    lanternTimer = 1.5 + Math.random() * 2.5;
+    const [hx, hy] = D.houses[Math.floor(Math.random() * D.houses.length)], p = tileXY(hx, hy);
+    lanterns.push({ x: p.x + (Math.random() - 0.5) * 10, y: p.y - 26, ph: Math.random() * 6, life: 16 });
+  }
+  for (let i = lanterns.length - 1; i >= 0; i--) { const l = lanterns[i]; l.y -= 5 * dt; l.life -= dt; if (l.life <= 0) lanterns.splice(i, 1); }
+  for (let i = sparks.length - 1; i >= 0; i--) { const s = sparks[i]; s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 40 * dt; s.life -= dt; if (s.life <= 0) sparks.splice(i, 1); }
+  for (let i = popups.length - 1; i >= 0; i--) { const p = popups[i]; p.y -= 12 * dt; p.life -= dt; if (p.life <= 0) popups.splice(i, 1); }
+  if ((missionT -= dt) <= 0) { missionT = 0.4; checkMission(); }
+  if ((hudT -= dt) <= 0) { hudT = 0.25; updateHUD(); refreshTools(); }
+  if ((saveT -= dt) <= 0) { saveT = 5; save(); }
+}
+
+// ---------------------------------------------------------------------
+// Menggambar
+// ---------------------------------------------------------------------
+function drawSkyCache(sk) {
+  const key = `${sk.top}${sk.bot}${bufW}x${bufH}`;
+  if (key === skyKey) return; skyKey = key;
+  const img = skyC.g.createImageData(bufW, bufH), d = img.data, A = hexRgb(sk.top), B = hexRgb(sk.bot), STEPS = 9;
+  for (let y = 0; y < bufH; y++) {
+    const t = y / Math.max(1, bufH - 1) * STEPS;
+    for (let x = 0; x < bufW; x++) {
+      const b = Math.min(STEPS, Math.floor(t + BAYER[(y & 3) * 4 + (x & 3)] / 16)) / STEPS, i = (y * bufW + x) * 4;
+      d[i] = A[0] + (B[0] - A[0]) * b; d[i + 1] = A[1] + (B[1] - A[1]) * b; d[i + 2] = A[2] + (B[2] - A[2]) * b; d[i + 3] = 255;
+    }
+  }
+  skyC.g.putImageData(img, 0, 0);
+}
+const STARS = Array.from({ length: 140 }, (_, i) => [hash(i, 1), hash(i, 2) * 0.75, hash(i, 3)]);
+function drawSkyDecor(g, sk) {
+  // bintang
+  if (sk.dark > 0.15) for (const [sx, sy, s] of STARS) {
+    const a = sk.dark * (0.5 + 0.5 * Math.sin(T * (1 + s * 2) + s * 40));
+    if (a < 0.15) continue;
+    g.globalAlpha = a; px(g, Math.floor(sx * bufW), Math.floor(sy * bufH), s > 0.85 ? C.y1 : '#ffffff');
+    if (s > 0.93) { px(g, Math.floor(sx * bufW) - 1, Math.floor(sy * bufH), '#cfe6ff'); px(g, Math.floor(sx * bufW) + 1, Math.floor(sy * bufH), '#cfe6ff'); }
+  }
+  g.globalAlpha = 1;
+  // aurora
+  if (sk.dark > 0.5) {
+    const a = (sk.dark - 0.5) * 1.6;
+    for (let x = 0; x < bufW; x += 1) {
+      const y = bufH * 0.16 + Math.sin(x * 0.025 + T * 0.4) * 10 + Math.sin(x * 0.011 - T * 0.25) * 14;
+      const h = 14 + Math.sin(x * 0.05 + T) * 6;
+      g.globalAlpha = a * (0.10 + 0.08 * Math.sin(x * 0.07 + T * 0.8));
+      g.fillStyle = '#7dffc8'; g.fillRect(x, y, 1, h);
+      g.globalAlpha = a * 0.08; g.fillStyle = '#c08bff'; g.fillRect(x, y + h, 1, h * 0.7);
+    }
+    g.globalAlpha = 1;
+  }
+  // matahari & bulan
+  const sunOn = S.tod < 0.58, k = sunOn ? S.tod / 0.58 : (S.tod - 0.58) / 0.42;
+  const x = Math.round(bufW * (0.12 + 0.76 * k)), y = Math.round(bufH * (0.42 - 0.3 * Math.sin(Math.PI * k)));
+  if (sunOn) {
+    glow(g, x, y, 34, 'rgba(255,230,170,0.5)');
+    disc(g, x, y, 7, C.y1); disc(g, x - 1, y - 1, 4, '#fffbe6');
+  } else {
+    glow(g, x, y, 26, 'rgba(200,210,255,0.35)');
+    disc(g, x, y, 6, '#f4f1ff'); disc(g, x + 3, y - 2, 5, sk.top);
+  }
+}
+function glow(g, x, y, r, col) {
+  const gr = g.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+}
+function drawWhale(g, w, ox, oy, scale, glows) {
+  const fr = Math.floor(T * 2.5 + w.ph) % 4, sp = (w.dir > 0 ? SPR.whaleR : SPR.whaleL)[fr];
+  const x = Math.round(w.x + ox), y = Math.round(w.y + oy);
+  if (scale === 1) {
+    g.drawImage(sp.c, x - sp.ox, y - sp.oy);
+    if (glows) for (const q of sp.glows) glows.push({ ...q, x: x + q.x, y: y + q.y });
+    if (w.calf) {
+      const cx = x - w.dir * 44, cy = y + 12 + Math.round(Math.sin(T * 0.9 + w.ph) * 2), cs = (w.dir > 0 ? SPR.whaleR : SPR.whaleL)[(fr + 1) % 4];
+      g.drawImage(cs.c, cx - (cs.ox >> 1), cy - (cs.oy >> 1), cs.c.width >> 1, cs.c.height >> 1);
+    }
+  } else g.drawImage(sp.c, x - sp.ox * scale, y - sp.oy * scale, sp.c.width * scale, sp.c.height * scale);
+}
+function drawWaterfall(g, cx, cy, side) {
+  for (let i = 4; i <= 11; i++) {
+    const x = side === 'L' ? cx - 16 + i : cx + i, yb = side === 'L' ? cy + 7 - ((15 - i) >> 1) : cy + 7 - (i >> 1);
+    const len = 64 + (i % 3) * 7, edge = i === 4 || i === 11;
+    for (let y = yb; y < yb + len; y++) {
+      const f = (y - yb) / len;
+      if (f > 0.55 && BAYER[(y & 3) * 4 + (x & 3)] / 16 < (f - 0.55) / 0.45) continue;
+      const s = ((y - Math.floor(T * 36) + i * 5) >> 2) & 3;
+      px(g, x, y, edge ? C.wa3 : s === 0 ? C.wa1 : s === 3 ? C.wa3 : C.wa2);
+    }
+  }
+  const mx = side === 'L' ? cx - 8 : cx + 8, my = (side === 'L' ? cy + 3 : cy + 3) + 62;
+  for (let k = 0; k < 6; k++) { const a = T * 2 + k; px(g, Math.round(mx + Math.sin(a * 1.3) * 7), Math.round(my + Math.cos(a) * 3), '#ffffff'); }
+}
+function drawWalker(g, w, ox, oy, glows) {
+  const p = { x: (w.x - w.y) * 16 + ox, y: (w.x + w.y) * 8 + oy }, x = Math.round(p.x), y = Math.round(p.y);
+  const fr = w.moving ? Math.floor(T * 6 + w.id) % 2 : 0;
+  g.globalAlpha = 0.25; rect(g, x - 2, y, 5, 1, C.ol); g.globalAlpha = 1;
+  px(g, x, y - 8, w.hat); rect(g, x - 1, y - 7, 3, 1, w.hat); rect(g, x - 2, y - 6, 5, 1, w.hat);
+  rect(g, x - 1, y - 5, 3, 1, w.skin);
+  rect(g, x - 1, y - 4, 3, 3, w.robe); px(g, x - 2, y - 3, w.robe); px(g, x + 2, y - 3, w.robe);
+  if (fr) { px(g, x - 1, y - 1, C.ol); px(g, x + 1, y - 1, C.ol); } else px(g, x, y - 1, C.ol);
+  glows.push({ x: x + 2, y: y - 3, r: 4, col: 'rgba(255,210,120,0.75)', core: C.y1 });
+}
+
+function render() {
+  const sk = skyAt(S.tod), g = buf.g, W = wl.g, glows = [];
+  const ox = Math.round(bufW / 2 - camX), oy = Math.round(bufH / 2 - camY);
+  if (massDirty) buildMass();
+
+  // --- langit ---
+  drawSkyCache(sk);
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+  g.drawImage(skyC.c, 0, 0);
+  drawSkyDecor(g, sk);
+
+  // --- lapisan dunia ---
+  W.clearRect(0, 0, bufW, bufH);
+  const par = (p, wx, wy) => [Math.round((wx - camX) * p + bufW / 2), Math.round((wy - camY) * p + bufH / 2)];
+  // pulau-pulau jauh
+  W.globalAlpha = 0.75;
+  [[-260, -40, 0], [230, 10, 1], [60, -120, 2], [-120, 120, 2], [330, -110, 1]].forEach(([fx, fy, v], i) => {
+    const s = SPR.far[v], [x, y] = par(0.3, fx + Math.sin(T * 0.2 + i) * 4, fy + 140 + Math.sin(T * 0.3 + i * 2) * 3);
+    W.drawImage(s.c, x - s.ox, y - s.oy);
+  });
+  // paus jauh
+  W.globalAlpha = 0.55;
+  for (const w of backWhales) { const [x, y] = par(0.45, w.x, w.y + 120 + Math.sin(T * 0.5 + w.ph) * 4); drawWhale(W, { ...w, x: x, y: y }, 0, 0, 0.5); }
+  W.globalAlpha = 1;
+  // lautan awan belakang
+  const sea = mass ? mass.bottomY : 300;
+  for (let k = 0; k < 16; k++) {
+    const s = SPR.cloud[k % 4], span = 1100, wx = ((k * 73 + T * 4) % span) - span / 2 + (mass ? mass.midX : 0), wy = sea - 26 + hash(k, 7) * 26;
+    const [x, y] = par(0.7, wx, wy); W.drawImage(s.c, x - s.ox, y - s.oy);
+  }
+  for (let k = 0; k < 4; k++) { // awan tinggi
+    const s = SPR.cloud[(k + 1) % 4], span = 900, wx = ((k * 211 + T * 6) % span) - span / 2, wy = D.bounds.minY - 120 + hash(k, 3) * 60;
+    const [x, y] = par(0.6, wx, wy); W.globalAlpha = 0.85; W.drawImage(s.c, x - s.ox, y - s.oy); W.globalAlpha = 1;
+  }
+
+  // massa batu + sisi pulau + air terjun
+  W.drawImage(mass.c, mass.x0 + ox, mass.y0 + oy);
+  for (const q of mass.glows) glows.push({ ...q, x: q.x + ox, y: q.y + oy });
+  for (const [gx, gy] of D.order) {
+    const p = tileXY(gx, gy), cx = p.x + ox, cy = p.y + oy, v = Math.floor(hash(gx, gy) * 3);
+    const eL = !isLand(gx, gy + 1), eR = !isLand(gx + 1, gy), b = bldAt(gx, gy);
+    if (eL) W.drawImage(SPR.edgeL[v].c, cx - 17, cy - 9);
+    if (eR) W.drawImage(SPR.edgeR[v].c, cx - 17, cy - 9);
+    if (b === 'kolam') { if (eL) drawWaterfall(W, cx, cy, 'L'); if (eR) drawWaterfall(W, cx, cy, 'R'); }
+  }
+  // permukaan + benda rata tanah
+  for (const [gx, gy] of D.order) {
+    const p = tileXY(gx, gy), cx = p.x + ox, cy = p.y + oy, b = bldAt(gx, gy);
+    const top = SPR.top[Math.floor(hash(gx * 5, gy * 3) * 4)];
+    W.drawImage(top.c, cx - 17, cy - 9);
+    if (b && GROUND.has(b)) {
+      const s = variantOf(b, gx, gy);
+      W.drawImage(s.c, cx - s.ox, cy - s.oy);
+      for (const q of s.glows) glows.push({ ...q, x: cx + q.x, y: cy + q.y });
+    }
+  }
+  // benda tinggi + warga, urut dari belakang
+  const objs = [];
+  for (const [gx, gy] of D.order) { const b = bldAt(gx, gy); if (b && !GROUND.has(b)) objs.push({ d: gx + gy + 1, gx, gy, b }); }
+  for (const w of walkers) objs.push({ d: w.x + w.y, w });
+  objs.sort((a, b) => a.d - b.d);
+  for (const o of objs) {
+    if (o.w) { drawWalker(W, o.w, ox, oy, glows); continue; }
+    const p = tileXY(o.gx, o.gy), cx = p.x + ox, cy = p.y + oy, s = variantOf(o.b, o.gx, o.gy);
+    W.globalAlpha = 0.22; W.fillStyle = C.ol; W.beginPath(); W.ellipse(cx + 2, cy + 1, 10, 4, 0, 0, Math.PI * 2); W.fill(); W.globalAlpha = 1;
+    W.drawImage(s.c, cx - s.ox, cy - s.oy);
+    for (const q of s.glows) glows.push({ ...q, x: cx + q.x, y: cy + q.y });
+    if (s.orb) { // bola kristal mengitari menara
+      const a = T * 1.6, x = Math.round(cx + Math.cos(a) * 12), y = Math.round(cy + s.orb.y + Math.sin(a) * 4);
+      rect(W, x, y, 2, 2, C.k2); px(W, x, y, C.k1); glows.push({ x: x + 1, y: y + 1, r: 7, col: 'rgba(120,240,255,0.9)' });
+    }
+    if (s.ribbons) for (const [rx, ry, col] of s.ribbons) for (let j = 0; j < 7; j++)
+      px(W, cx + rx + Math.round(Math.sin(T * 3 + j * 0.7 + rx) * j * 0.3), cy + ry + j, col);
+  }
+  // batu-batu kecil melayang
+  const b = D.bounds;
+  [[b.minX - 34, b.maxY - 10, 0], [b.maxX + 30, b.minY + 30, 1], [b.maxX + 10, b.maxY + 34, 2]].forEach(([fx, fy, v], i) => {
+    const s = SPR.floater[v], x = Math.round(fx + ox), y = Math.round(fy + oy + Math.sin(T * 0.8 + i * 2) * 3);
+    W.drawImage(s.c, x - s.ox, y - s.oy);
+    if (v === 1) glows.push({ x, y: y - 5, r: 8, col: 'rgba(120,240,255,0.8)' });
+  });
+  // paus dekat
+  for (const w of whales) drawWhale(W, w, ox, oy, 1, glows);
+  // lentera terbang
+  for (const l of lanterns) {
+    const x = Math.round(l.x + ox + Math.sin(T * 0.8 + l.ph) * 4), y = Math.round(l.y + oy), a = Math.min(1, l.life / 3);
+    W.globalAlpha = a; rect(W, x, y, 2, 3, C.y3); px(W, x, y, C.y1); W.globalAlpha = 1;
+    glows.push({ x: x + 1, y: y + 1, r: 9, col: `rgba(255,190,110,${0.9 * a})` });
+  }
+  // awan depan
+  for (let k = 0; k < 9; k++) {
+    const s = SPR.cloud[(k + 2) % 4], span = 1000, wx = ((k * 127 - T * 7) % span + span) % span - span / 2 + (mass ? mass.midX : 0), wy = sea + 24 + hash(k, 9) * 30;
+    const [x, y] = par(1.25, wx, wy); W.drawImage(s.c, x - s.ox, y - s.oy);
+  }
+  // senja & malam mewarnai seluruh dunia
+  W.globalCompositeOperation = 'source-atop';
+  if (sk.warm > 0.01) { W.fillStyle = `rgba(255,140,100,${0.18 * sk.warm})`; W.fillRect(0, 0, bufW, bufH); }
+  if (sk.dark > 0.01) { W.fillStyle = `rgba(22,18,70,${0.62 * sk.dark})`; W.fillRect(0, 0, bufW, bufH); }
+  W.globalCompositeOperation = 'source-over';
+  g.drawImage(wl.c, 0, 0);
+
+  // --- cahaya ---
+  if (sk.dark > 0.05) {
+    g.globalCompositeOperation = 'lighter';
+    for (const q of glows) { g.globalAlpha = sk.dark; glow(g, q.x, q.y, q.r, q.col); }
+    // kunang-kunang
+    if (D.glowers.length) for (let i = 0; i < 22; i++) {
+      const [hx, hy] = D.glowers[i % D.glowers.length], p = tileXY(hx, hy);
+      const x = Math.round(p.x + ox + Math.sin(T * 0.7 + i * 1.3) * 12), y = Math.round(p.y + oy - 10 + Math.cos(T * 0.9 + i * 2.1) * 7);
+      const a = sk.dark * (0.5 + 0.5 * Math.sin(T * 3 + i)); g.globalAlpha = a;
+      glow(g, x, y, 4, 'rgba(220,255,150,0.9)'); px(g, x, y, '#f4ffc0');
+    }
+    g.globalCompositeOperation = 'source-over';
+    for (const q of glows) if (q.core) { g.globalAlpha = Math.min(1, sk.dark * 1.3); px(g, Math.round(q.x), Math.round(q.y), q.core); }
+    g.globalAlpha = 1;
+  }
+  // kilau bintang di kolam & kelopak bunga jatuh
+  for (const [gx, gy] of D.order) {
+    if (bldAt(gx, gy) !== 'kolam') continue;
+    const p = tileXY(gx, gy);
+    SPR.kolam[0].stars.forEach(([sx, sy], k) => {
+      if (Math.sin(T * 2.5 + k * 2.1 + gx) < 0.55) return;
+      const x = p.x + ox + sx, y = p.y + oy + sy;
+      px(g, x, y, '#ffffff'); px(g, x - 1, y, C.y1); px(g, x + 1, y, C.y1); px(g, x, y - 1, C.y1); px(g, x, y + 1, C.y1);
+    });
+  }
+  if (sk.dark < 0.6) for (const [gx, gy] of D.pinkTrees) for (let k = 0; k < 3; k++) {
+    const p = tileXY(gx, gy), f = (T * 0.22 + k * 0.33 + hash(gx, gy)) % 1;
+    g.globalAlpha = 1 - f; px(g, Math.round(p.x + ox - 6 + k * 5 + Math.sin(T * 2 + k) * 3 + f * 10), Math.round(p.y + oy - 26 + f * 30), k % 2 ? C.p1 : C.p2);
+  }
+  g.globalAlpha = 1;
+  // paus siap diketuk berkilau
+  for (const w of whales) if (w.cool <= 0) {
+    const x = Math.round(w.x + ox), y = Math.round(w.y + oy - 16), on = Math.floor(T * 4) % 2;
+    px(g, x, y - 1, C.y1); px(g, x, y + 1, C.y1); px(g, x - 1, y, C.y1); px(g, x + 1, y, C.y1); px(g, x, y, '#ffffff');
+    if (on) { px(g, x, y - 3, C.y2); px(g, x, y + 3, C.y2); px(g, x - 3, y, C.y2); px(g, x + 3, y, C.y2); }
+    for (let k = 0; k < 3; k++) { const a = T * 2 + k * 2.1; px(g, Math.round(x + Math.cos(a) * 20), Math.round(y + 14 + Math.sin(a) * 9), C.k1); }
+  }
+  // partikel
+  for (const s of sparks) { g.globalAlpha = Math.min(1, s.life * 2); px(g, Math.round(s.x + ox), Math.round(s.y + oy), s.col); }
+  g.globalAlpha = 1;
+
+  // --- sorotan petak & pratinjau ---
+  const blink = 0.55 + 0.45 * Math.sin(T * 6);
+  if (tool === 'perluas') for (let y = 0; y < GRID; y++) for (let x = 0; x < GRID; x++) if (canBuy(x, y)) {
+    const p = tileXY(x, y); g.globalAlpha = 0.35 + 0.25 * blink; diamondEdge(g, p.x + ox, p.y + oy, '#ffffff', 2);
+  }
+  g.globalAlpha = 1;
+  if (hover && tool) {
+    const [x, y] = bufToTile(hover[0], hover[1]), p = tileXY(x, y), cx = p.x + ox, cy = p.y + oy;
+    let ok;
+    if (tool === 'perluas') ok = canBuy(x, y) && S.kristal >= landCost();
+    else if (tool === 'hapus') ok = isLand(x, y) && !!bldAt(x, y);
+    else ok = isLand(x, y) && !bldAt(x, y) && D.warga >= BANGUNAN[tool].buka && S.kristal >= BANGUNAN[tool].harga;
+    if (inB(x, y)) {
+      if (BANGUNAN[tool] && isLand(x, y) && !bldAt(x, y)) { const s = variantOf(tool, x, y); g.globalAlpha = ok ? 0.7 : 0.35; g.drawImage(s.c, cx - s.ox, cy - s.oy); g.globalAlpha = 1; }
+      diamondEdge(g, cx, cy, ok ? C.y1 : '#ff6b7f', 1);
+    }
+  }
+
+  // --- ke layar ---
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(buf.c, 0, 0, bufW * PX, bufH * PX);
+  ctx.textAlign = 'center'; ctx.font = `700 ${Math.round(13 * dpr)}px ui-monospace, Menlo, Consolas, monospace`;
+  for (const p of popups) {
+    const x = (p.x + ox) * PX, y = (p.y + oy) * PX;
+    ctx.globalAlpha = Math.min(1, p.life * 1.5); ctx.lineWidth = 3 * dpr; ctx.strokeStyle = C.ol; ctx.strokeText(p.text, x, y);
+    ctx.fillStyle = p.col; ctx.fillText(p.text, x, y);
+  }
+  ctx.globalAlpha = 1;
+}
+function diamondEdge(g, cx, cy, col, step) {
+  g.fillStyle = col;
+  for (let i = 0; i < 32; i += step) {
+    const d = i < 16 ? 15 - i : i - 16, x = cx - 16 + i;
+    g.fillRect(x, cy - 8 + (d >> 1), 1, 1); g.fillRect(x, cy + 7 - (d >> 1), 1, 1);
+  }
+}
+
+// ---------------------------------------------------------------------
+// Mulai
+// ---------------------------------------------------------------------
+const loaded = load();
+if (!loaded) newGame();
+recompute();
+buildToolbar();
+resize();
+camX = (D.bounds.minX + D.bounds.maxX) / 2; camY = (D.bounds.minY + D.bounds.maxY) / 2 + 24;
+syncWhales();
+if (loaded) {
+  const away = Math.min(7200, Math.max(0, (Date.now() - (S.time || Date.now())) / 1000));
+  const gain = Math.floor(D.income * away * 0.5);
+  if (gain >= 1) { S.kristal += gain; setTimeout(() => toast(`Selama kamu pergi, pulau mengumpulkan ${fmt(gain)} kristal ✦`, 4000), 400); }
+}
+if (!S.seen) { $('intro').hidden = false; }
+$('b-mulai').onclick = () => { $('intro').hidden = true; S.seen = true; save(); };
+mapChanged();
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now; T += dt;
+  syncWhales(); syncWalkers();
+  update(dt); render();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
