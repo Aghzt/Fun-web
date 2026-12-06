@@ -43,6 +43,11 @@ const BIOMA = {
   kristal: { g1: '#f6f4ff', g2: '#d6d1f9', g3: '#aba4e4', g4: '#867dc9', d1: '#a497d0', d2: '#7f71b6', d3: '#5d5196', r2: C.r2, r3: C.r3, r4: C.r4, speck: 'kristal', seed: 5 },
   reruntuhan: { g1: '#fff5d6', g2: '#f1dcaa', g3: '#d5b67d', g4: '#a9885b', d1: C.d1, d2: C.d2, d3: C.d3, r2: C.r2, r3: C.r3, r4: C.r4, speck: 'slab', seed: 7 },
   sarang: { g1: '#ab9fd4', g2: '#8577b3', g3: '#645893', g4: '#4a4072', d1: '#6e5d8e', d2: '#544672', d3: '#3d3257', r2: C.r3, r3: C.r4, r4: '#2c2550', speck: 'sarang', seed: 9 },
+  // pulau liar (wilayah para penguasa)
+  bara: { g1: '#b98a76', g2: '#86605a', g3: '#664650', g4: '#4a323f', d1: '#7c4a3e', d2: '#5e3434', d3: '#41242b', r2: '#5a3a3e', r3: '#432a31', r4: '#2d1c24', speck: 'lava', seed: 13 },
+  beku: { g1: '#ffffff', g2: '#e4f1ff', g3: '#b9d4f0', g4: '#8cafd6', d1: '#a8c2e0', d2: '#7d9cc4', d3: '#5874a0', r2: '#6d86ad', r3: '#52699a', r4: '#3a4c7a', speck: 'salju', seed: 15 },
+  badai: { g1: '#c4e4d8', g2: '#8cb6ae', g3: '#66918e', g4: '#486c70', d1: '#6f7f90', d2: '#566578', d3: '#3e4a5e', r2: C.r2, r3: C.r3, r4: C.r4, speck: 'badai', seed: 17 },
+  ngarai: { g1: '#ffd8ae', g2: '#e9a878', g3: '#c88058', g4: '#9a5c3e', d1: '#b0704c', d2: '#8c5238', d3: '#663a28', r2: '#7a4a35', r3: '#5e3828', r4: '#43271d', speck: 'kerikil', seed: 19 },
 };
 function makeTopP(v, P) {
   return sprite(34, 18, 17, 9, (g, cx, cy) => {
@@ -70,6 +75,16 @@ function makeTopP(v, P) {
         const pink = (v + k) % 3 === 0; px(g, x, y, pink ? C.kp2 : C.k2); px(g, x, y - 1, pink ? C.kp1 : C.k1);
       } else if (P.speck === 'sarang') {
         px(g, x, y, r > 0.5 ? '#ff6fd8' : P.g4); if (r > 0.5) px(g, x, y + 1, P.g4);
+      } else if (P.speck === 'lava') {
+        if (r > 0.5) { px(g, x, y, '#ff8a3d'); px(g, x + 1, y, '#ffd36b'); px(g, x - 1, y + 1, '#e8553a'); }
+        else { px(g, x, y, P.g4); px(g, x + 1, y, P.g3); }
+      } else if (P.speck === 'salju') {
+        if (r > 0.55) { px(g, x, y, '#9fe6ff'); px(g, x, y - 1, '#ffffff'); } else { px(g, x, y, P.g3); px(g, x + 1, y, P.g3); }
+      } else if (P.speck === 'badai') {
+        if (r > 0.6) { px(g, x, y, '#fff27a'); px(g, x + 1, y - 1, '#fff27a'); px(g, x, y - 2, '#fffbd0'); }
+        else { px(g, x, y, P.g4); px(g, x - 1, y - 1, P.g3); px(g, x + 1, y - 1, P.g3); }
+      } else if (P.speck === 'kerikil') {
+        px(g, x, y, P.g4); px(g, x + 1, y, r > 0.5 ? P.g1 : P.g3); if (r > 0.7) px(g, x - 2, y + 1, P.g4);
       } else if (r > 0.6) { px(g, x, y, C.g3); px(g, x - 1, y - 1, C.g3); px(g, x + 1, y - 1, C.g2); }
     }
   }, { outline: false });

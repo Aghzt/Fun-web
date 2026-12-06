@@ -6,9 +6,14 @@ const MUSUH = {
   bat: { nama: 'Kelelawar Kabut', hp: 10, dmg: 5, sp: 2.4, exp: 7, drop: 3, r: 0.3, aggro: 6.5, fly: true },
   eye: { nama: 'Mata Kabut', hp: 24, dmg: 7, sp: 0, exp: 11, drop: 5, r: 0.4, aggro: 6.8, fly: true },
   core: { nama: 'Inti Kabut', hp: 80, dmg: 0, sp: 0, exp: 40, drop: 24, r: 0.6, core: true },
-  boss: { nama: 'Raksasa Kabut', hp: 1400, dmg: 12, sp: 1.0, exp: 160, drop: 80, r: 1.0, boss: true, aggro: 14 },
+  boss: { nama: 'Raksasa Kabut', hp: 1400, dmg: 12, sp: 1.0, exp: 160, drop: 80, r: 1.0, boss: true, aggro: 14, jiwa: 'kabut' },
+  // penguasa pulau liar: tidak dikalikan KUAT, kekuatannya diserap Cermin Jiwa
+  golem: { nama: 'Golem Batu Tua', hp: 560, dmg: 12, sp: 0.9, exp: 90, drop: 24, r: 0.8, elite: true, aggro: 12, jiwa: 'batu' },
+  salamander: { nama: 'Salamander Bara', hp: 660, dmg: 11, sp: 1.7, exp: 120, drop: 26, r: 0.75, elite: true, aggro: 12, jiwa: 'api' },
+  serigala: { nama: 'Serigala Es', hp: 740, dmg: 12, sp: 2.7, exp: 140, drop: 26, r: 0.6, elite: true, aggro: 12, jiwa: 'es' },
+  elang: { nama: 'Elang Petir', hp: 800, dmg: 13, sp: 2.4, exp: 160, drop: 26, r: 0.6, elite: true, aggro: 12, jiwa: 'petir', fly: true },
 };
-const KUAT = { jamur: 1, kristal: 1.35, reruntuhan: 1.7, sarang: 1 };
+const KUAT = { jamur: 1, kristal: 1.35, reruntuhan: 1.7, sarang: 1, ngarai: 1.6, bara: 2.0, beku: 2.3, badai: 2.6 };
 const SKILL = { serang: { cd: 0.3, mp: 0 }, angin: { cd: 2.6, mp: 6 }, dash: { cd: 0.85, mp: 0 }, bintang: { cd: 6, mp: 12 } };
 const SIAPA = { nirmala: 'Nirmala · Paus Agung', kabut: 'Raksasa Kabut', jamur: 'Roh Jamur', kristal: 'Roh Kristal', bintang: 'Roh Bintang' };
 const NADA = { nirmala: 330, kabut: 150, hero: 620, jamur: 720, kristal: 900, bintang: 1000 };
@@ -16,12 +21,14 @@ const SPEED = 3.6;
 
 function defaultRpg() {
   return { nama: '', lvl: 1, exp: 0, hp: 40, mp: 20, x: 7.5, y: 7.5, ram: 2, intro: false, murni: {}, peti: {}, boss: false, mode: 'jelajah', kunjung: {},
-    up: {}, misi: {}, bunuh: 0, drone: false, kalung: false, kotaTip: false, kotaKabar: false, ketemu: {} };
+    up: {}, misi: {}, bunuh: 0, drone: false, kalung: false, kotaTip: false, kotaKabar: false, ketemu: {},
+    tiru: {}, slot: [null, null], liarKabar: false, cerminTahu: false };
 }
 const UPG = k => S.rpg.up[k] || 0;
-const maxHp = () => 40 + (S.rpg.lvl - 1) * 10 + UPG('jubah') * 10 + (S.rpg.kalung ? 20 : 0);
-const maxMp = () => 20 + (S.rpg.lvl - 1) * 4 + Math.min(3, D.counts.menara || 0) * 6 + UPG('mana') * 6;
-const atk = () => 6 + (S.rpg.lvl - 1) * 2 + UPG('tongkat') * 2;
+const punya = k => (S.rpg.tiru && S.rpg.tiru[k]) || 0; // tingkat skill hasil Cermin Jiwa (0 = belum)
+const maxHp = () => 40 + (S.rpg.lvl - 1) * 10 + UPG('jubah') * 10 + (S.rpg.kalung ? 20 : 0) + (punya('es') ? 15 : 0);
+const maxMp = () => 20 + (S.rpg.lvl - 1) * 4 + Math.min(3, D.counts.menara || 0) * 6 + UPG('mana') * 6 + (punya('kabut') ? 10 : 0);
+const atk = () => Math.round((6 + (S.rpg.lvl - 1) * 2 + UPG('tongkat') * 2) * (punya('api') ? 1.1 : 1));
 const expNeed = l => Math.round(18 * Math.pow(l, 1.5));
 const ramCap = () => Math.min(6, 2 + (D.counts.kebun || 0)) + UPG('kantong');
 const diKota = () => { const ia = islandAt(S.rpg.x, S.rpg.y); return ia >= 0 && !!PULAU[ia].aman; };
@@ -30,7 +37,7 @@ const murniCount = () => PULAU_BIASA.filter(P => S.rpg.murni[P.id]).length;
 const jelajah = () => S.rpg.mode === 'jelajah';
 
 const H = { fx: 1, fy: 0, moving: false, walkT: 0, inv: 0, cast: 0, dash: 0, dvx: 0, dvy: 0, kx: 0, ky: 0, calm: 5, dead: 0,
-  cd: { serang: 0, angin: 0, dash: 0, bintang: 0 }, trail: [], area: undefined };
+  cd: { serang: 0, angin: 0, dash: 0, bintang: 0, api: 0, es: 0, petir: 0, batu: 0, kabut: 0 }, trail: [], area: undefined, batu: 0 };
 const foes = [], shots = [], drops = [], rings = [], stars = [];
 let shake = 0, hitstop = 0, bossFoe = null;
 const INPUT = { jx: 0, jy: 0, keys: new Set(), fire: false, aim: null };
@@ -40,10 +47,19 @@ const toScr = (x, y) => ({ x: (x - y) * 16, y: (x + y) * 8 });
 // Musuh
 // ---------------------------------------------------------------------
 function spawnFoe(type, x, y, pi) {
-  const T = MUSUH[type], k = KUAT[PULAU[pi].bioma] || 1;
+  const T = MUSUH[type], k = T.elite ? 1 : KUAT[PULAU[pi].bioma] || 1;
   const e = { type, T, x, y, pi, hp: Math.round(T.hp * k), max: Math.round(T.hp * k), dmg: Math.round(T.dmg * (0.6 + 0.4 * k)), kx: 0, ky: 0,
     t: Math.random() * 1.2, z: 0, flash: 0, cd: 1.5 + Math.random() * 2, hop: 0, land: 0, ph: Math.random() * 6, state: 'jalan', tx: x, ty: y, minion: 0, away: 0 };
+  if (T.elite) { e.state = 'diam'; e.face = 1; e.anim = 0; e.z = T.fly ? 16 : 0; }
   foes.push(e); return e;
+}
+// Pulau liar: makhluk liar berwarna wilayah + penguasanya (muncul lagi 2,5 menit setelah dikalahkan).
+function spawnLiar(pi) {
+  const P = PULAU[pi]; P.spawned = true;
+  const spots = P.tiles.filter(([x, y]) => !blockedTile(x, y) && Math.hypot(x - P.core[0], y - P.core[1]) > 3.2
+    && !PULAU.some(Q => Q.bridge.some(([bx, by]) => Math.abs(bx - x) + Math.abs(by - y) < 5))).sort(() => Math.random() - 0.5);
+  for (const [type, n] of P.musuh) for (let i = 0; i < n && spots.length; i++) { const [x, y] = spots.pop(); spawnFoe(type, x + 0.5, y + 0.5, pi); }
+  if (rpgT >= (P.eliteT || 0)) spawnFoe(P.elite, P.core[0] + 0.5, P.core[1] + 0.5, pi);
 }
 function spawnIsland(pi) {
   const P = PULAU[pi]; P.spawned = true;
@@ -70,7 +86,7 @@ function foeFree(e) {
     for (const [ax, ay] of [[x - r, y - r], [x + r, y - r], [x - r, y + r], [x + r, y + r]]) {
       const tx = Math.floor(ax), ty = Math.floor(ay);
       if (!inW(tx, ty) || WT[wIdx(tx, ty)] !== 2 || WI[wIdx(tx, ty)] !== e.pi) return false;
-      if (!e.T.fly && !e.T.boss) { const d = DEKOR.get(wIdx(tx, ty)); if (d && d.block) return false; }
+      if (!e.T.fly && !e.T.boss && !e.T.elite) { const d = DEKOR.get(wIdx(tx, ty)); if (d && d.block) return false; }
     }
     return true;
   };
@@ -87,8 +103,13 @@ function moveBy(e, dx, dy, r, ok) {
 function heroHere(e) { return islandAt(S.rpg.x, S.rpg.y) === e.pi; }
 function updateFoe(e, dt) {
   const dx = S.rpg.x - e.x, dy = S.rpg.y - e.y, d = Math.hypot(dx, dy) || 1, T = e.T, ok = foeFree(e);
-  const aggro = T.aggro && d < T.aggro && heroHere(e) && !H.dead;
   e.flash = Math.max(0, e.flash - dt); e.land = Math.max(0, e.land - dt);
+  if (e.bakar > 0) { // terbakar Napas Api
+    e.bakar -= dt; e.bakarT = (e.bakarT || 0) - dt;
+    if (e.bakarT <= 0) { e.bakarT = 0.5; hurtFoe(e, e.bakarDmg, 0, 0, 0, true); if (e.dead) return; }
+  }
+  if (e.slow > 0) { e.slow -= dt; dt *= 0.45; } // diperlambat Tombak Es
+  const aggro = T.aggro && d < T.aggro && heroHere(e) && !H.dead;
   if (e.kx || e.ky) { moveBy(e, e.kx * dt, e.ky * dt, T.r * 0.8, ok); e.kx *= Math.pow(0.004, dt); e.ky *= Math.pow(0.004, dt); if (Math.abs(e.kx) + Math.abs(e.ky) < 0.05) e.kx = e.ky = 0; }
   if (e.type === 'slime') {
     e.t -= dt;
@@ -131,8 +152,9 @@ function updateFoe(e, dt) {
       }
     }
   } else if (e.type === 'boss') updateBoss(e, dt, dx, dy, d, ok);
+  else if (T.elite) updateElite(e, dt, dx, dy, d, ok);
   // sentuhan melukai pahlawan
-  if (T.dmg && !H.dead && e.state !== 'tidur' && d < T.r + 0.3 && e.z < 14 && H.inv <= 0 && H.dash <= 0) {
+  if (T.dmg && !H.dead && e.state !== 'tidur' && e.state !== 'diam' && d < T.r + 0.3 && e.z < 14 && H.inv <= 0 && H.dash <= 0) {
     hurtHero(e.dmg, dx / d, dy / d);
     if (e.type === 'bat') { e.state = 'mundur'; e.t = 0.8; }
   }
@@ -189,8 +211,9 @@ function updateBoss(e, dt, dx, dy, d, ok) {
 const penjaga = pi => foes.filter(f => f.pi === pi && !f.T.core && !f.minion && !f.dead).length;
 const shielded = e => !!e.T.core && penjaga(e.pi) > 0;
 let shieldTip = false;
-function hurtFoe(e, dmg, kx, ky, kb) {
+function hurtFoe(e, dmg, kx, ky, kb, tenang) {
   if (e.dead || e.state === 'tidur') return;
+  if (e.state === 'diam') bangunElite(e);
   if (shielded(e)) {
     if (rpgT - (e.shT || -9) > 0.7) { e.shT = rpgT; const p = toScr(e.x, e.y); popup(p.x, p.y - 44, 'Perisai!', '#ff9fe0'); }
     burstW(e.x, e.y, 4, ['#ff9fe0', '#ffffff'], 25, 20);
@@ -198,18 +221,23 @@ function hurtFoe(e, dmg, kx, ky, kb) {
     if (!shieldTip) { shieldTip = true; toast(`Inti Kabut dilindungi perisai. Kalahkan dulu makhluk kabut di pulau ini (${penjaga(e.pi)} lagi).`, 4000); }
     return;
   }
-  const crit = Math.random() < 0.1, n = Math.max(1, Math.round(dmg * (0.85 + Math.random() * 0.3) * (crit ? 1.8 : 1)));
-  e.hp -= n; e.flash = 0.12; sfx('kena');
-  if (!e.T.core && !e.T.boss) { e.kx += kx * kb; e.ky += ky * kb; }
-  const p = toScr(e.x, e.y); popup(p.x, p.y - e.z - 22, crit ? n + '!' : '' + n, crit ? '#ffe27a' : '#ffffff');
-  burstW(e.x, e.y, 6, [C.k1, '#ffffff', KB[0]], 30, e.z + 6);
-  hitstop = Math.max(hitstop, crit ? 0.06 : 0.035); shake = Math.max(shake, crit ? 2.5 : 1.2);
+  const crit = !tenang && Math.random() < 0.1, n = Math.max(1, Math.round(dmg * (0.85 + Math.random() * 0.3) * (crit ? 1.8 : 1)));
+  e.hp -= n; e.flash = 0.12;
+  if (!e.T.core && !e.T.boss && !e.T.elite) { e.kx += kx * kb; e.ky += ky * kb; }
+  const p = toScr(e.x, e.y); popup(p.x, p.y - e.z - 22, crit ? n + '!' : '' + n, crit ? '#ffe27a' : tenang ? '#ffb36b' : '#ffffff');
+  if (!tenang) {
+    sfx('kena'); burstW(e.x, e.y, 6, [C.k1, '#ffffff', KB[0]], 30, e.z + 6);
+    hitstop = Math.max(hitstop, crit ? 0.06 : 0.035); shake = Math.max(shake, crit ? 2.5 : 1.2);
+  }
   if (e.hp <= 0) killFoe(e);
 }
 function killFoe(e) {
   e.dead = true; foes.splice(foes.indexOf(e), 1); sfx('mati');
-  if (!e.T.core && !e.T.boss) { S.rpg.bunuh++; if (typeof majuBuru === 'function') majuBuru(); }
-  burstW(e.x, e.y, e.T.boss ? 60 : 18, [KB[0], KB[1], '#ff7ad9', '#ffffff'], e.T.boss ? 90 : 45, e.z + 6);
+  if (!e.T.core && !e.T.boss && !e.T.elite) { S.rpg.bunuh++; if (typeof majuBuru === 'function') majuBuru(); }
+  const besar = e.T.boss || e.T.elite;
+  burstW(e.x, e.y, besar ? 60 : 18, e.T.elite ? WARNA_JIWA[e.T.jiwa] : [KB[0], KB[1], '#ff7ad9', '#ffffff'], besar ? 90 : 45, e.z + 6);
+  if (e.T.elite) { PULAU[e.pi].eliteT = rpgT + 150; shake = Math.max(shake, 8); }
+  if (e.T.jiwa) serap(e);
   gainExp(e.T.exp * (e.minion ? 0.5 : 1));
   const total = Math.round(e.T.drop * (KUAT[PULAU[e.pi].bioma] || 1) * (e.minion ? 0.5 : 1)), pieces = Math.min(8, Math.max(1, Math.round(total / 3)));
   for (let i = 0; i < pieces; i++) {
@@ -219,13 +247,19 @@ function killFoe(e) {
   if (e.type === 'core') purify(e.pi);
   if (e === bossFoe) { bossFoe = null; bossDefeated(); }
 }
-function fireShot(x, y, a, sp, dmg, kind, life) { shots.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, dmg, kind, life, z: kind === 'cahaya' ? 11 : 8 }); }
+// ally: peluru milik pahlawan · pierce: menembus musuh · efek: 'es' memperlambat
+function fireShot(x, y, a, sp, dmg, kind, life, o = {}) {
+  shots.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, dmg, kind, life, z: o.z ?? (kind === 'cahaya' ? 11 : 8),
+    ally: kind === 'cahaya' || !!o.ally, pierce: !!o.pierce, efek: o.efek || null, hit: o.pierce ? new Set() : null });
+}
 
 // ---------------------------------------------------------------------
 // Pahlawan
 // ---------------------------------------------------------------------
 function hurtHero(dmg, nx, ny) {
-  S.rpg.hp -= dmg; H.inv = 0.9; sfx('luka'); H.calm = 0; H.kx = nx * 7; H.ky = ny * 7; shake = Math.max(shake, 3.5);
+  dmg = Math.max(1, Math.round(dmg * (punya('batu') ? 0.9 : 1) * (H.batu > 0 ? 0.4 : 1)));
+  S.rpg.hp -= dmg; H.inv = 0.9; H.calm = 0; shake = Math.max(shake, H.batu > 0 ? 1.5 : 3.5);
+  if (H.batu > 0) { sfx('batu'); burstW(S.rpg.x, S.rpg.y, 6, ['#e2d0b0', '#b39878'], 25, 10); } else { sfx('luka'); H.kx = nx * 7; H.ky = ny * 7; }
   const p = toScr(S.rpg.x, S.rpg.y); popup(p.x, p.y - 30, '-' + dmg, '#ff7a8a');
   burstW(S.rpg.x, S.rpg.y, 8, ['#ff7a8a', '#ffffff'], 30, 10);
   if (S.rpg.hp <= 0) faint();
@@ -283,7 +317,7 @@ function useSkill(k) {
     rings.push({ x: X, y: Y, r0: 0.1, r1: 1.6, life: 0.3, max: 0.3, col: '#ffffff' });
     burstW(X, Y, 18, [C.t1, C.t2, '#ffffff'], 70, 6);
     for (const e of [...foes]) { const dx = e.x - X, dy = e.y - Y, d = Math.hypot(dx, dy) || 1; if (d < 2.3 + e.T.r) hurtFoe(e, atk() * 1.3, dx / d, dy / d, 9); }
-    for (let i = shots.length - 1; i >= 0; i--) if (shots[i].kind === 'kabut' && Math.hypot(shots[i].x - X, shots[i].y - Y) < 2.4) { burstW(shots[i].x, shots[i].y, 4, ['#ffffff', C.t1], 20, 8); shots.splice(i, 1); }
+    for (let i = shots.length - 1; i >= 0; i--) if (!shots[i].ally && Math.hypot(shots[i].x - X, shots[i].y - Y) < 2.4) { burstW(shots[i].x, shots[i].y, 4, ['#ffffff', C.t1], 20, 8); shots.splice(i, 1); }
   } else if (k === 'dash') {
     const dir = heroDir() || [H.fx, H.fy];
     sfx('dash'); H.dash = 0.17; H.dvx = dir[0] * 15; H.dvy = dir[1] * 15; H.inv = Math.max(H.inv, 0.25);
@@ -324,12 +358,12 @@ function updateHero(dt) {
   if (H.dash > 0) {
     H.dash -= dt; vx = H.dvx; vy = H.dvy;
     H.trail.push({ x: R.x, y: R.y, life: 0.25, front: H.fx + H.fy >= 0, right: H.fx - H.fy >= 0 });
-  } else if (dir) { vx = dir[0] * SPEED * dir[2]; vy = dir[1] * SPEED * dir[2]; H.fx = dir[0]; H.fy = dir[1]; }
+  } else if (dir) { const sp = SPEED * (punya('petir') ? 1.1 : 1); vx = dir[0] * sp * dir[2]; vy = dir[1] * sp * dir[2]; H.fx = dir[0]; H.fy = dir[1]; }
   H.moving = !!dir || H.dash > 0;
   if (H.moving) H.walkT += dt * (dir ? dir[2] : 1);
   vx += H.kx; vy += H.ky; H.kx *= Math.pow(0.002, dt); H.ky *= Math.pow(0.002, dt);
   if (vx || vy) moveBy(R, vx * dt, vy * dt, 0.22, freeAt);
-  for (const e of foes) if (e.T.core || e.T.boss) { // jangan menembus inti/boss
+  for (const e of foes) if (e.T.core || e.T.boss || (e.T.elite && !e.T.fly)) { // jangan menembus inti/boss/penguasa
     const dx = R.x - e.x, dy = R.y - e.y, d = Math.hypot(dx, dy), m = e.T.r + 0.25;
     if (d < m && d > 0.001 && freeAt(e.x + dx / d * m, e.y + dy / d * m, 0.22)) { R.x = e.x + dx / d * m; R.y = e.y + dy / d * m; }
   }
@@ -338,6 +372,7 @@ function updateHero(dt) {
   const home = islandAt(R.x, R.y) === -2;
   R.mp = Math.min(maxMp(), R.mp + dt * (home ? 8 : 2.5));
   if (H.calm > 4 || home) R.hp = Math.min(maxHp(), R.hp + dt * (home ? 8 : 1));
+  H.batu = Math.max(0, H.batu - dt);
   if (!home) H.away = true;
   if (home && R.ram < ramCap()) { R.ram = ramCap(); if (R.intro && H.away) toast(`Ramuan Bulan diisi ulang (${R.ram}). Tambah Kebun Bulan untuk membawa lebih banyak.`, 2600); }
   if (home) H.away = false;
@@ -356,7 +391,8 @@ function updateHero(dt) {
         if (P.kota) {
           areaCard(P.nama, 'Kota masa depan · Zona aman');
           if (!R.kotaTip) { R.kotaTip = true; setTimeout(() => toast(COARSE ? 'Dekati warga lalu tekan tombol 💬 untuk bicara.' : 'Dekati warga lalu tekan E atau Spasi untuk bicara.', 5000), 1500); }
-        } else areaCard(P.nama, isKabut(P) ? `Dikuasai Kabut · ${P.lv}` : 'Sudah dimurnikan · sisa kabut masih berkeliaran');
+        } else if (P.liar) areaCard(P.nama, `Wilayah ${MUSUH[P.elite].nama} · ${P.lv}`);
+        else areaCard(P.nama, isKabut(P) ? `Dikuasai Kabut · ${P.lv}` : 'Sudah dimurnikan · sisa kabut masih berkeliaran');
       }
     }
   }
@@ -378,7 +414,8 @@ function updateRPG(dt) {
     if (P.aman) return;
     const d = Math.hypot(S.rpg.x - P.cx, S.rpg.y - P.cy);
     if (!P.spawned && d < 22) {
-      if (isKabut(P)) { if (!(P.boss && S.rpg.boss)) spawnIsland(i); }
+      if (P.liar) { if (S.rpg.intro) spawnLiar(i); }
+      else if (isKabut(P)) { if (!(P.boss && S.rpg.boss)) spawnIsland(i); }
       else if (!P.boss && S.rpg.intro && rpgT >= (P.sisaT || 0)) spawnSisa(i);
     } else if (P.spawned && d > 32) despawnIsland(i);
   });
@@ -386,14 +423,16 @@ function updateRPG(dt) {
   for (let i = shots.length - 1; i >= 0; i--) {
     const s = shots[i]; s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt;
     let done = s.life <= 0;
-    if (!done && s.kind === 'cahaya') {
-      for (const e of foes) if (e.state !== 'tidur' && Math.hypot(e.x - s.x, e.y - s.y) < e.T.r + 0.28) {
-        const L = Math.hypot(s.vx, s.vy); hurtFoe(e, s.dmg, s.vx / L, s.vy / L, 4); done = true; break;
+    if (!done && s.ally) {
+      for (const e of foes) if (e.state !== 'tidur' && !(s.hit && s.hit.has(e)) && Math.hypot(e.x - s.x, e.y - s.y) < e.T.r + 0.28) {
+        const L = Math.hypot(s.vx, s.vy); hurtFoe(e, s.dmg, s.vx / L, s.vy / L, 4);
+        if (s.efek === 'es' && !e.dead) e.slow = 2.6;
+        if (s.pierce) s.hit.add(e); else { done = true; break; }
       }
     } else if (!done && !H.dead && Math.hypot(S.rpg.x - s.x, S.rpg.y - s.y) < 0.4 && H.inv <= 0 && H.dash <= 0) {
       const L = Math.hypot(s.vx, s.vy); hurtHero(s.dmg, s.vx / L, s.vy / L); done = true;
     }
-    if (done) { burstW(s.x, s.y, 5, s.kind === 'cahaya' ? [C.k1, '#ffffff'] : ['#ff7ad9', KB[0]], 25, s.z); shots.splice(i, 1); }
+    if (done) { burstW(s.x, s.y, 5, WARNA_PELURU[s.kind] || ['#ff7ad9', KB[0]], 25, s.z); shots.splice(i, 1); }
   }
   for (let i = stars.length - 1; i >= 0; i--) {
     const s = stars[i];
@@ -418,6 +457,7 @@ function updateRPG(dt) {
       const p = toScr(S.rpg.x, S.rpg.y); popup(p.x + (Math.random() - 0.5) * 10, p.y - 28, `+${Math.round(c.val)} ✦`);
     } else if (c.t > 30) drops.splice(i, 1);
   }
+  updateJiwa(dt);
   // peti harta
   for (const [k, d] of DEKOR) if (d.t === 'peti' && !S.rpg.peti[d.key] && Math.hypot(d.x + 0.5 - S.rpg.x, d.y + 0.5 - S.rpg.y) < 1.25) openChest(d);
 }
@@ -543,7 +583,7 @@ function afterStatusIntro() {
     { who: 'nirmala', t: 'Kekuatan unikmu, Arsitek Langit, juga bisa membangun pulau ini menjadi kota. Kota yang kuat akan membuatmu makin kuat.' },
     { who: 'nirmala', t: 'Tapi kamu tidak sendirian. Di selatan ada Cakrawala, kota besar tempat manusia, elf, dwarf, dan banyak ras lain hidup bersama. Mampirlah dulu ke sana.' },
   ], () => {
-    S.rpg.intro = true; S.rpg.kotaKabar = true; save();
+    S.rpg.intro = true; S.rpg.kotaKabar = true; S.rpg.liarKabar = true; save();
     toast(COARSE ? 'Geser sisi kiri layar untuk berjalan. Tombol ✦ untuk menembak Bola Cahaya.' : 'WASD/panah untuk berjalan · Spasi/J menembak · E bicara · K angin · L lari · H ramuan', 6000);
   });
 }
@@ -561,34 +601,47 @@ function openStatus(intro) {
     li(true, 'Bola Cahaya: tembakan sihir') + li(true, 'Hembusan Angin: dorong musuh di sekitar (6 MP)') + li(true, 'Langkah Angin: lari kilat menghindar') +
     li(bintangOK(), `Hujan Bintang: bintang jatuh ke musuh (12 MP)${bintangOK() ? '' : ' · butuh Menara Penyihir'}`) + '</ul>' +
     `<p class="kota">Dari kota: ramuan ${R.ram}/${ramCap()} (Kebun Bulan) · MP +${Math.min(3, D.counts.menara || 0) * 6} (Menara) · pendapatan +${murniCount() * 10}%</p>` +
-    (intro ? '' : perlengkapanHTML() + misiSampinganHTML());
+    (intro ? '' : cerminHTML() + perlengkapanHTML() + misiSampinganHTML());
   $('st-peta').hidden = !!intro;
   $('st-tutup').textContent = intro ? 'Lanjut' : 'Tutup';
   if (!intro) drawPeta();
   $('statusWin').hidden = false;
 }
 function closeStatus() { $('statusWin').hidden = true; if (statusIntro) { statusIntro = false; afterStatusIntro(); } }
+let petaBatas = null;
 function drawPeta() {
-  const cvp = $('st-peta'), g = cvp.getContext('2d'), sc = 2.6, W = cvp.width, Hh = cvp.height;
+  const cvp = $('st-peta'), g = cvp.getContext('2d'), W = cvp.width, Hh = cvp.height;
+  if (!petaBatas) { // batas semua daratan dalam koordinat layar isometrik
+    let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9;
+    for (let y = WMIN; y < WMAX; y++) for (let x = WMIN; x < WMAX; x++) if (kindAt(x, y)) { u0 = Math.min(u0, x - y); u1 = Math.max(u1, x - y); v0 = Math.min(v0, x + y); v1 = Math.max(v1, x + y); }
+    petaBatas = { u0, u1, v0, v1 };
+  }
+  const B = petaBatas, sc = Math.min((W - 14) / (B.u1 - B.u0 + 1), (Hh - 14) / ((B.v1 - B.v0 + 1) * 0.5));
+  const uc = (B.u0 + B.u1) / 2, vc = (B.v0 + B.v1) / 2;
   g.fillStyle = '#1c143a'; g.fillRect(0, 0, W, Hh);
-  const P2 = (x, y) => [W / 2 + (x - y) * sc, Hh / 2 + (x + y - 22) * sc * 0.5];
+  const P2 = (x, y) => [W / 2 + (x - y - uc) * sc, Hh / 2 + (x + y - vc) * sc * 0.5];
+  const WARNA = { jamur: '#7fd6a8', kristal: '#cfc9f7', reruntuhan: '#f0d9a6', sarang: '#8577b3', kota: '#9fe6fa', bara: '#c9745a', beku: '#e4f1ff', badai: '#8cb6ae', ngarai: '#e9a878' };
   for (let y = WMIN; y < WMAX; y++) for (let x = WMIN; x < WMAX; x++) {
     const k = kindAt(x, y); if (!k) continue;
     let col = '#8fe08a';
     if (k === 3) col = WALL.has(wIdx(x, y)) && wallUp() ? '#6a3f8c' : '#e8ecff';
-    else if (k === 2) { const P = PULAU[WI[wIdx(x, y)]]; col = isKabut(P) ? '#4b3a72' : { jamur: '#7fd6a8', kristal: '#cfc9f7', reruntuhan: '#f0d9a6', sarang: '#8577b3', kota: '#9fe6fa' }[P.bioma]; }
+    else if (k === 2) { const P = PULAU[WI[wIdx(x, y)]]; col = isKabut(P) ? '#4b3a72' : WARNA[P.bioma]; }
     else if (bldAt(x, y)) col = '#ffe27a';
     const [sx, sy] = P2(x, y); g.fillStyle = col; g.fillRect(Math.round(sx), Math.round(sy), Math.ceil(sc * 1.1), Math.ceil(sc * 0.6));
   }
-  g.font = '700 10px "Pixelify Sans", monospace'; g.textAlign = 'center';
+  g.font = '700 9px "Pixelify Sans", monospace'; g.textAlign = 'center'; g.lineWidth = 3; g.strokeStyle = '#1c143a'; g.lineJoin = 'round';
+  const label = (txt, x, y, col) => {
+    const w = g.measureText(txt).width / 2 + 3; x = clamp(x, w, W - w);
+    g.strokeText(txt, x, y); g.fillStyle = col; g.fillText(txt, x, y);
+  };
   for (const P of PULAU) {
-    const [sx, sy] = P2(P.cx, P.cy), low = P.cx + P.cy > 20;
-    g.fillStyle = P.kota ? '#7ff5ff' : isKabut(P) ? '#ff9fe0' : '#ffffff';
-    g.fillText((isKabut(P) || P.kota ? '' : '✓ ') + P.nama, sx, P.kota ? sy + 3 : low ? sy + 26 : sy - 20);
+    const [sx, sy] = P2(P.cx, P.cy);
+    if (P.liar) { const ok = !!(S.rpg.tiru && S.rpg.tiru[MUSUH[P.elite].jiwa]); label((ok ? '★ ' : '⚔ ') + P.nama, sx, sy + 3, ok ? '#ffe27a' : '#ffb36b'); }
+    else label((isKabut(P) || P.kota ? '' : '✓ ') + P.nama, sx, sy + 3, P.kota ? '#7ff5ff' : isKabut(P) ? '#ff9fe0' : '#ffffff');
   }
   for (const d of droneHilang()) { const [sx, sy] = P2(d.x, d.y); g.fillStyle = Math.floor(rpgT * 3) % 2 ? '#7ff5ff' : '#ffffff'; g.fillRect(Math.round(sx) - 2, Math.round(sy) - 2, 4, 4); }
-  g.fillStyle = '#ffe27a'; { const [sx, sy] = P2(7.5, 7.5); g.fillText('Rumah', sx, sy - 14); }
-  const [hx, hy] = P2(S.rpg.x, S.rpg.y); g.fillStyle = '#ff6f7d'; g.fillRect(Math.round(hx) - 2, Math.round(hy) - 2, 5, 5); g.fillStyle = '#fff'; g.fillRect(Math.round(hx) - 1, Math.round(hy) - 1, 3, 3);
+  { const [sx, sy] = P2(7.5, 7.5); label('Rumah', sx, sy + 3, '#ffe27a'); }
+  const [hx, hy] = P2(S.rpg.x, S.rpg.y); g.fillStyle = '#ff6fd8'; g.fillRect(Math.round(hx) - 3, Math.round(hy) - 3, 6, 6); g.fillStyle = '#fff'; g.fillRect(Math.round(hx) - 1, Math.round(hy) - 1, 3, 3);
 }
 let cardT = 0;
 function areaCard(nama, sub) {
@@ -606,13 +659,22 @@ function questTarget() {
   const left = PULAU_BIASA.filter(P => isKabut(P));
   if (left.length) { let best = left[0], bd = 1e9; for (const P of left) { const d = Math.hypot(P.cx - S.rpg.x, P.cy - S.rpg.y); if (d < bd) { bd = d; best = P; } } return best; }
   if (!S.rpg.boss) return PULAU[3];
-  return null;
+  const liar = PULAU_LIAR.filter(P => !punya(MUSUH[P.elite].jiwa));
+  let best = null, bd = 1e9; for (const P of liar) { const d = Math.hypot(P.cx - S.rpg.x, P.cy - S.rpg.y); if (d < bd) { bd = d; best = P; } }
+  return best;
 }
 function questHTML() {
   const n = murniCount(), tgt = questTarget();
   if (!S.rpg.intro) return '<span class="lbl">Prolog</span> · Jiwa dari dunia seberang';
   const ia = islandAt(S.rpg.x, S.rpg.y), P = ia >= 0 ? PULAU[ia] : null;
   if (P && P.kota) return '<span class="lbl">Cakrawala</span> · Zona aman. Bicara dengan warga, belanja perlengkapan, dan ambil misi sampingan.';
+  if (P && P.liar) {
+    const T = MUSUH[P.elite], J = JIWA[T.jiwa], tk = punya(T.jiwa), e = foes.find(f => f.pi === ia && f.T.elite);
+    const bar = e && e.state !== 'diam' ? `<div class="bar"><i style="width:${(1 - e.hp / e.max) * 100}%"></i></div>` : '';
+    if (!tk) return `<span class="lbl">${P.nama}</span> · Kalahkan ${T.nama} untuk menyalin skill <span class="rw">${J.nama}</span>${bar}`;
+    if (e) return `<span class="lbl">${P.nama}</span> · ${T.nama} kembali! Kalahkan lagi untuk menaikkan ${J.nama} (Tk ${tk}/3)${bar}`;
+    return `<span class="lbl">${P.nama}</span> · ${J.nama} sudah tersalin (Tk ${tk}/3). Penguasanya kembali sekitar 2,5 menit lagi.`;
+  }
   if (!S.rpg.kunjung.kota) return '<span class="lbl">Bab 1</span> · Kunjungi Cakrawala, kota besar di selatan <span class="rw">· ikuti jembatan awan ke bawah</span>';
   if (P && !P.boss && isKabut(P) && P.spawned) {
     const m = penjaga(ia);
@@ -620,5 +682,7 @@ function questHTML() {
   }
   if (n < PULAU_BIASA.length) return `<span class="lbl">Bab 1</span> · Murnikan pulau dari kabut (${n}/${PULAU_BIASA.length}) <span class="rw">· terdekat: ${tgt.nama}</span><div class="bar"><i style="width:${n / PULAU_BIASA.length * 100}%"></i></div>`;
   if (!S.rpg.boss) { const b = bossFoe, p = b ? 1 - b.hp / b.max : 0; return `<span class="lbl">Bab 1</span> · Kalahkan Raksasa Kabut di Sarang Kabut<div class="bar"><i style="width:${p * 100}%"></i></div>`; }
-  return '<span class="lbl">Bab 1 selesai!</span> Jelajahi langit dan bangun kotamu. Bab 2 segera hadir.';
+  const nL = PULAU_LIAR.filter(Q => punya(MUSUH[Q.elite].jiwa)).length;
+  if (tgt) return `<span class="lbl">Cermin Jiwa</span> · Kalahkan para penguasa pulau liar (${nL}/${PULAU_LIAR.length}) <span class="rw">· terdekat: ${tgt.nama} (${tgt.lv})</span><div class="bar"><i style="width:${nL / PULAU_LIAR.length * 100}%"></i></div>`;
+  return '<span class="lbl">Semua penguasa tunduk!</span> Kalahkan mereka lagi untuk menaikkan tingkat skill hingga Tk 3. Bab 2 segera hadir.';
 }

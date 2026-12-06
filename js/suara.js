@@ -183,7 +183,7 @@ function des(t, type, f0, f1, dur, vol, q = 1) {
 }
 const nf = n => hz(midi(n));
 function arpS(t, notes, step, w, dur, vol) { notes.forEach((n, i) => ton(t + i * step, w, nf(n), nf(n), dur, vol)); }
-const JEDA = { kena: 0.05, kristal: 0.06, ledak: 0.07, ketik: 0.045, tembak: 0.05, mati: 0.05, perisai: 0.15 };
+const JEDA = { petir: 0.06, es: 0.05, cincin: 0.1, kena: 0.05, kristal: 0.06, ledak: 0.07, ketik: 0.045, tembak: 0.05, mati: 0.05, perisai: 0.15 };
 function sfx(k, o = {}) {
   const c = AU.ctx; if (!c || c.state !== 'running' || AU.set.bisu) return;
   const now = c.currentTime; if (AU.last[k] && now - AU.last[k] < (JEDA[k] || 0.03)) return; AU.last[k] = now;
@@ -224,6 +224,17 @@ function sfx(k, o = {}) {
     case 'hapus': des(t, 'bandpass', 2000, 300, 0.2, 0.2); break;
     case 'beli': ton(t, 'p25', 988, 988, 0.06, 0.1); ton(t + 0.07, 'p25', 1319, 1319, 0.2, 0.1); break;
     case 'gagal': ton(t, 'p25', 220, 180, 0.15, 0.08); break;
+    case 'sembur': des(t, 'bandpass', 500, 1800, 0.45, 0.3, 0.8); des(t + 0.05, 'lowpass', 2400, 300, 0.4, 0.22); ton(t, 'sawtooth', 160 * r, 80, 0.3, 0.06); break;
+    case 'es': ton(t, 'triangle', 2637 * r, 1760, 0.12, 0.09); ton(t + 0.03, 'sine', 3520 * r, 2960, 0.18, 0.06); des(t, 'highpass', 4000, 7000, 0.15, 0.12); break;
+    case 'petir': des(t, 'highpass', 6000, 1200, 0.07, 0.4); des(t + 0.04, 'lowpass', 3000, 150, 0.45, 0.4); ton(t, 'square', 70 * r, 40, 0.3, 0.08); break;
+    case 'batu': des(t, 'lowpass', 600, 120, 0.4, 0.4); ton(t, 'triangle', 130, 65, 0.35, 0.2); arpS(t + 0.12, ['C4', 'G4'], 0.08, 'p25', 0.15, 0.06); break;
+    case 'cincin': for (let i = 0; i < 6; i++) ton(t + i * 0.025, 'p25', 700 + i * 160, 1400 + i * 160, 0.12, 0.05); break;
+    case 'serap': {
+      ['C5', 'G5', 'D6', 'A6', 'E7'].forEach((n, i) => ton(t + i * 0.09, 'sine', nf(n), nf(n), 1.1, 0.07));
+      ton(t, 'triangle', 220, 880, 0.6, 0.12); des(t, 'bandpass', 300, 5000, 0.8, 0.16, 2);
+      for (const n of ['C6', 'E6', 'G6', 'C7']) ton(t + 0.55, 'triangle', nf(n), nf(n), 1.3, 0.06);
+      break;
+    }
     case 'paus': {
       const os = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
       os.type = 'sine'; os.frequency.setValueAtTime(280, t); os.frequency.linearRampToValueAtTime(520, t + 0.45); os.frequency.linearRampToValueAtTime(360, t + 1.0);

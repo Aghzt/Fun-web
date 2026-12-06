@@ -73,8 +73,11 @@
   body.m-jelajah #toolbar, body.m-jelajah #hud { display: none; }
   body.m-bangun #hudRpg, body.m-bangun #aksi, body.m-bangun #bossbar { display: none; }
   body.boss #mission { display: none; }
-  #aksi { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: calc(var(--bot) + 4px); width: 200px; height: 150px; z-index: 5; transition: opacity .2s; }
-  body.jeda #aksi { opacity: .2; pointer-events: none; }
+  #aksi { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: calc(var(--bot) + 4px); width: 200px; height: 180px; z-index: 5; transition: opacity .2s; pointer-events: none; }
+  #aksi .ab { pointer-events: auto; }
+  .ab[hidden] { display: none; }
+  body.jeda #aksi { opacity: .2; }
+  body.jeda #aksi .ab { pointer-events: none; }
   .ab { position: absolute; width: 54px; height: 54px; border-radius: 50%; padding: 0; cursor: pointer; font: inherit; color: #fff;
     background: radial-gradient(circle at 35% 30%, #4b3d86, #241a4c 70%); border: 2px solid #efe6ff; box-shadow: 0 0 0 2px #2a1d3f, 0 3px 0 2px rgba(0,0,0,.3);
     display: grid; place-items: center; touch-action: none; overflow: hidden; }
@@ -97,6 +100,11 @@
   #a-bintang { right: 12px; bottom: 90px; }
   #a-ramuan { right: 146px; bottom: 4px; width: 46px; height: 46px; }
   #a-ramuan img { width: 28px; height: 28px; }
+  #a-s1, #a-s2 { width: 50px; height: 50px; border-width: 3px; background: radial-gradient(circle at 35% 30%, #3d4f8a, #1a2350 70%); }
+  #a-s1 { right: 133px; bottom: 55px; }
+  #a-s2 { right: 71px; bottom: 125px; }
+  #a-s1 img, #a-s2 img { width: 30px; height: 30px; }
+  #a-s1 b, #a-s2 b { position: absolute; left: 5px; top: 2px; font-size: 10px; color: #fff; text-shadow: 1px 1px 0 #2a1d3f; pointer-events: none; }
   #bossbar { position: fixed; top: calc(var(--top) + 74px); left: 50%; transform: translateX(-50%); width: min(66vw, 380px); padding: 4px 7px 6px; pointer-events: none; }
   #bossbar[hidden] { display: none; }
   #bossbar b { display: block; font-size: 13px; color: #ff9fe0; margin-bottom: 3px; text-align: center; letter-spacing: 1px; }
@@ -136,6 +144,7 @@
   /* ---------- nama daerah ---------- */
   #judul { position: fixed; left: 0; right: 0; top: 24%; text-align: center; pointer-events: none; opacity: 0; transition: opacity .6s; z-index: 8; }
   #judul.show { opacity: 1; }
+  body.boss #judul { top: calc(var(--top) + 120px); }
   #judul b { display: block; font-size: 30px; letter-spacing: 2px; color: #fff; text-shadow: 2px 2px 0 #2a1d3f, -2px -2px 0 #2a1d3f, 2px -2px 0 #2a1d3f, -2px 2px 0 #2a1d3f, 0 0 18px rgba(127,245,255,.6); }
   #judul span { display: inline-block; margin-top: 4px; font-size: 14px; color: #ffe27a; text-shadow: 1px 1px 0 #2a1d3f, -1px -1px 0 #2a1d3f; }
 
@@ -194,6 +203,31 @@
   #tokoWin .row { align-items: center; margin-top: 10px; }
   #tk-kristal { flex: 1; color: #7ff5ff; font-weight: 700; font-size: 14px; }
   #tk-tutup { flex: 0 0 110px; }
+  /* Cermin Jiwa */
+  #jiwaWin .panel { max-width: 360px; max-height: calc(100vh - 16px); overflow-y: auto; text-align: center; animation: muncul .35s ease-out; }
+  @keyframes muncul { from { transform: scale(.85); opacity: 0; } }
+  #jiwaWin h2 { display: flex; align-items: center; justify-content: center; gap: 6px; }
+  #jw-cermin { width: 22px; height: 22px; image-rendering: pixelated; }
+  #jw-sub { margin: 0 0 10px; color: #ffe27a; font-weight: 700; }
+  .jw-skill { display: flex; align-items: center; gap: 12px; text-align: left; margin: 0 auto 8px; max-width: 290px; }
+  #jw-ikon { width: 66px; height: 66px; flex: 0 0 66px; image-rendering: pixelated; background: radial-gradient(circle, rgba(255,255,255,.18), transparent 70%); animation: denyut2 1.4s ease-in-out infinite; }
+  @keyframes denyut2 { 50% { transform: scale(1.08); } }
+  #jw-nama { display: block; font-size: 20px; }
+  #jw-dari { font-size: 12.5px; opacity: .85; }
+  #jw-ket { margin: 6px 0; font-size: 14px; }
+  #jw-sifat { margin: 6px 0; font-size: 13.5px; color: #b9fff0; }
+  #jw-slot { margin: 6px 0 12px; font-size: 12.5px; opacity: .85; }
+  #jw-tombol { flex-wrap: wrap; }
+  #jw-tombol button { flex: 1 1 100%; }
+  .jw-list { margin: 4px 0 8px; }
+  .jw-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-top: 1px solid rgba(127,245,255,.2); }
+  .jw-row img { width: 30px; height: 30px; flex: 0 0 30px; image-rendering: pixelated; }
+  .jw-row span { flex: 1; min-width: 0; line-height: 1.25; }
+  .jw-row small { display: block; font-size: 11.5px; opacity: .8; }
+  .jw-row.off img { filter: grayscale(1) brightness(.5); }
+  .jw-row.off { opacity: .7; }
+  .jw-row button { flex: 0 0 34px; height: 30px; font: inherit; font-weight: 700; cursor: pointer; color: #efe6ff; background: rgba(255,255,255,.06); border: 2px solid rgba(239,230,255,.5); }
+  .jw-row button.on { background: #ffe27a; color: #2a1d3f; border-color: #ffe27a; }
 
   @media (max-height: 520px) {
     #side { flex-direction: row; }
@@ -201,7 +235,14 @@
     #judul { top: 18%; }
     #dialog { min-height: 0; }
     #dl-pot { width: 56px; height: 56px; flex-basis: 56px; }
-    body.m-jelajah #toast { bottom: calc(var(--bot) + 160px); }
+    body.m-jelajah #toast { bottom: calc(var(--bot) + 190px); }
+    #jiwaWin .panel { max-width: 560px; padding: 10px 14px; }
+    #jiwaWin h2 { margin-bottom: 4px; }
+    #jw-sub { margin-bottom: 4px; }
+    #jw-ikon { width: 48px; height: 48px; flex-basis: 48px; }
+    #jw-ket, #jw-sifat { margin: 2px 0; font-size: 13px; }
+    #jw-slot { margin: 2px 0 8px; }
+    #jw-tombol button { flex: 1 1 30%; font-size: 13px; padding: 8px 4px; }
   }
 </style>
 </head>
@@ -227,13 +268,15 @@
     <div class="bar3" title="EXP"><i id="hr-exp"></i></div>
   </div>
 </div>
-<div id="bossbar" class="panel" hidden><b>Raksasa Kabut</b><div class="bar2"><i id="bb-i"></i></div></div>
+<div id="bossbar" class="panel" hidden><b id="bb-nama">Raksasa Kabut</b><div class="bar2"><i id="bb-i"></i></div></div>
 <div id="aksi">
   <button class="ab" id="a-ramuan" type="button" title="Minum ramuan (H)"><img alt="Ramuan"><span class="cnt">0</span></button>
   <button class="ab" id="a-dash" type="button" title="Langkah Angin (L / Shift)"><img alt="Lari"><i class="cd"></i></button>
   <button class="ab" id="a-angin" type="button" title="Hembusan Angin (K)"><img alt="Angin"><i class="cd"></i></button>
   <button class="ab" id="a-bintang" type="button" title="Hujan Bintang (U)"><img alt="Bintang"><i class="cd"></i></button>
   <button class="ab" id="a-serang" type="button" title="Bola Cahaya (Spasi / J)"><img alt="Serang"></button>
+  <button class="ab" id="a-s1" type="button" hidden><img alt="Skill salinan 1"><i class="cd"></i><b>1</b></button>
+  <button class="ab" id="a-s2" type="button" hidden><img alt="Skill salinan 2"><i class="cd"></i><b>2</b></button>
 </div>
 
 <div id="side">
@@ -304,6 +347,18 @@
   </div>
 </div>
 
+<div id="jiwaWin" class="overlay" hidden>
+  <div class="panel sistem" role="dialog" aria-modal="true" aria-labelledby="jw-judul">
+    <h2 id="jw-judul"><img id="jw-cermin" alt="">Cermin Jiwa</h2>
+    <p id="jw-sub"></p>
+    <div class="jw-skill"><img id="jw-ikon" alt=""><div><b id="jw-nama"></b><span id="jw-dari"></span></div></div>
+    <p id="jw-ket"></p>
+    <p id="jw-sifat"></p>
+    <p id="jw-slot"></p>
+    <div class="row" id="jw-tombol"></div>
+  </div>
+</div>
+
 <div id="konfirm" class="overlay" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="k-judul">
     <h1 id="k-judul">Mulai ulang dari awal?</h1>
@@ -322,14 +377,16 @@
 <div id="flash"></div>
 <div id="gelap"></div>
 
-<script src="js/gambar.js?v=3"></script>
-<script src="js/sprite-rpg.js?v=3"></script>
-<script src="js/sprite-warga.js?v=3"></script>
-<script src="js/suara.js?v=3"></script>
-<script src="js/kota.js?v=3"></script>
-<script src="js/dunia.js?v=3"></script>
-<script src="js/rpg.js?v=3"></script>
-<script src="js/warga.js?v=3"></script>
-<script src="js/main.js?v=3"></script>
+<script src="js/gambar.js?v=4"></script>
+<script src="js/sprite-rpg.js?v=4"></script>
+<script src="js/sprite-warga.js?v=4"></script>
+<script src="js/sprite-liar.js?v=4"></script>
+<script src="js/suara.js?v=4"></script>
+<script src="js/kota.js?v=4"></script>
+<script src="js/dunia.js?v=4"></script>
+<script src="js/rpg.js?v=4"></script>
+<script src="js/jiwa.js?v=4"></script>
+<script src="js/warga.js?v=4"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>

@@ -92,6 +92,7 @@ function recompute() {
   });
 }
 function mapChanged() {
+  petaBatas = null;
   recompute(); massDirty = true; buildBridges();
   if (S.rpg && blockedTile(Math.floor(S.rpg.x), Math.floor(S.rpg.y))) [S.rpg.x, S.rpg.y] = nearestFree(S.rpg.x, S.rpg.y);
   save(); refreshTools();

@@ -1,8 +1,9 @@
 'use strict';
 // Dunia terbuka: pulau-pulau langit di sekitar Pulau Rumah, jembatan awan, dekor, dan tabrakan.
 // Koordinat petak dunia sama dengan petak kota: Pulau Rumah ada di petak 0..15.
+// Lingkar dalam: empat pulau kabut + Cakrawala. Lingkar luar: empat pulau liar dengan penguasanya.
 
-const WMIN = -30, WMAX = 50, WN = WMAX - WMIN;
+const WMIN = -58, WMAX = 74, WN = WMAX - WMIN;
 const wIdx = (x, y) => (y - WMIN) * WN + (x - WMIN);
 const inW = (x, y) => x >= WMIN && y >= WMIN && x < WMAX && y < WMAX;
 const WT = new Uint8Array(WN * WN);          // 0 kosong · 2 tanah pulau · 3 jembatan awan
@@ -20,8 +21,18 @@ const PULAU = [
     musuh: [['bat', 3], ['eye', 4], ['slime', 2]] },
   { id: 'sarang', nama: 'Sarang Kabut', bioma: 'sarang', cx: 7.5, cy: -18.5, r: 7.2, arah: [0, -1], lv: 'Lv 5+', seed: 51, boss: true, musuh: [] },
   { id: 'kota', nama: 'Cakrawala', bioma: 'kota', cx: 31.5, cy: 31.5, r: 9.6, arah: [1, 1], lv: 'Zona aman', seed: 61, kota: true, aman: true, musuh: [] },
+  // pulau liar: disambung dari pulau lain (dari), dijaga satu penguasa
+  { id: 'bara', nama: 'Gunung Bara', bioma: 'bara', cx: 57.5, cy: 7.5, r: 6.8, dari: 'jamur', arah: [1, 0], lv: 'Lv 4–6', seed: 71, liar: true, elite: 'salamander',
+    musuh: [['slime', 4], ['bat', 3]] },
+  { id: 'beku', nama: 'Tundra Beku', bioma: 'beku', cx: 7.5, cy: 57.5, r: 6.8, dari: 'kristal', arah: [0, 1], lv: 'Lv 5–7', seed: 83, liar: true, elite: 'serigala',
+    musuh: [['slime', 3], ['eye', 3], ['bat', 2]] },
+  { id: 'badai', nama: 'Dataran Badai', bioma: 'badai', cx: -42.5, cy: 7.5, r: 7.0, dari: 'reruntuhan', arah: [-1, 0], lv: 'Lv 6–8', seed: 97, liar: true, elite: 'elang',
+    musuh: [['bat', 4], ['eye', 3], ['slime', 2]] },
+  { id: 'ngarai', nama: 'Ngarai Batu Tua', bioma: 'ngarai', cx: 57.5, cy: 31.5, r: 6.6, dari: 'kota', arah: [1, 0], lv: 'Lv 3–5', seed: 89, liar: true, elite: 'golem',
+    musuh: [['slime', 4], ['eye', 2]] },
 ];
-const PULAU_BIASA = PULAU.filter(P => !P.boss && !P.aman);
+const PULAU_BIASA = PULAU.filter(P => !P.boss && !P.aman && !P.liar);
+const PULAU_LIAR = PULAU.filter(P => P.liar);
 const KOTA = PULAU.find(P => P.kota);
 
 function genIslands() {
@@ -38,12 +49,16 @@ function genIslands() {
   });
 }
 
-// Jembatan awan dari Pulau Rumah ke tiap pulau (dibuat ulang tiap pulau rumah berubah).
+// Jembatan awan dari Pulau Rumah (atau dari pulau asal, P.dari) ke tiap pulau.
+// Dibuat ulang tiap pulau rumah berubah.
 function buildBridges() {
   for (let i = 0; i < WT.length; i++) if (WT[i] === 3) WT[i] = 0;
   WALL.clear();
   PULAU.forEach((P, pi) => {
-    const [dx, dy] = P.arah, lanes = dx ? [[7, 7], [7, 8]] : [[7, 7], [8, 7]];
+    const src = P.dari ? PULAU.findIndex(Q => Q.id === P.dari) : -1;
+    const [ox, oy] = src >= 0 ? PULAU[src].core : [7, 7];
+    const onSrc = src >= 0 ? (x, y) => inW(x, y) && WT[wIdx(x, y)] === 2 && WI[wIdx(x, y)] === src : isLand;
+    const [dx, dy] = P.arah, lanes = dx ? [[ox, oy], [ox, oy + 1]] : [[ox, oy], [ox + 1, oy]];
     P.bridge = [];
     if (dx && dy) { // jembatan diagonal: tiga lajur miring, tampak lurus ke bawah di layar
       let x = 7, y = 7, guard = 0, step = 0;
@@ -55,14 +70,14 @@ function buildBridges() {
       }
       return;
     }
-    for (const [sx, sy] of lanes) {
+    lanes.forEach(([sx, sy], lane) => {
       let x = sx, y = sy, guard = 0, step = 0;
-      while (isLand(x, y) && guard++ < 40) { x += dx; y += dy; }
+      while (onSrc(x, y) && guard++ < 40) { x += dx; y += dy; }
       while (inW(x, y) && WT[wIdx(x, y)] !== 2 && guard++ < 90) {
-        if (!isLand(x, y)) { WT[wIdx(x, y)] = 3; P.bridge.push([x, y, step++]); }
+        if (!isLand(x, y)) { WT[wIdx(x, y)] = 3; P.bridge.push([x, y, step++, lane]); }
         x += dx; y += dy;
       }
-    }
+    });
     if (P.boss) {
       const mid = Math.floor(P.bridge.reduce((m, b) => Math.max(m, b[2]), 0) / 2);
       for (const [x, y, s] of P.bridge) if (s === mid || s === mid + 1) WALL.add(wIdx(x, y));
@@ -75,11 +90,11 @@ function genDecor() {
   DEKOR.clear(); KOTA_TOP.clear();
   for (const P of PULAU) {
     if (P.kota) { genKota(P); continue; }
-    const nearBridge = (x, y) => P.bridge.some(([bx, by]) => Math.abs(bx - x) + Math.abs(by - y) <= 2);
+    const nearBridge = (x, y) => PULAU.some(Q => Q.bridge.some(([bx, by]) => Math.abs(bx - x) + Math.abs(by - y) <= 2));
     const lattice = (x, y) => ((x & 1) === 0) && ((y & 1) === 0);
     for (const [x, y] of P.tiles) {
       const dc = Math.hypot(x - P.core[0], y - P.core[1]);
-      if (dc < (P.boss ? 4.6 : 2.4) || nearBridge(x, y)) continue;
+      if (dc < (P.boss ? 4.6 : P.liar ? 3.6 : 2.4) || nearBridge(x, y)) continue;
       const h = hash(x * 13 + P.seed, y * 17 + 3), v = hash(x, y * 3 + P.seed);
       let d = null;
       if (lattice(x, y)) {
@@ -87,12 +102,17 @@ function genDecor() {
         else if (P.bioma === 'kristal') d = h < 0.4 ? { t: 'kristalBesar', v: Math.floor(v * 2) } : h < 0.55 ? { t: 'batu', v: Math.floor(v * 3) } : h < 0.68 ? { t: 'pohon', v: 1 } : null;
         else if (P.bioma === 'reruntuhan') d = h < 0.45 ? { t: 'pilar', v: Math.floor(v * 3) } : h < 0.6 ? { t: 'batu', v: Math.floor(v * 3) } : null;
         else if (P.bioma === 'sarang') d = h < 0.38 ? { t: 'kristalGelap', v: Math.floor(v * 2) } : h < 0.52 ? { t: 'batu', v: Math.floor(v * 3) } : null;
+        else if (P.bioma === 'bara') d = h < 0.3 ? { t: 'kristalApi', v: Math.floor(v * 2) } : h < 0.5 ? { t: 'batuBara', v: Math.floor(v * 3) } : null;
+        else if (P.bioma === 'beku') d = h < 0.4 ? { t: 'pohonBeku', v: Math.floor(v * 2) } : h < 0.52 ? { t: 'kristalEs', v: 0 } : h < 0.64 ? { t: 'batuSalju', v: Math.floor(v * 3) } : null;
+        else if (P.bioma === 'badai') d = h < 0.34 ? { t: 'pilarBadai', v: Math.floor(v * 3) } : h < 0.5 ? { t: 'batuBadai', v: Math.floor(v * 3) } : null;
+        else if (P.bioma === 'ngarai') d = h < 0.4 ? { t: 'tiangBatu', v: Math.floor(v * 3) } : h < 0.56 ? { t: 'batuMerah', v: Math.floor(v * 3) } : null;
         if (d) d.block = true;
       } else if (P.bioma === 'jamur' && h < 0.14) d = { t: 'jamurKecil', v: Math.floor(v * 2), ground: true };
+      else if (P.bioma === 'bara' && h < 0.12) d = { t: 'kawah', v: Math.floor(v * 2), ground: true };
       if (d) DEKOR.set(wIdx(x, y), d);
     }
     if (P.boss) continue;
-    const cand = P.tiles.filter(([x, y]) => lattice(x, y) && !DEKOR.has(wIdx(x, y)) && Math.hypot(x - P.core[0], y - P.core[1]) > 3 && !nearBridge(x, y))
+    const cand = P.tiles.filter(([x, y]) => lattice(x, y) && !DEKOR.has(wIdx(x, y)) && Math.hypot(x - P.core[0], y - P.core[1]) > (P.liar ? 4 : 3) && !nearBridge(x, y))
       .sort((a, b) => hash(a[0] * 31 + P.seed, a[1]) - hash(b[0] * 31 + P.seed, b[1]));
     for (const [x, y] of cand.slice(0, 2)) DEKOR.set(wIdx(x, y), { t: 'peti', block: true, key: `${P.id}:${x},${y}`, x, y });
   }
@@ -171,7 +191,7 @@ function islandAt(x, y) {
   const k = kindAt(Math.floor(x), Math.floor(y));
   return k === 1 ? -2 : k === 3 ? -3 : k === 2 ? WI[wIdx(Math.floor(x), Math.floor(y))] : -1;
 }
-const isKabut = P => !P.aman && (!S.rpg || !S.rpg.murni[P.id]);
+const isKabut = P => !P.aman && !P.liar && (!S.rpg || !S.rpg.murni[P.id]);
 function massOf(pi) {
   const P = PULAU[pi];
   if (!P.mass && P.kota) {

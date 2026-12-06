@@ -38,6 +38,9 @@ const TIPS = [
   'Tips dari Pipit: Kebun Bulan di kotamu menambah jumlah ramuan yang bisa dibawa.',
   'Tips dari Pipit: Hujan Bintang terbuka kalau kamu membangun Menara Penyihir.',
   'Tips dari Pipit: ketuk paus yang berkilau untuk mendapat kristal.',
+  'Tips dari Pipit: penjaga pulau liar memberi tanda merah sebelum menyerang. Keluar dari tanda itu!',
+  'Tips dari Pipit: Cermin Jiwa menyalin kekuatan penjaga yang kamu kalahkan. Kalahkan lagi untuk menaikkan tingkatnya.',
+  'Tips dari Pipit: jiwa yang kamu simpan tetap memberi sifat pasif walau tidak dipasang di slot.',
 ];
 const TOKOH = [
   { id: 'arunika', nama: 'Arunika', gelar: 'Wali Kota', ras: 'manusia', seed: 3, x: 30.0, y: 29.7, fx: -1, fy: -0.2,

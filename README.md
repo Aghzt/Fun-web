@@ -13,6 +13,15 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
     (manusia, elf, dwarf, beastkin, robot, peri, naga) yang berjalan-jalan dan bisa diajak bicara.
     Ada toko (Bengkel Brakka, Apotek Daun Perak, Sate Awan Bang Jaka) dan misi sampingan
     (drone Uki yang hilang, perburuan kabut Kirana). Kota ini zona aman.
+  - **Pulau liar (peta lebih luas):** empat pulau baru di balik pulau-pulau lama, masing-masing dijaga satu penjaga kuat:
+    Ngarai Batu Tua (Golem Batu Tua, Lv 3–5, di timur Cakrawala), Gunung Bara (Salamander Bara, Lv 4–6, di balik Hutan Jamur),
+    Tundra Beku (Serigala Es, Lv 5–7, di balik Padang Kristal), Dataran Badai (Elang Petir, Lv 6–8, di balik Reruntuhan Bintang).
+    Penjaga memberi tanda merah di tanah sebelum menyerang, dan muncul lagi beberapa menit setelah dikalahkan.
+  - **Cermin Jiwa:** setiap penjaga kuat (termasuk Raksasa Kabut) meninggalkan jiwa yang bisa disalin menjadi skill baru:
+    Kulit Batu (perisai), Napas Api (semburan membakar), Tombak Es (menembus & memperlambat),
+    Rantai Petir (melompat ke beberapa musuh), Cincin Kabut (12 peluru melingkar).
+    Dua skill bisa dipasang di slot; semua jiwa yang tersimpan tetap memberi sifat pasif (HP, MP, serangan, kecepatan, tahan pukul).
+    Kalahkan penjaga yang sama lagi untuk menaikkan tingkat skill (sampai Tk 3, +25% per tingkat).
   - **Warga Pulau Rumah:** penghuni kotamu sendiri juga dari berbagai ras dan bisa diajak bicara.
   - **Pertarungan real-time:** Bola Cahaya, Hembusan Angin, Langkah Angin, Hujan Bintang, ramuan,
     level, EXP, peti harta, jendela status dengan peta.
@@ -26,7 +35,8 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
   - Tombol **layar penuh**, tombol suara, dan menu pengaturan (volume musik/efek, siang/malam, zoom, mulai ulang).
 - `js/gambar.js` (palet & sprite kota), `js/sprite-rpg.js` (sprite RPG), `js/sprite-warga.js` (sprite Cakrawala & warga),
   `js/suara.js` (musik & efek suara), `js/kota.js` (kota), `js/dunia.js` (pulau & jembatan),
-  `js/rpg.js` (pertarungan & cerita), `js/warga.js` (warga, toko, misi sampingan), `js/main.js` (layar, input, gambar).
+  `js/rpg.js` (pertarungan & cerita), `js/sprite-liar.js` (sprite pulau liar & penjaga), `js/jiwa.js` (Cermin Jiwa & AI penjaga),
+  `js/warga.js` (warga, toko, misi sampingan), `js/main.js` (layar, input, gambar).
 - `fonts/` — huruf pixel Pixelify Sans (lisensi OFL, lihat `fonts/OFL-pixelify-sans.txt`).
 
 - `style-preview.html` — perbandingan 6 gaya art dengan peta kota yang sama:
@@ -61,10 +71,12 @@ Di HP:
 - Tombol besar ✦ menembak Bola Cahaya ke musuh terdekat; ketuk sisi kanan layar untuk membidik.
   Di dekat warga, tombol ini berubah menjadi 💬 untuk bicara.
 - Tombol kecil: Hembusan Angin, Langkah Angin (menghindar), Hujan Bintang, ramuan.
+- Dua tombol bulat berwarna di atas tombol serang: skill Cermin Jiwa di slot 1 dan 2 (muncul setelah punya jiwa).
+  Atur slot di jendela status (tombol buku) bagian Cermin Jiwa.
 - Tombol palu: mode bangun kota. Tombol buku: jendela status & peta. Lalu layar penuh, suara, dan ⚙ pengaturan.
 
 Di komputer: WASD/panah jalan · Spasi/J serang · E bicara · K angin · L/Shift lari · U bintang · H ramuan ·
-B mode bangun · I status · F layar penuh · M suara.
+Q/1 dan R/2 skill Cermin Jiwa · B mode bangun · I status · F layar penuh · M suara.
 
 Tiap pulau dijaga Inti Kabut yang berperisai: kalahkan dulu makhluk kabut di pulau itu.
 Kalau pingsan, Nirmala membawamu pulang (kehilangan 10% kristal).

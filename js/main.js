@@ -90,7 +90,7 @@ function popup(wx, wy, text, col = '#7ff5ff') { popups.push({ x: wx, y: wy, text
 // Mode Bangun / Jelajah & jeda
 // ---------------------------------------------------------------------
 function paused() {
-  return !!DLG.q || ceritaI >= 0 || !$('statusWin').hidden || !$('namaWin').hidden || !$('konfirm').hidden || !$('menuWin').hidden || !$('tokoWin').hidden;
+  return !!DLG.q || ceritaI >= 0 || !$('statusWin').hidden || !$('namaWin').hidden || !$('konfirm').hidden || !$('menuWin').hidden || !$('tokoWin').hidden || !$('jiwaWin').hidden;
 }
 function setMode(m) {
   S.rpg.mode = m;
@@ -174,6 +174,8 @@ holdBtn('a-angin', () => useSkill('angin'));
 holdBtn('a-dash', () => useSkill('dash'));
 holdBtn('a-bintang', () => useSkill('bintang'));
 holdBtn('a-ramuan', () => usePotion());
+holdBtn('a-s1', () => pakaiJiwa(0));
+holdBtn('a-s2', () => pakaiJiwa(1));
 $('b-mode').onclick = () => { sfx('klik'); setMode(jelajah() ? 'bangun' : 'jelajah'); };
 $('b-status').onclick = () => { if (!paused() && S.rpg.intro) { sfx('buka'); openStatus(false); } };
 $('b-plus').onclick = () => { sfx('klik'); setZoom(1); };
@@ -231,7 +233,9 @@ $('k-ya').onclick = () => {
   $('konfirm').hidden = true;
   newGame(); S.seen = true;
   whales.length = 0; walkers.length = 0; foes.length = 0; shots.length = 0; drops.length = 0; bossFoe = null; $('bossbar').hidden = true;
-  for (const P of PULAU) { P.mass = null; P.spawned = false; P.sisaT = 0; }
+  for (const P of PULAU) { P.mass = null; P.spawned = false; P.sisaT = 0; P.eliteT = 0; }
+  for (const k of ['orbs', 'antre', 'tanda', 'kilat', 'nyala']) JW[k].length = 0;
+  $('jiwaWin').hidden = true; JW.buka = null;
   H.area = undefined; mapChanged(); syncWhales(); setMode('jelajah'); startIntro();
 };
 window.addEventListener('resize', resize);
@@ -241,7 +245,7 @@ window.addEventListener('keydown', e => {
   if (e.target && e.target.tagName === 'INPUT') return;
   if (k === 'escape') {
     if (!$('konfirm').hidden) $('konfirm').hidden = true; else if (!$('statusWin').hidden) closeStatus();
-    else if (!$('tokoWin').hidden) tutupToko(); else if (!$('menuWin').hidden) tutupMenu(); else selectTool(null);
+    else if (!$('tokoWin').hidden) tutupToko(); else if (!$('menuWin').hidden) tutupMenu(); else if (!$('jiwaWin').hidden) tutupJiwa(); else selectTool(null);
     return;
   }
   if (ceritaI >= 0 && (k === ' ' || k === 'enter')) { e.preventDefault(); advanceCerita(); return; }
@@ -254,6 +258,7 @@ window.addEventListener('keydown', e => {
   INPUT.keys.add(k);
   if (k === 'k') useSkill('angin'); else if (k === 'l' || k === 'shift') useSkill('dash');
   else if (k === 'u') useSkill('bintang'); else if (k === 'h') usePotion();
+  else if (k === 'q' || k === '1') pakaiJiwa(0); else if (k === 'r' || k === '2') pakaiJiwa(1);
   else if (k === 'b' && S.rpg.intro && !paused()) setMode(jelajah() ? 'bangun' : 'jelajah');
   else if ((k === 'i' || k === 'tab') && S.rpg.intro && !paused()) openStatus(false);
 });
@@ -280,7 +285,7 @@ let saveT = 0, missionT = 0, rpgHudT = 0, laguT = 0;
 function laguSekarang() {
   if (ceritaI >= 0) return 'prolog';
   if (!jelajah()) return 'rumah';
-  if (bossFoe && bossFoe.state !== 'tidur' && !H.dead) return 'bos';
+  if (pusatFoe() && !H.dead) return 'bos';
   const ia = islandAt(S.rpg.x, S.rpg.y);
   if (ia === -2) return 'rumah';
   if (ia >= 0) { const P = PULAU[ia]; if (P.kota) return 'kota'; if (isKabut(P)) return 'kabut'; }
@@ -337,6 +342,14 @@ function updateRpgHUD() {
     b.classList.toggle('poor', R.mp < SKILL[k].mp);
   }
   $('a-bintang').classList.toggle('lock', !bintangOK());
+  for (let i = 0; i < 2; i++) { // slot skill Cermin Jiwa
+    const k = R.slot[i], b = $('a-s' + (i + 1));
+    if (b.dataset.k !== (k || '')) {
+      b.dataset.k = k || ''; b.hidden = !k;
+      if (k) { b.querySelector('img').src = ICON3[k]; b.style.borderColor = JIWA[k].warna; b.title = `${JIWA[k].nama} (${i ? 'R / 2' : 'Q / 1'})`; }
+    }
+    if (k) { b.style.setProperty('--cd', (H.cd[k] / JIWA[k].cd).toFixed(3)); b.classList.toggle('poor', R.mp < JIWA[k].mp); }
+  }
   $('a-ramuan').querySelector('.cnt').textContent = R.ram;
   const bicara = !!wargaDekat(), ser = $('a-serang');
   if (ser.dataset.mode !== (bicara ? 'b' : diKota() ? 'k' : 's')) {
@@ -344,8 +357,11 @@ function updateRpgHUD() {
     ser.querySelector('img').src = bicara ? ICON2.bicara : ICON.serang; ser.classList.toggle('bicara', bicara); ser.classList.toggle('aman', !bicara && diKota());
     ser.title = bicara ? 'Bicara (E / Spasi)' : 'Bola Cahaya (Spasi / J)';
   }
-  if (bossFoe && bossFoe.state !== 'tidur') { $('bossbar').hidden = false; $('bb-i').style.width = (Math.max(0, bossFoe.hp) / bossFoe.max * 100) + '%'; }
-  else if (!bossFoe) $('bossbar').hidden = true;
+  const pf = pusatFoe();
+  if (pf) {
+    $('bossbar').hidden = false; $('bb-i').style.width = (Math.max(0, pf.hp) / pf.max * 100) + '%';
+    if ($('bb-nama').textContent !== pf.T.nama) $('bb-nama').textContent = pf.T.nama;
+  } else $('bossbar').hidden = true;
   document.body.classList.toggle('boss', !$('bossbar').hidden);
   document.body.classList.toggle('jeda', paused());
 }
@@ -450,19 +466,23 @@ function drawHero(W, ox, oy, glows, fx) {
   W.globalAlpha = 1;
   for (const q of s.glows) { glows.push({ ...q, x: x + q.x, y: y + q.y }); if (H.cast > 0) fx.push({ x: x + q.x, y: y + q.y, r: 12, col: 'rgba(127,245,255,0.8)' }); }
 }
+const esCache = new Map();
+const esVer = s => { let t = esCache.get(s); if (!t) { t = tinted(s, '#cdf2ff'); esCache.set(s, t); } return t; };
 function drawFoe(W, e, ox, oy, glows, fx) {
-  const p = toScr(e.x, e.y), x = Math.round(p.x + ox), y = Math.round(p.y + oy);
+  const p = toScr(e.x, e.y), x = Math.round(p.x + ox), y = Math.round(p.y + oy), P = PULAU[e.pi], set = P.liar ? SPR4.liar[P.bioma] : SPR2;
   let s;
-  if (e.type === 'slime') s = SPR2.slime[e.hop > 0 ? 2 : e.land > 0 ? 1 : 0];
+  if (e.T.elite) s = spriteElite(e);
+  else if (e.type === 'slime') s = set.slime[e.hop > 0 ? 2 : e.land > 0 ? 1 : 0];
   else if (e.type === 'boss') s = SPR2.boss[e.state === 'lompat' ? 2 : (e.land > 0 || e.state === 'bidik') ? 1 : e.hop > 0 ? 2 : 0];
-  else if (e.type === 'bat') s = SPR2.bat[Math.floor(T * 10 + e.ph) % 2];
-  else if (e.type === 'eye') s = SPR2.eye[e.cd < 0.45 ? 0 : Math.sin(T * 0.8 + e.ph) > 0.96 ? 2 : 0];
+  else if (e.type === 'bat') s = set.bat[Math.floor(T * 10 + e.ph) % 2];
+  else if (e.type === 'eye') s = set.eye[e.cd < 0.45 ? 0 : Math.sin(T * 0.8 + e.ph) > 0.96 ? 2 : 0];
   else s = SPR2.inti;
-  const sz = e.type === 'boss' ? 26 : e.type === 'core' ? 13 : 7;
+  const sz = e.type === 'boss' ? 26 : e.T.elite ? 15 : e.type === 'core' ? 13 : 7;
   shadow(W, x, y, sz, sz * 0.4, e.z > 4 ? 0.14 : 0.24);
   const img = e.flash > 0 ? SPR2.white.get(s) : s, zz = Math.round(e.z);
   if (e.state === 'tidur') W.globalAlpha = 0.85;
   W.drawImage(img.c, x - s.ox, y - zz - s.oy);
+  if (e.slow > 0 && e.flash <= 0) { W.globalAlpha = 0.45; W.drawImage(esVer(s).c, x - s.ox, y - zz - s.oy); }
   W.globalAlpha = 1;
   for (const q of s.glows) glows.push({ ...q, x: x + q.x, y: y - zz + q.y });
   if (e.type === 'core' && shielded(e)) {
@@ -476,7 +496,7 @@ function drawFoe(W, e, ox, oy, glows, fx) {
     for (let k = 0; k < 4; k++) { const a = T * 1.4 + k * Math.PI / 2, sx = Math.round(x + Math.cos(a) * 14), sy = Math.round(y - 20 + Math.sin(a) * 5); rect(W, sx, sy, 2, 3, '#5b4790'); px(W, sx, sy, '#ff6fd8'); }
   }
   if (e.type === 'eye' && e.cd < 0.45) fx.push({ x, y: y - zz, r: 10, col: 'rgba(255,90,210,0.7)' });
-  if (e.hp < e.max && e.type !== 'boss') {
+  if (e.hp < e.max && e.type !== 'boss' && !e.T.elite) {
     const w = e.type === 'core' ? 24 : 14, top = y - zz - s.oy - 3;
     rect(W, x - (w >> 1) - 1, top - 1, w + 2, 4, C.ol); rect(W, x - (w >> 1), top, w, 2, '#4a2a3a');
     rect(W, x - (w >> 1), top, Math.max(1, Math.round(w * e.hp / e.max)), 2, '#ff7a8a');
@@ -592,13 +612,15 @@ function render() {
   for (const P of PULAU) for (const [x, y, st, lane] of P.bridge) {
     const diag = P.arah[0] && P.arah[1];
     if (st % 4 !== 1 || (diag && !lane)) continue;
-    const p = tileXY(x, y), side = P.arah[0] ? (y === 7 ? -1 : 1) : (x === 7 ? -1 : 1);
+    const p = tileXY(x, y), side = lane ? 1 : -1;
     const lx = Math.round(p.x + ox + (diag ? (x > y ? 9 : -9) : P.arah[0] ? side * 9 : -side * 9));
     const ly = Math.round(p.y + oy - 12 + (diag ? 0 : -side * 4) + Math.sin(T * 1.5 + x + y) * 2);
     if (lx < -10 || lx > bufW + 10 || ly < -10 || ly > bufH + 10) continue;
     rect(W, lx, ly, 2, 3, C.y3); px(W, lx, ly, C.y1); px(W, lx, ly - 1, C.wd3);
     glows.push({ x: lx + 1, y: ly + 1, r: 8, col: 'rgba(255,200,120,0.85)', core: C.y1 });
   }
+
+  drawJiwaBawah(W, ox, oy, fx);
 
   // --- benda tinggi, makhluk, urut dari belakang ---
   const objs = [];
@@ -628,7 +650,17 @@ function render() {
     if (o.s) {
       const p = toScr(o.s.x, o.s.y), x = Math.round(p.x + ox), y = Math.round(p.y + oy - o.s.z), L = Math.hypot(o.s.vx, o.s.vy);
       const tx = Math.round(x - (o.s.vx - o.s.vy) / L * 4), ty = Math.round(y - (o.s.vx + o.s.vy) / L * 2);
-      if (o.s.kind === 'cahaya') { px(W, tx, ty, C.k2); rect(W, x - 1, y - 1, 3, 3, C.k1); px(W, x, y, '#ffffff'); fx.push({ x, y, r: 9, col: 'rgba(127,245,255,0.85)' }); }
+      const k = o.s.kind, ux = (o.s.vx - o.s.vy) / L, uy = (o.s.vx + o.s.vy) / L / 2;
+      if (k === 'cahaya') { px(W, tx, ty, C.k2); rect(W, x - 1, y - 1, 3, 3, C.k1); px(W, x, y, '#ffffff'); fx.push({ x, y, r: 9, col: 'rgba(127,245,255,0.85)' }); }
+      else if (k === 'api') { px(W, tx, ty, '#e8553a'); rect(W, x - 1, y - 1, 3, 3, '#ff8a3d'); px(W, x, y, '#fff3b0'); fx.push({ x, y, r: 9, col: 'rgba(255,140,60,0.85)' }); }
+      else if (k === 'es' || k === 'tombakEs') {
+        const n = k === 'es' ? 3 : 6;
+        for (let j = 0; j < n; j++) px(W, Math.round(x - ux * j), Math.round(y - uy * j), j === 0 ? '#ffffff' : j < 2 ? '#e8fdff' : '#9fe6ff');
+        if (k === 'tombakEs') { px(W, Math.round(x - ux * 2 - uy), Math.round(y - uy * 2 + ux * 0.5), '#9fe6ff'); px(W, Math.round(x - ux * 2 + uy), Math.round(y - uy * 2 - ux * 0.5), '#9fe6ff'); }
+        fx.push({ x, y, r: k === 'es' ? 7 : 10, col: 'rgba(150,235,255,0.8)' });
+      } else if (k === 'petir') { const f = Math.floor(T * 30) % 2; px(W, tx, ty, '#f5c542'); rect(W, x - 1, y - 1, 3, 3, f ? '#fff27a' : '#ffffff'); px(W, x + (f ? 2 : -2), y - 1, '#fff27a'); fx.push({ x, y, r: 8, col: 'rgba(255,240,120,0.85)' }); }
+      else if (k === 'batu') { shadow(W, Math.round(p.x + ox), Math.round(p.y + oy), 3, 1.2); rect(W, x - 2, y - 2, 4, 4, '#86705a'); rect(W, x - 2, y - 2, 2, 2, '#e2d0b0'); px(W, x + 1, y + 1, '#3e3230'); }
+      else if (k === 'kabutKu') { px(W, tx, ty, '#9580dc'); rect(W, x - 1, y - 1, 3, 3, '#ff9fe0'); px(W, x, y, '#ffffff'); fx.push({ x, y, r: 9, col: 'rgba(255,160,230,0.85)' }); }
       else { px(W, tx, ty, KB[1]); rect(W, x - 1, y - 1, 3, 3, '#ff6fd8'); px(W, x, y, '#ffd0f4'); fx.push({ x, y, r: 8, col: 'rgba(255,80,200,0.8)' }); }
       continue;
     }
@@ -663,6 +695,7 @@ function render() {
       px(W, cx + rx + Math.round(Math.sin(T * 3 + j * 0.7 + rx) * j * 0.3), cy + ry + j, col);
   }
   drawKotaLangit(W, ox, oy, glows, fx);
+  drawJiwaAtas(W, ox, oy, glows, fx);
   // bintang jatuh (Hujan Bintang)
   for (const s of stars) {
     if (s.delay > 0) continue;
@@ -807,7 +840,7 @@ function render() {
       const cx = bufW / 2, cy = bufH / 2, dx = x - cx, dy = y - cy, s = Math.min((bufW / 2 - m) / Math.abs(dx || 1), (bufH / 2 - m - 10) / Math.abs(dy || 1));
       const ax = cx + dx * s, ay = cy + dy * s, a = Math.atan2(dy, dx);
       fillPoly(g, [[ax + Math.cos(a) * 6, ay + Math.sin(a) * 6], [ax + Math.cos(a + 2.4) * 5, ay + Math.sin(a + 2.4) * 5], [ax + Math.cos(a - 2.4) * 5, ay + Math.sin(a - 2.4) * 5]], C.y2);
-      arrow = { x: ax - Math.cos(a) * 12, y: ay - Math.sin(a) * 12, t: islandAt(S.rpg.x, S.rpg.y) === PULAU.indexOf(tgt) && !tgt.kota ? (tgt.boss ? 'Raksasa Kabut' : 'Inti Kabut') : tgt.nama };
+      arrow = { x: ax - Math.cos(a) * 12, y: ay - Math.sin(a) * 12, t: islandAt(S.rpg.x, S.rpg.y) === PULAU.indexOf(tgt) && !tgt.kota ? (tgt.boss ? 'Raksasa Kabut' : tgt.liar ? MUSUH[tgt.elite].nama : 'Inti Kabut') : tgt.nama };
     }
   }
 
@@ -863,6 +896,7 @@ recompute();
 initWarga();
 buildToolbar();
 for (const [id, k] of [['a-serang', 'serang'], ['a-angin', 'angin'], ['a-dash', 'dash'], ['a-bintang', 'bintang'], ['a-ramuan', 'ramuan']]) $(id).querySelector('img').src = ICON[k];
+for (const id of ['a-s1', 'a-s2']) $(id).hidden = true;
 $('b-status').querySelector('img').src = ICON.status;
 $('b-menu').querySelector('img').src = ICON2.menu;
 $('b-layar').hidden = !fsBisa || terpasang; $('mn-layar').hidden = !fsBisa;
@@ -883,12 +917,21 @@ if (loaded) {
 S.seen = true;
 mapChanged();
 if (!S.rpg.intro) startIntro();
-else if (!S.rpg.kotaKabar) { // simpanan lama: kabari soal kota baru
-  S.rpg.kotaKabar = true;
-  setTimeout(() => say([
-    { who: 'nirmala', t: 'Kabar baik! Jembatan awan menuju Cakrawala sudah tersambung.' },
-    { who: 'nirmala', t: 'Cakrawala adalah kota besar di selatan. Manusia, elf, dwarf, dan banyak ras lain tinggal di sana. Mampirlah!' },
-  ]), 1200);
+else { // simpanan lama: kabari soal tempat-tempat baru
+  const kabar = [];
+  if (!S.rpg.kotaKabar) {
+    S.rpg.kotaKabar = true;
+    kabar.push({ who: 'nirmala', t: 'Kabar baik! Jembatan awan menuju Cakrawala sudah tersambung.' },
+      { who: 'nirmala', t: 'Cakrawala adalah kota besar di selatan. Manusia, elf, dwarf, dan banyak ras lain tinggal di sana. Mampirlah!' });
+  }
+  if (!S.rpg.liarKabar) {
+    S.rpg.liarKabar = true;
+    kabar.push({ who: 'nirmala', t: 'Langit di sekitar kita meluas. Jembatan awan baru muncul dari Hutan Jamur, Padang Kristal, Reruntuhan Bintang, dan Cakrawala.' },
+      { who: 'nirmala', t: 'Di ujungnya ada empat pulau liar: Gunung Bara, Tundra Beku, Dataran Badai, dan Ngarai Batu Tua. Penguasanya kuat, tapi kekuatan mereka bisa menjadi milikmu.' });
+  }
+  const retro = S.rpg.boss && !punya('kabut'); // Raksasa Kabut sudah kalah sebelum Cermin Jiwa ada
+  if (kabar.length) setTimeout(() => say(kabar, () => { if (retro) terimaJiwa('kabut', true); }), 1200);
+  else if (retro) setTimeout(() => terimaJiwa('kabut', true), 1200);
 }
 let last = performance.now();
 function frame(now) {
