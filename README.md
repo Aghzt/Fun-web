@@ -20,10 +20,21 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
   5. Sketsa / Buku Cerita
   6. Neon / Cyber
 
-## Cara main
+## Main di HP (pasang sebagai aplikasi)
 
-Buka `index.html` langsung di browser, atau aktifkan GitHub Pages
-(Settings → Pages → pilih branch) supaya bisa dibuka lewat link.
+Link game: https://aghzt.github.io/Fun-web/
+
+1. Buka link di Chrome Android.
+2. Ketuk tombol ⤓ di kanan atas game, atau menu ⋮ → **Instal aplikasi** /
+   **Tambahkan ke layar utama**.
+3. Pulau Langit muncul sebagai ikon, terbuka layar penuh, dan bisa dimainkan tanpa internet.
+
+Di iPhone: buka di Safari → Bagikan → **Tambah ke Layar Utama**.
+
+File PWA: `manifest.webmanifest`, `sw.js` (simpanan offline) dan folder `icons/`.
+Kalau daftar file game berubah, naikkan versi `CACHE` di `sw.js`.
+
+## Cara main
 
 - Pilih bangunan di bawah, lalu ketuk petak kosong.
 - Geser layar untuk melihat-lihat, cubit atau scroll untuk zoom.

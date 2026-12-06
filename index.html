@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1c143a">
+<meta name="description" content="Bangun kota sihir di pulau melayang, tempat paus-paus terbang lewat.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pulau Langit">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Pulau Langit</title>
 <style>
   * { box-sizing: border-box; }
@@ -66,6 +74,7 @@
   <button class="btn panel" id="b-plus" title="Perbesar">+</button>
   <button class="btn panel" id="b-minus" title="Perkecil">−</button>
   <button class="btn panel" id="b-ulang" title="Mulai ulang pulau">↺</button>
+  <button class="btn panel" id="b-pasang" title="Pasang sebagai aplikasi" hidden>⤓</button>
 </div>
 
 <div id="toolbar" class="panel"></div>
@@ -924,6 +933,19 @@ $('k-ya').onclick = () => {
   newGame(); S.seen = true; whales.length = 0; walkers.length = 0; mapChanged(); camX = 0; camY = 150; syncWhales(); toast('Pulau baru siap dibangun.');
 };
 window.addEventListener('resize', resize);
+
+// Pasang sebagai aplikasi (PWA): tombol ⤓ muncul kalau browser mengizinkan.
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('b-pasang').hidden = false; });
+window.addEventListener('appinstalled', () => { installEvt = null; $('b-pasang').hidden = true; toast('Pulau Langit sudah ada di layar utama.'); });
+$('b-pasang').onclick = async () => {
+  if (!installEvt) return;
+  const ev = installEvt; installEvt = null; $('b-pasang').hidden = true;
+  try { await ev.prompt(); } catch (e) { /* dibatalkan */ }
+};
+try {
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+} catch (e) { /* service worker tidak tersedia */ }
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 window.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('konfirm').hidden) $('konfirm').hidden = true; else selectTool(null); } });
 
