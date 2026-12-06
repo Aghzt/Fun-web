@@ -8,7 +8,12 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
   - **Bab 1 (cerita reinkarnasi):** pekerja kantoran terbangun sebagai penyihir di dunia langit,
     dipanggil oleh Nirmala, sang Paus Agung. Pulau-pulau di sekitarnya dikuasai Kabut Kelam.
   - **Dunia terbuka:** Pulau Rumah di tengah, jembatan awan ke Hutan Jamur, Padang Kristal,
-    Reruntuhan Bintang, dan Sarang Kabut (bos Raksasa Kabut).
+    Reruntuhan Bintang, Sarang Kabut (bos Raksasa Kabut), dan kota **Cakrawala** di selatan.
+  - **Cakrawala, kota masa depan:** gedung kaca, mobil terbang, drone, hologram paus, dan warga tujuh ras
+    (manusia, elf, dwarf, beastkin, robot, peri, naga) yang berjalan-jalan dan bisa diajak bicara.
+    Ada toko (Bengkel Brakka, Apotek Daun Perak, Sate Awan Bang Jaka) dan misi sampingan
+    (drone Uki yang hilang, perburuan kabut Kirana). Kota ini zona aman.
+  - **Warga Pulau Rumah:** penghuni kotamu sendiri juga dari berbagai ras dan bisa diajak bicara.
   - **Pertarungan real-time:** Bola Cahaya, Hembusan Angin, Langkah Angin, Hujan Bintang, ramuan,
     level, EXP, peti harta, jendela status dengan peta.
   - **Mode bangun kota** (tombol palu): Rumah Jamur, Pohon Cahaya, Kebun Bulan, Jalan Batu, Kolam Bintang,
@@ -16,8 +21,12 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
     Menara membuka Hujan Bintang dan menambah MP, Kebun Bulan menambah ramuan,
     pulau yang dimurnikan menaikkan pendapatan kota 10%.
   - Siang/malam dengan aurora, lentera dan kunang-kunang. Progres tersimpan otomatis.
-- `js/gambar.js` (palet & sprite kota), `js/sprite-rpg.js` (sprite RPG), `js/kota.js` (kota),
-  `js/dunia.js` (pulau & jembatan), `js/rpg.js` (pertarungan & cerita), `js/main.js` (layar, input, gambar).
+  - **Musik dan efek suara** dibuat langsung dengan Web Audio (tanpa file lagu): lagu berbeda untuk
+    prolog, Pulau Rumah, penjelajahan, pulau berkabut, Cakrawala, dan pertarungan bos.
+  - Tombol **layar penuh**, tombol suara, dan menu pengaturan (volume musik/efek, siang/malam, zoom, mulai ulang).
+- `js/gambar.js` (palet & sprite kota), `js/sprite-rpg.js` (sprite RPG), `js/sprite-warga.js` (sprite Cakrawala & warga),
+  `js/suara.js` (musik & efek suara), `js/kota.js` (kota), `js/dunia.js` (pulau & jembatan),
+  `js/rpg.js` (pertarungan & cerita), `js/warga.js` (warga, toko, misi sampingan), `js/main.js` (layar, input, gambar).
 - `fonts/` — huruf pixel Pixelify Sans (lisensi OFL, lihat `fonts/OFL-pixelify-sans.txt`).
 
 - `style-preview.html` — perbandingan 6 gaya art dengan peta kota yang sama:
@@ -33,11 +42,14 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
 Link game: https://aghzt.github.io/Fun-web/
 
 1. Buka link di Chrome Android.
-2. Ketuk tombol ⤓ di kanan atas game, atau menu ⋮ → **Instal aplikasi** /
+2. Buka ⚙ pengaturan di kanan atas game → **Pasang di layar utama**, atau menu ⋮ Chrome → **Instal aplikasi** /
    **Tambahkan ke layar utama**.
 3. Pulau Langit muncul sebagai ikon, terbuka layar penuh, dan bisa dimainkan tanpa internet.
 
-Di iPhone: buka di Safari → Bagikan → **Tambah ke Layar Utama**.
+Di iPhone: buka di Safari → Bagikan → **Tambah ke Layar Utama** (iPhone tidak mendukung tombol layar penuh
+di browser, jadi cara ini yang membuat game tampil penuh).
+
+Di Chrome/Android tanpa memasang: ketuk tombol ⛶ di kanan atas (atau tombol F di komputer) untuk layar penuh.
 
 File PWA: `manifest.webmanifest`, `sw.js` (simpanan offline) dan folder `icons/`.
 Kalau daftar file game berubah, naikkan versi `CACHE` di `sw.js`.
@@ -47,11 +59,13 @@ Kalau daftar file game berubah, naikkan versi `CACHE` di `sw.js`.
 Di HP:
 - Geser sisi kiri layar untuk berjalan (joystick muncul di tempat jarimu).
 - Tombol besar ✦ menembak Bola Cahaya ke musuh terdekat; ketuk sisi kanan layar untuk membidik.
+  Di dekat warga, tombol ini berubah menjadi 💬 untuk bicara.
 - Tombol kecil: Hembusan Angin, Langkah Angin (menghindar), Hujan Bintang, ramuan.
-- Tombol palu: mode bangun kota. Tombol buku: jendela status & peta.
+- Tombol palu: mode bangun kota. Tombol buku: jendela status & peta. Lalu layar penuh, suara, dan ⚙ pengaturan.
 
-Di komputer: WASD/panah jalan · Spasi/J serang · K angin · L/Shift lari · U bintang · H ramuan ·
-B mode bangun · I status.
+Di komputer: WASD/panah jalan · Spasi/J serang · E bicara · K angin · L/Shift lari · U bintang · H ramuan ·
+B mode bangun · I status · F layar penuh · M suara.
 
 Tiap pulau dijaga Inti Kabut yang berperisai: kalahkan dulu makhluk kabut di pulau itu.
 Kalau pingsan, Nirmala membawamu pulang (kehilangan 10% kristal).
+Pulau yang sudah murni tetap didatangi sisa makhluk kabut, jadi bisa dipakai berburu kristal untuk belanja di Cakrawala.

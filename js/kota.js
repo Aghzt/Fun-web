@@ -114,7 +114,7 @@ function buildMassFor(tiles, isL, opt = {}) {
   const xs = [...cols.keys()], minX = Math.min(...xs), maxX = Math.max(...xs);
   const ys = [...cols.values()], minTop = Math.min(...ys), maxTop = Math.max(...ys);
   const midX = (minX + maxX) / 2, half = (maxX - minX) / 2 + 1;
-  const Dmax = Math.round(26 + 8 * Math.sqrt(n));
+  const Dmax = Math.round((26 + 8 * Math.sqrt(n)) * (opt.depth || 1));
   const y0 = minTop - 4, { c, g } = mk(maxX - minX + 1, maxTop - y0 + Dmax + 24), glows = [];
   const bottom = {};
   const D3 = opt.dirt || [C.d1, C.d2, C.d3], R4 = opt.rock || [C.r1, C.r2, C.r3, C.r4];
@@ -137,6 +137,25 @@ function buildMassFor(tiles, isL, opt = {}) {
       px(g, x - minX, y - y0, col);
     }
     bottom[x] = top + depth;
+  }
+  if (opt.tech) { // lambung kota: jendela bercahaya dan mesin pendorong
+    const jets = [];
+    for (let k = 0; k < 70; k++) {
+      const x = Math.round(minX + 4 + hash(k, 41 + sd) * (maxX - minX - 8)), top = cols.get(x) ?? minTop, bt = bottom[x];
+      if (bt === undefined) continue;
+      const y = Math.round(top + 6 + (bt - top - 14) * hash(k, 42 + sd) * 0.8);
+      if (y + 2 >= bt) continue;
+      const on = hash(k, 43 + sd) < 0.6, col = k % 5 === 0 ? KT.nm : k % 3 === 0 ? KT.warm : KT.nc;
+      rect(g, x - minX, y - y0, 3, 2, on ? col : KT.off); if (on) { px(g, x - minX, y - y0, '#ffffff'); glows.push({ x: x + 1, y: y + 1, r: 5, col: rgbaHex(col, 0.4) }); }
+    }
+    for (let k = 0; k < 5; k++) {
+      const x = Math.round(midX + (k - 2) * half * 0.36), by = bottom[x];
+      if (by === undefined) continue;
+      rect(g, x - 5 - minX, by - 4 - y0, 11, 6, KT.m5); rect(g, x - 5 - minX, by - 4 - y0, 11, 2, KT.m3); rect(g, x - 3 - minX, by + 2 - y0, 7, 3, KT.m7);
+      rect(g, x - 2 - minX, by + 4 - y0, 5, 1, KT.nc);
+      jets.push({ x, y: by + 5 });
+    }
+    return { c, x0: minX, y0, glows, bottomY: Math.max(...Object.values(bottom)) + 14, midX, minX, maxX, minTop, jets };
   }
   const kc = opt.dark ? ['#b49cf0', '#7a5cc8', '#4a3690'] : null;
   // kristal menggantung di ujung bawah
@@ -202,6 +221,7 @@ function buildToolbar() {
   $('ic-hati').src = makeHeartIcon().c.toDataURL();
 }
 function selectTool(tl) {
+  if (tl) sfx('klik');
   tool = tl; refreshTools();
   if (!tl) return;
   if (BANGUNAN[tl]) {
@@ -225,7 +245,7 @@ function updateHUD() {
   $('rate').textContent = `+${D.income.toLocaleString('id-ID', { maximumFractionDigits: 1 })}/dtk`;
   $('warga').textContent = fmt(D.warga);
   $('bahagia').textContent = D.houses.length ? Math.round(D.bahagia * 100) + '%' : '-';
-  $('b-waktu').textContent = skyAt(S.tod).dark > 0.4 ? '☀' : '☾';
+  $('b-waktu').textContent = skyAt(S.tod).dark > 0.4 ? '☀ Jadikan siang' : '☾ Jadikan malam';
   if (jelajah()) { $('mission').innerHTML = questHTML(); return; }
   const m = MISSIONS[S.mi];
   if (!m) { $('mission').innerHTML = '<span class="lbl">Semua misi selesai!</span> Bangun kota impianmu di atas awan.'; return; }
@@ -235,7 +255,7 @@ function updateHUD() {
 function checkMission() {
   const m = MISSIONS[S.mi]; if (!m) return;
   const [cur, goal] = m.cek();
-  if (cur >= goal) { S.kristal += m.hadiah; S.mi++; toast(`Misi selesai! +${m.hadiah} kristal ✦`); save(); refreshTools(); }
+  if (cur >= goal) { sfx('misi'); S.kristal += m.hadiah; S.mi++; toast(`Misi selesai! +${m.hadiah} kristal ✦`); save(); refreshTools(); }
 }
 
 // ---------------------------------------------------------------------
@@ -257,6 +277,7 @@ function tapWhale(bx, by) {
       const gain = Math.round(8 + D.warga * 0.6);
       S.kristal += gain; S.whaleClicks++; w.cool = 25;
       popup(w.x, w.y - 14, `+${gain} ✦`); burst(w.x, w.y, 18, [C.k1, C.k2, C.y1, C.kp2], 45);
+      sfx('paus');
       if (S.whaleClicks === 1) toast('Paus langit memberimu kristal! Ia akan berkilau lagi nanti.');
       refreshTools(); save(); return true;
     }
@@ -280,15 +301,15 @@ function tap(bx, by) {
   if (tool === 'perluas') {
     if (!canBuy(x, y)) { if (!isLand(x, y)) toast('Pilih awan yang menempel di tepi pulau.'); return; }
     const cost = landCost();
-    if (S.kristal < cost) { toast(`Kristal kurang: perlu ${cost} ✦`); return; }
-    S.kristal -= cost; S.land[idx(x, y)] = 1; S.landBought++;
+    if (S.kristal < cost) { sfx('gagal'); toast(`Kristal kurang: perlu ${cost} ✦`); return; }
+    sfx('tanah'); S.kristal -= cost; S.land[idx(x, y)] = 1; S.landBought++;
     burst(p.x, p.y, 16, [C.g1, C.g2, '#ffffff'], 35); popup(p.x, p.y - 10, `-${cost} ✦`, '#ffb3c0');
     mapChanged(); return;
   }
   if (tool === 'hapus') {
     const b = bldAt(x, y); if (!b) return;
     const back = Math.floor(BANGUNAN[b].harga / 2);
-    S.bld[idx(x, y)] = null; S.kristal += back;
+    S.bld[idx(x, y)] = null; S.kristal += back; sfx('hapus');
     burst(p.x, p.y - 6, 12, ['#ffffff', C.s2], 30); if (back) popup(p.x, p.y - 12, `+${back} ✦`);
     mapChanged(); return;
   }
@@ -296,8 +317,8 @@ function tap(bx, by) {
   if (!isLand(x, y)) { toast('Bangun di atas tanah pulau. Pakai "Perluas Pulau" untuk menambah tanah.'); return; }
   if (bldAt(x, y)) { toast('Petak ini sudah terisi.'); return; }
   if (D.warga < B.buka) { toast(`${B.nama} terbuka di ${B.buka} warga.`); return; }
-  if (S.kristal < B.harga) { toast(`Kristal kurang: perlu ${B.harga} ✦`); return; }
-  S.kristal -= B.harga; S.bld[idx(x, y)] = tool;
+  if (S.kristal < B.harga) { sfx('gagal'); toast(`Kristal kurang: perlu ${B.harga} ✦`); return; }
+  sfx('bangun'); S.kristal -= B.harga; S.bld[idx(x, y)] = tool;
   burst(p.x, p.y - 4, 14, ['#ffffff', C.y1, C.k1], 30); popup(p.x, p.y - 16, `-${B.harga} ✦`, '#ffb3c0');
   mapChanged();
   if (tool === 'kolam' && (!isLand(x, y + 1) || !isLand(x + 1, y))) toast('Air terjun baru mengalir ke lautan awan!');

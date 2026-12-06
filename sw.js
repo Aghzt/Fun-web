@@ -1,15 +1,18 @@
 // Service worker Pulau Langit: simpan file game supaya bisa dimainkan tanpa internet.
 // Naikkan nomor versi setiap kali daftar file di bawah berubah.
-const CACHE = 'pulau-langit-v2';
+const CACHE = 'pulau-langit-v3';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './js/gambar.js',
   './js/sprite-rpg.js',
+  './js/sprite-warga.js',
+  './js/suara.js',
   './js/kota.js',
   './js/dunia.js',
   './js/rpg.js',
+  './js/warga.js',
   './js/main.js',
   './fonts/pixelify-sans-400.woff2',
   './fonts/pixelify-sans-700.woff2',

@@ -69,12 +69,10 @@ function pickWalkTarget(w) {
   w.tx = tx + 0.3 + Math.random() * 0.4; w.ty = ty + 0.3 + Math.random() * 0.4;
 }
 function syncWalkers() {
-  const want = Math.min(D.warga, 24);
+  const want = Math.min(Math.ceil(D.warga / 2), 12);
   while (walkers.length < want && D.order.length) {
     const src = D.houses.length ? D.houses[walkers.length % D.houses.length] : D.order[0];
-    const w = { x: src[0] + 0.5, y: src[1] + 0.9, wait: Math.random() * 2, sp: 0.35 + Math.random() * 0.25,
-      hat: [C.v1, C.cap[0][1], C.t3, C.y3, C.k3][walkers.length % 5], robe: [C.t3, C.v2, C.p3, C.k4, C.cap[0][2]][(walkers.length * 3) % 5],
-      skin: ['#ffd9b8', '#e0a77a', '#a8704a'][walkers.length % 3], id: walkers.length };
+    const w = Object.assign(wargaRumah(walkers.length), { x: src[0] + 0.5, y: src[1] + 0.9, wait: Math.random() * 2, sp: 0.45 + Math.random() * 0.25, id: walkers.length });
     pickWalkTarget(w); walkers.push(w);
   }
   while (walkers.length > want) walkers.pop();
@@ -92,7 +90,7 @@ function popup(wx, wy, text, col = '#7ff5ff') { popups.push({ x: wx, y: wy, text
 // Mode Bangun / Jelajah & jeda
 // ---------------------------------------------------------------------
 function paused() {
-  return !!DLG.q || ceritaI >= 0 || !$('statusWin').hidden || !$('namaWin').hidden || !$('konfirm').hidden;
+  return !!DLG.q || ceritaI >= 0 || !$('statusWin').hidden || !$('namaWin').hidden || !$('konfirm').hidden || !$('menuWin').hidden || !$('tokoWin').hidden;
 }
 function setMode(m) {
   S.rpg.mode = m;
@@ -127,6 +125,7 @@ cv.addEventListener('pointerdown', e => {
     if (tapWhale(bx, by)) return;
     cv.setPointerCapture(e.pointerId);
     if (e.clientX < innerWidth * 0.5 && !joy) { joy = { id: e.pointerId, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY }; return; }
+    if (cobaBicara()) return;
     aimPtr = e.pointerId; INPUT.aim = bufToWorld(bx, by); INPUT.fire = true;
     return;
   }
@@ -170,28 +169,69 @@ function holdBtn(id, down, up) {
   if (up) for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, up);
   b.addEventListener('contextmenu', e => e.preventDefault());
 }
-holdBtn('a-serang', () => { INPUT.fire = true; INPUT.aim = null; }, () => { if (aimPtr === null) INPUT.fire = false; });
+holdBtn('a-serang', () => { if (cobaBicara()) return; INPUT.fire = true; INPUT.aim = null; }, () => { if (aimPtr === null) INPUT.fire = false; });
 holdBtn('a-angin', () => useSkill('angin'));
 holdBtn('a-dash', () => useSkill('dash'));
 holdBtn('a-bintang', () => useSkill('bintang'));
 holdBtn('a-ramuan', () => usePotion());
-$('b-mode').onclick = () => setMode(jelajah() ? 'bangun' : 'jelajah');
-$('b-status').onclick = () => { if (!paused() && S.rpg.intro) openStatus(false); };
-$('b-plus').onclick = () => setZoom(1);
-$('b-minus').onclick = () => setZoom(-1);
-$('b-waktu').onclick = () => { skipTo = skyAt(S.tod).dark > 0.4 ? 1.1 : 0.66; };
+$('b-mode').onclick = () => { sfx('klik'); setMode(jelajah() ? 'bangun' : 'jelajah'); };
+$('b-status').onclick = () => { if (!paused() && S.rpg.intro) { sfx('buka'); openStatus(false); } };
+$('b-plus').onclick = () => { sfx('klik'); setZoom(1); };
+$('b-minus').onclick = () => { sfx('klik'); setZoom(-1); };
+$('b-waktu').onclick = () => { sfx('klik'); skipTo = skyAt(S.tod).dark > 0.4 ? 1.1 : 0.66; tutupMenu(); };
+
+// Layar penuh, suara, dan menu pengaturan
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+const fsBisa = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+const terpasang = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone === true;
+function layarPenuh() {
+  sfx('klik');
+  try {
+    if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else {
+      const el = document.documentElement, r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: 'hide' });
+      if (r && r.catch) r.catch(() => toast('Browser menolak layar penuh. Coba lagi dari menu browser.'));
+    }
+  } catch (e) { toast('Layar penuh tidak didukung di browser ini.'); }
+}
+function ikonAtas() {
+  $('b-layar').querySelector('img').src = ICON2[fsEl() ? 'layar2' : 'layar'];
+  $('b-layar').title = fsEl() ? 'Keluar dari layar penuh (F)' : 'Layar penuh (F)';
+  $('mn-layar').textContent = fsEl() ? '⛶ Keluar layar penuh' : '⛶ Layar penuh';
+  $('b-suara').querySelector('img').src = ICON2[AU.set.bisu ? 'bisu' : 'suara'];
+  $('b-suara').title = AU.set.bisu ? 'Nyalakan suara (M)' : 'Matikan suara (M)';
+}
+function bisu(v) { AU.set.bisu = v; simpanSuara(); aturVolume(); ikonAtas(); if (!v) sfx('klik'); }
+function bukaMenu() {
+  if (paused() && $('menuWin').hidden) return;
+  sfx('buka'); $('mn-musik').value = Math.round(AU.set.musik * 100); $('mn-efek').value = Math.round(AU.set.efek * 100);
+  $('b-pasang').hidden = !installEvt; $('menuWin').hidden = false;
+}
+function tutupMenu() { $('menuWin').hidden = true; }
+for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => { ikonAtas(); setTimeout(resize, 120); });
+$('b-layar').onclick = layarPenuh;
+$('mn-layar').onclick = () => { layarPenuh(); tutupMenu(); };
+$('b-suara').onclick = () => bisu(!AU.set.bisu);
+$('b-menu').onclick = bukaMenu;
+$('mn-tutup').onclick = tutupMenu;
+$('menuWin').addEventListener('pointerdown', e => { if (e.target.id === 'menuWin') tutupMenu(); });
+$('mn-musik').oninput = e => { AU.set.musik = e.target.value / 100; if (AU.set.bisu) bisu(false); aturVolume(); simpanSuara(); };
+$('mn-efek').oninput = e => { AU.set.efek = e.target.value / 100; if (AU.set.bisu) bisu(false); aturVolume(); simpanSuara(); };
+$('mn-efek').onchange = () => sfx('kristal');
+$('tk-tutup').onclick = tutupToko;
+$('tokoWin').addEventListener('pointerdown', e => { if (e.target.id === 'tokoWin') tutupToko(); });
 $('dialog').addEventListener('pointerdown', e => { e.preventDefault(); advanceDialog(); });
 $('cerita').addEventListener('pointerdown', e => { e.preventDefault(); advanceCerita(); });
 $('nm-form').addEventListener('submit', e => { e.preventDefault(); submitName(); });
 $('st-tutup').onclick = closeStatus;
-$('st-ulang').onclick = () => { $('statusWin').hidden = true; $('konfirm').hidden = false; $('k-batal').focus(); };
+$('st-ulang').onclick = () => { tutupMenu(); $('konfirm').hidden = false; $('k-batal').focus(); };
 $('k-batal').onclick = () => { $('konfirm').hidden = true; };
 $('konfirm').addEventListener('pointerdown', e => { if (e.target.id === 'konfirm') $('konfirm').hidden = true; });
 $('k-ya').onclick = () => {
   $('konfirm').hidden = true;
   newGame(); S.seen = true;
   whales.length = 0; walkers.length = 0; foes.length = 0; shots.length = 0; drops.length = 0; bossFoe = null; $('bossbar').hidden = true;
-  for (const P of PULAU) { P.mass = null; P.spawned = false; }
+  for (const P of PULAU) { P.mass = null; P.spawned = false; P.sisaT = 0; }
   H.area = undefined; mapChanged(); syncWhales(); setMode('jelajah'); startIntro();
 };
 window.addEventListener('resize', resize);
@@ -199,11 +239,18 @@ window.addEventListener('blur', () => { INPUT.keys.clear(); INPUT.fire = false; 
 window.addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (e.target && e.target.tagName === 'INPUT') return;
-  if (k === 'escape') { if (!$('konfirm').hidden) $('konfirm').hidden = true; else if (!$('statusWin').hidden) closeStatus(); else selectTool(null); return; }
+  if (k === 'escape') {
+    if (!$('konfirm').hidden) $('konfirm').hidden = true; else if (!$('statusWin').hidden) closeStatus();
+    else if (!$('tokoWin').hidden) tutupToko(); else if (!$('menuWin').hidden) tutupMenu(); else selectTool(null);
+    return;
+  }
   if (ceritaI >= 0 && (k === ' ' || k === 'enter')) { e.preventDefault(); advanceCerita(); return; }
-  if (DLG.q && (k === ' ' || k === 'enter' || k === 'j')) { e.preventDefault(); advanceDialog(); return; }
+  if (DLG.q && (k === ' ' || k === 'enter' || k === 'j' || k === 'e')) { e.preventDefault(); advanceDialog(); return; }
   if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'tab'].includes(k)) e.preventDefault();
   if (e.repeat) return;
+  if (k === 'f' && fsBisa && !paused()) { layarPenuh(); return; }
+  if (k === 'm') { bisu(!AU.set.bisu); return; }
+  if ((k === 'e' || k === ' ' || k === 'j' || k === 'enter') && cobaBicara()) { e.preventDefault(); return; }
   INPUT.keys.add(k);
   if (k === 'k') useSkill('angin'); else if (k === 'l' || k === 'shift') useSkill('dash');
   else if (k === 'u') useSkill('bintang'); else if (k === 'h') usePotion();
@@ -218,7 +265,7 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); instal
 window.addEventListener('appinstalled', () => { installEvt = null; $('b-pasang').hidden = true; toast('Pulau Langit sudah ada di layar utama.'); });
 $('b-pasang').onclick = async () => {
   if (!installEvt) return;
-  const ev = installEvt; installEvt = null; $('b-pasang').hidden = true;
+  const ev = installEvt; installEvt = null; $('b-pasang').hidden = true; tutupMenu();
   try { await ev.prompt(); } catch (e) { /* dibatalkan */ }
 };
 try {
@@ -229,7 +276,16 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) save(
 // ---------------------------------------------------------------------
 // Pembaruan tiap bingkai
 // ---------------------------------------------------------------------
-let saveT = 0, missionT = 0, rpgHudT = 0;
+let saveT = 0, missionT = 0, rpgHudT = 0, laguT = 0;
+function laguSekarang() {
+  if (ceritaI >= 0) return 'prolog';
+  if (!jelajah()) return 'rumah';
+  if (bossFoe && bossFoe.state !== 'tidur' && !H.dead) return 'bos';
+  const ia = islandAt(S.rpg.x, S.rpg.y);
+  if (ia === -2) return 'rumah';
+  if (ia >= 0) { const P = PULAU[ia]; if (P.kota) return 'kota'; if (isKabut(P)) return 'kabut'; }
+  return 'jelajah';
+}
 function update(dt) {
   if (skipTo !== null) { S.tod += dt * 0.22; if (S.tod >= skipTo) { S.tod = skipTo % 1; skipTo = null; } }
   else S.tod += dt / DAY_LEN;
@@ -245,7 +301,7 @@ function update(dt) {
     if (w.wait > 0) { w.wait -= dt; w.moving = false; continue; }
     const dx = w.tx - w.x, dy = w.ty - w.y, d = Math.hypot(dx, dy);
     if (d < 0.04) { w.wait = 1 + Math.random() * 3; pickWalkTarget(w); continue; }
-    const s = Math.min(d, w.sp * dt); w.x += dx / d * s; w.y += dy / d * s; w.moving = true;
+    const s = Math.min(d, w.sp * dt); w.x += dx / d * s; w.y += dy / d * s; w.moving = true; w.fx = dx; w.fy = dy; w.walkT += dt;
   }
   const sk = skyAt(S.tod);
   lanternTimer -= dt;
@@ -259,6 +315,8 @@ function update(dt) {
   for (let i = popups.length - 1; i >= 0; i--) { const p = popups[i]; p.y -= 12 * dt; p.life -= dt; if (p.life <= 0) popups.splice(i, 1); }
   updateDialog(dt);
   updateRPG(dt);
+  updateWarga(dt);
+  if ((laguT -= dt) <= 0) { laguT = 0.5; AU.malam = sk.dark > 0.5; putarLagu(laguSekarang()); }
   if (jelajah()) { // kamera mengikuti pahlawan
     const p = toScr(S.rpg.x, S.rpg.y), k = Math.min(1, dt * 5);
     camX += (p.x - camX) * k; camY += (p.y - 14 - camY) * k;
@@ -280,6 +338,12 @@ function updateRpgHUD() {
   }
   $('a-bintang').classList.toggle('lock', !bintangOK());
   $('a-ramuan').querySelector('.cnt').textContent = R.ram;
+  const bicara = !!wargaDekat(), ser = $('a-serang');
+  if (ser.dataset.mode !== (bicara ? 'b' : diKota() ? 'k' : 's')) {
+    ser.dataset.mode = bicara ? 'b' : diKota() ? 'k' : 's';
+    ser.querySelector('img').src = bicara ? ICON2.bicara : ICON.serang; ser.classList.toggle('bicara', bicara); ser.classList.toggle('aman', !bicara && diKota());
+    ser.title = bicara ? 'Bicara (E / Spasi)' : 'Bola Cahaya (Spasi / J)';
+  }
   if (bossFoe && bossFoe.state !== 'tidur') { $('bossbar').hidden = false; $('bb-i').style.width = (Math.max(0, bossFoe.hp) / bossFoe.max * 100) + '%'; }
   else if (!bossFoe) $('bossbar').hidden = true;
   document.body.classList.toggle('boss', !$('bossbar').hidden);
@@ -358,20 +422,11 @@ function drawWaterfall(g, cx, cy, side) {
   const mx = side === 'L' ? cx - 8 : cx + 8, my = cy + 3 + 62;
   for (let k = 0; k < 6; k++) { const a = T * 2 + k; px(g, Math.round(mx + Math.sin(a * 1.3) * 7), Math.round(my + Math.cos(a) * 3), '#ffffff'); }
 }
-function drawWalker(g, w, ox, oy, glows) {
-  const p = { x: (w.x - w.y) * 16 + ox, y: (w.x + w.y) * 8 + oy }, x = Math.round(p.x), y = Math.round(p.y);
-  const fr = w.moving ? Math.floor(T * 6 + w.id) % 2 : 0;
-  g.globalAlpha = 0.25; rect(g, x - 2, y, 5, 1, C.ol); g.globalAlpha = 1;
-  px(g, x, y - 8, w.hat); rect(g, x - 1, y - 7, 3, 1, w.hat); rect(g, x - 2, y - 6, 5, 1, w.hat);
-  rect(g, x - 1, y - 5, 3, 1, w.skin);
-  rect(g, x - 1, y - 4, 3, 3, w.robe); px(g, x - 2, y - 3, w.robe); px(g, x + 2, y - 3, w.robe);
-  if (fr) { px(g, x - 1, y - 1, C.ol); px(g, x + 1, y - 1, C.ol); } else px(g, x, y - 1, C.ol);
-  glows.push({ x: x + 2, y: y - 3, r: 4, col: 'rgba(255,210,120,0.75)', core: C.y1 });
-}
 function shadow(g, x, y, rx, ry, a = 0.22) { g.globalAlpha = a; g.fillStyle = C.ol; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1; }
 const kabutCache = new Map();
 const kabutVer = s => { let t = kabutCache.get(s); if (!t) { t = tinted(s, KABUT_TINT); kabutCache.set(s, t); } return t; };
 function decorSprite(d) {
+  if (d.kota) return SPR3[d.t][d.v];
   if (d.t === 'peti') return SPR2.peti[S.rpg.peti[d.key] ? 1 : 0];
   if (d.t === 'pohon') return SPR.pohon[d.v];
   return SPR2[d.t][d.v];
@@ -489,6 +544,11 @@ function render() {
     }
     W.drawImage(m.c, m.x0 + ox, m.y0 + oy);
     for (const q of m.glows) glows.push({ ...q, x: q.x + ox, y: q.y + oy });
+    if (m.jets) for (const [k, j] of m.jets.entries()) { // api mesin pendorong kota
+      const x = j.x + ox, y = j.y + oy, len = 7 + Math.round(Math.sin(T * 17 + k * 3) * 2 + Math.random() * 2);
+      for (let i = 0; i < len; i++) { const w = i < 2 ? 2 : i < len - 3 ? 1 : 0; for (let dx = -w; dx <= w; dx++) px(W, x + dx, y + i, i < 2 ? '#ffffff' : i < len / 2 ? KT.nc : KT.g4); }
+      fx.push({ x, y: y + 4, r: 12, col: 'rgba(127,245,255,0.7)' });
+    }
   }
 
   // --- petak: sisi, permukaan, benda rata ---
@@ -503,9 +563,13 @@ function render() {
     const same = (a, b) => k === 1 ? isLand(a, b) : (inW(a, b) && WT[wIdx(a, b)] === 2 && WI[wIdx(a, b)] === pi);
     const eL = !same(x, y + 1), eR = !same(x + 1, y), v = Math.floor(hash(x, y) * 3);
     let sL = SPR.edgeL[v], sR = SPR.edgeR[v];
-    if (k === 2) { const P = PULAU[pi], B = SPRB[P.bioma], kab = isKabut(P); sL = (kab ? B.eLK : B.eL)[v]; sR = (kab ? B.eRK : B.eR)[v]; }
-    if (eL) W.drawImage(sL.c, cx - 17, cy - 9);
-    if (eR) W.drawImage(sR.c, cx - 17, cy - 9);
+    if (k === 2) {
+      const P = PULAU[pi];
+      if (P.kota) { sL = SPR3.eL[v]; sR = SPR3.eR[v]; }
+      else { const B = SPRB[P.bioma], kab = isKabut(P); sL = (kab ? B.eLK : B.eL)[v]; sR = (kab ? B.eRK : B.eR)[v]; }
+    }
+    if (eL) { W.drawImage(sL.c, cx - 17, cy - 9); for (const q of sL.glows) glows.push({ ...q, x: cx + q.x, y: cy + q.y }); }
+    if (eR) { W.drawImage(sR.c, cx - 17, cy - 9); for (const q of sR.glows) glows.push({ ...q, x: cx + q.x, y: cy + q.y }); }
     if (k === 1 && bldAt(x, y) === 'kolam') { if (!isLand(x, y + 1)) drawWaterfall(W, cx, cy, 'L'); if (!isLand(x + 1, y)) drawWaterfall(W, cx, cy, 'R'); }
   }
   for (const [x, y, k] of vis) {
@@ -516,17 +580,21 @@ function render() {
       const b = bldAt(x, y);
       if (b && GROUND.has(b)) { const s = variantOf(b, x, y); W.drawImage(s.c, cx - s.ox, cy - s.oy); for (const q of s.glows) glows.push({ ...q, x: cx + q.x, y: cy + q.y }); }
     } else {
-      const P = PULAU[WI[wIdx(x, y)]], B = SPRB[P.bioma], kab = isKabut(P);
+      const P = PULAU[WI[wIdx(x, y)]];
+      if (P.kota) { W.drawImage(KOTA_TOP.get(wIdx(x, y)).c, cx - 17, cy - 9); continue; }
+      const B = SPRB[P.bioma], kab = isKabut(P);
       W.drawImage((kab ? B.topK : B.top)[Math.floor(hash(x * 5, y * 3) * 4)].c, cx - 17, cy - 9);
       const d = DEKOR.get(wIdx(x, y));
       if (d && d.ground) { let s = decorSprite(d); if (kab) s = kabutVer(s); W.drawImage(s.c, cx - s.ox, cy - s.oy); if (!kab) for (const q of s.glows) glows.push({ ...q, x: cx + q.x, y: cy + q.y }); }
     }
   }
   // lentera awan di jembatan
-  for (const P of PULAU) for (const [x, y, st] of P.bridge) {
-    if (st % 4 !== 1) continue;
+  for (const P of PULAU) for (const [x, y, st, lane] of P.bridge) {
+    const diag = P.arah[0] && P.arah[1];
+    if (st % 4 !== 1 || (diag && !lane)) continue;
     const p = tileXY(x, y), side = P.arah[0] ? (y === 7 ? -1 : 1) : (x === 7 ? -1 : 1);
-    const lx = Math.round(p.x + ox + (P.arah[0] ? side * 9 : -side * 9)), ly = Math.round(p.y + oy - 12 + (P.arah[0] ? -side * 4 : -side * 4) + Math.sin(T * 1.5 + x + y) * 2);
+    const lx = Math.round(p.x + ox + (diag ? (x > y ? 9 : -9) : P.arah[0] ? side * 9 : -side * 9));
+    const ly = Math.round(p.y + oy - 12 + (diag ? 0 : -side * 4) + Math.sin(T * 1.5 + x + y) * 2);
     if (lx < -10 || lx > bufW + 10 || ly < -10 || ly > bufH + 10) continue;
     rect(W, lx, ly, 2, 3, C.y3); px(W, lx, ly, C.y1); px(W, lx, ly - 1, C.wd3);
     glows.push({ x: lx + 1, y: ly + 1, r: 8, col: 'rgba(255,200,120,0.85)', core: C.y1 });
@@ -538,14 +606,16 @@ function render() {
     if (k === 1) { const b = bldAt(x, y); if (b && !GROUND.has(b)) objs.push({ d: x + y + 1, b, x, y }); }
     else if (k === 2) { const dk = DEKOR.get(wIdx(x, y)); if (dk && !dk.ground) objs.push({ d: x + y + 1, dk, x, y }); }
   }
-  for (const w of walkers) objs.push({ d: w.x + w.y, w });
+  for (const w of walkers) objs.push({ d: w.x + w.y, fn: (W2, ox2, oy2, gl) => drawNpc(W2, w, ox2, oy2, gl) });
+  wargaObjs(objs, ox, oy);
   objs.push({ d: S.rpg.x + S.rpg.y, hero: true });
   for (const e of foes) objs.push({ d: e.x + e.y, e });
   for (const c of drops) objs.push({ d: c.x + c.y, c });
   for (const s of shots) objs.push({ d: s.x + s.y, s });
   objs.sort((a, b) => a.d - b.d);
+  const hp0 = toScr(S.rpg.x, S.rpg.y), hx0 = hp0.x + ox, hy0 = hp0.y + oy - 10;
   for (const o of objs) {
-    if (o.w) { drawWalker(W, o.w, ox, oy, glows); continue; }
+    if (o.fn) { o.fn(W, ox, oy, glows, fx); continue; }
     if (o.hero) { drawHero(W, ox, oy, glows, fx); continue; }
     if (o.e) { drawFoe(W, o.e, ox, oy, glows, fx); continue; }
     if (o.c) {
@@ -563,6 +633,14 @@ function render() {
       continue;
     }
     const p = tileXY(o.x, o.y), cx = p.x + ox, cy = p.y + oy;
+    if (o.dk && o.dk.kota) { // bangunan Cakrawala; tembus pandang bila menutupi pahlawan
+      const s = decorSprite(o.dk), tinggi = o.dk.t === 'gedung' || o.dk.t === 'kubah' || o.dk.t === 'kios';
+      if (o.dk.t !== 'lampu') shadow(W, cx + 2, cy + 1, o.dk.t === 'gedung' ? 13 : 10, 4);
+      if (tinggi && hx0 > cx - s.ox + 2 && hx0 < cx - s.ox + s.c.width - 2 && hy0 < cy + 6 && hy0 > cy - s.oy && S.rpg.x + S.rpg.y < o.x + o.y + 1.5) W.globalAlpha = 0.42;
+      W.drawImage(s.c, cx - s.ox, cy - s.oy); W.globalAlpha = 1;
+      for (const q of s.glows) glows.push({ ...q, x: cx + q.x, y: cy + q.y });
+      continue;
+    }
     if (o.dk) {
       const P = PULAU[WI[wIdx(o.x, o.y)]], kab = isKabut(P);
       let s = decorSprite(o.dk);
@@ -584,6 +662,7 @@ function render() {
     if (s.ribbons) for (const [rx, ry, col] of s.ribbons) for (let j = 0; j < 7; j++)
       px(W, cx + rx + Math.round(Math.sin(T * 3 + j * 0.7 + rx) * j * 0.3), cy + ry + j, col);
   }
+  drawKotaLangit(W, ox, oy, glows, fx);
   // bintang jatuh (Hujan Bintang)
   for (const s of stars) {
     if (s.delay > 0) continue;
@@ -658,7 +737,7 @@ function render() {
   // --- cahaya ---
   g.globalCompositeOperation = 'lighter';
   if (sk.dark > 0.05) {
-    for (const q of glows) { g.globalAlpha = sk.dark; glow(g, q.x, q.y, q.r, q.col); }
+    for (const q of glows) { if (q.x + q.r < 0 || q.x - q.r > bufW || q.y + q.r < 0 || q.y - q.r > bufH) continue; g.globalAlpha = sk.dark; glow(g, q.x, q.y, q.r, q.col); }
     if (D.glowers.length) for (let i = 0; i < 22; i++) {
       const [hx, hy] = D.glowers[i % D.glowers.length], p = tileXY(hx, hy);
       const x = Math.round(p.x + ox + Math.sin(T * 0.7 + i * 1.3) * 12), y = Math.round(p.y + oy - 10 + Math.cos(T * 0.9 + i * 2.1) * 7);
@@ -666,7 +745,7 @@ function render() {
       glow(g, x, y, 4, 'rgba(220,255,150,0.9)'); px(g, x, y, '#f4ffc0');
     }
   }
-  for (const q of fx) { g.globalAlpha = 0.55 + 0.45 * sk.dark; glow(g, q.x, q.y, q.r, q.col); }
+  for (const q of fx) { if (q.x + q.r < 0 || q.x - q.r > bufW || q.y + q.r < 0 || q.y - q.r > bufH) continue; g.globalAlpha = 0.55 + 0.45 * sk.dark; glow(g, q.x, q.y, q.r, q.col); }
   g.globalCompositeOperation = 'source-over';
   if (sk.dark > 0.05) for (const q of glows) if (q.core) { g.globalAlpha = Math.min(1, sk.dark * 1.3); px(g, Math.round(q.x), Math.round(q.y), q.core); }
   g.globalAlpha = 1;
@@ -693,6 +772,7 @@ function render() {
   }
   for (const s of sparks) { g.globalAlpha = Math.min(1, s.life * 2); px(g, Math.round(s.x + ox), Math.round(s.y + oy), s.col); }
   g.globalAlpha = 1;
+  drawWargaUI(g, ox, oy);
 
   // --- sorotan petak & pratinjau (mode bangun) ---
   if (!jelajah()) {
@@ -727,7 +807,7 @@ function render() {
       const cx = bufW / 2, cy = bufH / 2, dx = x - cx, dy = y - cy, s = Math.min((bufW / 2 - m) / Math.abs(dx || 1), (bufH / 2 - m - 10) / Math.abs(dy || 1));
       const ax = cx + dx * s, ay = cy + dy * s, a = Math.atan2(dy, dx);
       fillPoly(g, [[ax + Math.cos(a) * 6, ay + Math.sin(a) * 6], [ax + Math.cos(a + 2.4) * 5, ay + Math.sin(a + 2.4) * 5], [ax + Math.cos(a - 2.4) * 5, ay + Math.sin(a - 2.4) * 5]], C.y2);
-      arrow = { x: ax - Math.cos(a) * 12, y: ay - Math.sin(a) * 12, t: islandAt(S.rpg.x, S.rpg.y) === PULAU.indexOf(tgt) ? (tgt.boss ? 'Raksasa Kabut' : 'Inti Kabut') : tgt.nama };
+      arrow = { x: ax - Math.cos(a) * 12, y: ay - Math.sin(a) * 12, t: islandAt(S.rpg.x, S.rpg.y) === PULAU.indexOf(tgt) && !tgt.kota ? (tgt.boss ? 'Raksasa Kabut' : 'Inti Kabut') : tgt.nama };
     }
   }
 
@@ -741,9 +821,13 @@ function render() {
     ctx.globalAlpha = Math.min(1, p.life * 1.5); ctx.lineWidth = 4 * dpr; ctx.strokeStyle = C.ol; ctx.strokeText(p.text, x, y);
     ctx.fillStyle = p.col; ctx.fillText(p.text, x, y);
   }
+  if (LABEL.length) {
+    ctx.font = `700 ${Math.round(11 * dpr)}px "Pixelify Sans", ui-monospace, monospace`; ctx.lineWidth = 3 * dpr; ctx.strokeStyle = C.ol; ctx.fillStyle = '#fff6d0';
+    for (const l of LABEL) { const x = (l.x) * PX, y = (l.y) * PX + 6 * dpr; ctx.strokeText(l.t, x, y); ctx.fillText(l.t, x, y); }
+  }
   if (arrow) {
     ctx.font = `700 ${Math.round(12 * dpr)}px "Pixelify Sans", ui-monospace, monospace`; ctx.globalAlpha = 0.95;
-    const x = clamp(arrow.x * PX, 60 * dpr, cv.width - 60 * dpr), y = clamp(arrow.y * PX + 4 * dpr, 20 * dpr, cv.height - 10 * dpr);
+    const x = clamp(arrow.x * PX, 70 * dpr, cv.width - 70 * dpr), y = clamp(arrow.y * PX + 4 * dpr, 24 * dpr, cv.height - 26 * dpr);
     ctx.lineWidth = 3 * dpr; ctx.strokeStyle = C.ol; ctx.strokeText(arrow.t, x, y); ctx.fillStyle = C.y1; ctx.fillText(arrow.t, x, y);
   }
   ctx.globalAlpha = 1;
@@ -776,9 +860,14 @@ const loaded = load();
 if (!loaded) newGame();
 initWorld();
 recompute();
+initWarga();
 buildToolbar();
 for (const [id, k] of [['a-serang', 'serang'], ['a-angin', 'angin'], ['a-dash', 'dash'], ['a-bintang', 'bintang'], ['a-ramuan', 'ramuan']]) $(id).querySelector('img').src = ICON[k];
 $('b-status').querySelector('img').src = ICON.status;
+$('b-menu').querySelector('img').src = ICON2.menu;
+$('b-layar').hidden = !fsBisa || terpasang; $('mn-layar').hidden = !fsBisa;
+$('mn-ios').hidden = fsBisa || terpasang;
+ikonAtas();
 $('hr-pot').src = POTRET.hero; $('ic-kristal2').src = $('ic-kristal').src;
 resize();
 S.rpg.hp = Math.min(Math.max(1, S.rpg.hp), maxHp()); S.rpg.mp = Math.min(S.rpg.mp, maxMp());
@@ -794,6 +883,13 @@ if (loaded) {
 S.seen = true;
 mapChanged();
 if (!S.rpg.intro) startIntro();
+else if (!S.rpg.kotaKabar) { // simpanan lama: kabari soal kota baru
+  S.rpg.kotaKabar = true;
+  setTimeout(() => say([
+    { who: 'nirmala', t: 'Kabar baik! Jembatan awan menuju Cakrawala sudah tersambung.' },
+    { who: 'nirmala', t: 'Cakrawala adalah kota besar di selatan. Manusia, elf, dwarf, dan banyak ras lain tinggal di sana. Mampirlah!' },
+  ]), 1200);
+}
 let last = performance.now();
 function frame(now) {
   requestAnimationFrame(frame);

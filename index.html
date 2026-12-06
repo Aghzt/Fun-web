@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1c143a">
-<meta name="description" content="RPG aksi pixel art: jiwa dari dunia lain terbangun di pulau langit, memurnikan pulau dari kabut dan membangun kota sihir.">
+<meta name="description" content="RPG aksi pixel art: jiwa dari dunia lain terbangun di pulau langit, menjelajahi kota masa depan Cakrawala, memurnikan pulau dari kabut dan membangun kota sihir.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,7 +20,7 @@
   html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0b26; color: #fff;
     font-family: "Pixelify Sans", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-  #game { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; image-rendering: pixelated; }
+  #game { position: fixed; left: 0; top: 0; width: 100%; height: 100%; display: block; touch-action: none; image-rendering: pixelated; }
   img { image-rendering: pixelated; }
   .panel { background: rgba(28, 20, 58, 0.88); border: 2px solid #efe6ff; box-shadow: 0 0 0 2px #2a1d3f, 3px 3px 0 2px rgba(0, 0, 0, .25); }
   :root { --top: max(10px, env(safe-area-inset-top)); --bot: max(10px, env(safe-area-inset-bottom)); }
@@ -87,6 +87,9 @@
   .ab:active { transform: translateY(2px); }
   .ab.poor img { opacity: .45; }
   .ab.lock { filter: grayscale(1) brightness(.6); }
+  #a-serang.bicara { background: radial-gradient(circle at 35% 30%, #ffe9a0, #c98a2a 70%); animation: denyut 1s ease-in-out infinite; }
+  #a-serang.aman img { opacity: .35; }
+  @keyframes denyut { 50% { box-shadow: 0 0 0 2px #2a1d3f, 0 0 16px 4px rgba(255,226,122,.7); } }
   #a-serang { width: 78px; height: 78px; right: 0; bottom: 0; background: radial-gradient(circle at 35% 30%, #4fa8e0, #1e3f86 70%); }
   #a-serang img { width: 46px; height: 46px; }
   #a-dash { right: 88px; bottom: 0; }
@@ -167,6 +170,30 @@
   #st-peta[hidden] { display: none; }
   #st-peta { display: block; width: 100%; height: auto; margin: 8px 0 10px; border: 1px solid rgba(127,245,255,.4); image-rendering: auto; }
   #st-ulang { flex: 0 0 auto; font-size: 12px; padding: 8px 10px; }
+  #menuWin .panel { max-width: 340px; }
+  .sl { display: flex; align-items: center; gap: 10px; margin: 4px 0 10px; font-size: 14px; }
+  .sl span { width: 82px; }
+  .sl input { flex: 1; accent-color: #7ff5ff; height: 24px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 12px; }
+  .grid2 button { font: inherit; font-size: 13.5px; font-weight: 700; padding: 9px 6px; cursor: pointer; color: #efe6ff; background: rgba(255,255,255,.08); border: 2px solid #2a1d3f; box-shadow: 0 0 0 2px rgba(127,245,255,.6); }
+  .grid2 button[hidden] { display: none; }
+  .grid2 .lebar { grid-column: span 2; }
+  .kecil { font-size: 12px; opacity: .8; margin: -4px 0 10px; }
+  .kecil[hidden] { display: none; }
+  #tokoWin .panel { max-width: 400px; max-height: calc(100vh - 28px); overflow-y: auto; }
+  #tokoWin .who { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+  #tk-pot { width: 56px; height: 56px; flex: 0 0 56px; background: #24356e; border: 2px solid #10183a; }
+  #tk-nama { font-weight: 700; color: #ffe27a; }
+  #tk-kata { font-size: 13px; opacity: .9; }
+  .item { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid rgba(127,245,255,.25); }
+  .item .nm { flex: 1; min-width: 0; line-height: 1.25; }
+  .item .nm i { font-style: normal; font-size: 12px; color: #7ff5ff; }
+  .item small { display: block; font-size: 12px; opacity: .8; }
+  .item button { flex: 0 0 86px; font: inherit; font-weight: 700; font-size: 14px; padding: 8px 4px; cursor: pointer; border: 2px solid #2a1d3f; }
+  .item button.mahal { color: #ff9aa8; }
+  #tokoWin .row { align-items: center; margin-top: 10px; }
+  #tk-kristal { flex: 1; color: #7ff5ff; font-weight: 700; font-size: 14px; }
+  #tk-tutup { flex: 0 0 110px; }
 
   @media (max-height: 520px) {
     #side { flex-direction: row; }
@@ -212,10 +239,9 @@
 <div id="side">
   <button class="btn panel" id="b-mode" type="button" title="Mode bangun kota"><img alt="Mode"></button>
   <button class="btn panel" id="b-status" type="button" title="Jendela status (I)"><img alt="Status"></button>
-  <button class="btn panel" id="b-waktu" type="button" title="Lompat ke malam / siang">☾</button>
-  <button class="btn panel" id="b-plus" type="button" title="Perbesar">+</button>
-  <button class="btn panel" id="b-minus" type="button" title="Perkecil">−</button>
-  <button class="btn panel" id="b-pasang" type="button" title="Pasang sebagai aplikasi" hidden>⤓</button>
+  <button class="btn panel" id="b-layar" type="button" title="Layar penuh (F)"><img alt="Layar penuh"></button>
+  <button class="btn panel" id="b-suara" type="button" title="Matikan suara (M)"><img alt="Suara"></button>
+  <button class="btn panel" id="b-menu" type="button" title="Pengaturan"><img alt="Menu"></button>
 </div>
 
 <div id="judul"></div>
@@ -242,11 +268,39 @@
     <div class="who"><img id="st-pot" alt=""><div><div id="st-nama"></div><div id="st-kelas"></div></div></div>
     <div id="st-angka"></div>
     <div id="st-skill"></div>
-    <canvas id="st-peta" width="300" height="170"></canvas>
+    <canvas id="st-peta" width="300" height="190"></canvas>
     <div class="row">
-      <button class="b-lain" id="st-ulang" type="button">Ulang dari awal</button>
       <button class="b-ok" id="st-tutup" type="button">Tutup</button>
     </div>
+  </div>
+</div>
+
+<div id="menuWin" class="overlay" hidden>
+  <div class="panel sistem" role="dialog" aria-modal="true" aria-labelledby="mn-judul">
+    <h2 id="mn-judul">Pengaturan</h2>
+    <label class="sl"><span>Musik</span><input type="range" id="mn-musik" min="0" max="100"></label>
+    <label class="sl"><span>Efek suara</span><input type="range" id="mn-efek" min="0" max="100"></label>
+    <div class="grid2">
+      <button id="mn-layar" class="lebar" type="button">⛶ Layar penuh</button>
+      <button id="b-waktu" class="lebar" type="button">☾ Jadikan malam</button>
+      <button id="b-minus" type="button">− Perkecil</button>
+      <button id="b-plus" type="button">+ Perbesar</button>
+      <button id="b-pasang" class="lebar" type="button" hidden>⤓ Pasang di layar utama</button>
+    </div>
+    <p class="kecil" id="mn-ios" hidden>Untuk layar penuh di iPhone/iPad: ketuk Bagikan, lalu "Tambah ke Layar Utama".</p>
+    <div class="row">
+      <button class="b-lain" id="st-ulang" type="button">Ulang dari awal</button>
+      <button class="b-ok" id="mn-tutup" type="button">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<div id="tokoWin" class="overlay" hidden>
+  <div class="panel sistem" role="dialog" aria-modal="true" aria-labelledby="tk-judul">
+    <h2 id="tk-judul">Toko</h2>
+    <div class="who"><img id="tk-pot" alt=""><div><div id="tk-nama"></div><div id="tk-kata"></div></div></div>
+    <div id="tk-list"></div>
+    <div class="row"><span id="tk-kristal"></span><button class="b-ok" id="tk-tutup" type="button">Selesai</button></div>
   </div>
 </div>
 
@@ -268,11 +322,14 @@
 <div id="flash"></div>
 <div id="gelap"></div>
 
-<script src="js/gambar.js?v=2"></script>
-<script src="js/sprite-rpg.js?v=2"></script>
-<script src="js/kota.js?v=2"></script>
-<script src="js/dunia.js?v=2"></script>
-<script src="js/rpg.js?v=2"></script>
-<script src="js/main.js?v=2"></script>
+<script src="js/gambar.js?v=3"></script>
+<script src="js/sprite-rpg.js?v=3"></script>
+<script src="js/sprite-warga.js?v=3"></script>
+<script src="js/suara.js?v=3"></script>
+<script src="js/kota.js?v=3"></script>
+<script src="js/dunia.js?v=3"></script>
+<script src="js/rpg.js?v=3"></script>
+<script src="js/warga.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>
