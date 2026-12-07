@@ -257,68 +257,74 @@ function makeInti() {
 }
 
 // ---------------------------------------------------------------------
-// Pahlawan: penyihir langit hasil reinkarnasi
+// Pahlawan: penyihir bermantel hitam, payung sebagai tongkat, kepala api hitam
 // ---------------------------------------------------------------------
-const HW = { boot: '#6b3d35', c1: '#7b92f0', c2: '#4f63d4', c3: '#34409c', trim: '#b5c8ff', sc1: '#ff6f7d', sc2: '#c8405a',
-  sk: '#ffd9b8', sks: '#e9b48f', hair: '#5b3a4c', eye: '#2a1d3f', h1: '#5a4cbc', h2: '#40349a', h3: '#2c2470' };
+const HW = { m1: '#4c4a5c', m2: '#302e3c', m3: '#1e1c27', m4: '#121017', btn: '#9a96ab', btn2: '#6f6b82', bkl: '#a9a5bc',
+  dasi: '#d23a44', dasi2: '#8e1f2c', sar: '#16141b', sar2: '#3a3646', spt: '#0e0c12', spt2: '#3c3648',
+  kp: '#0b0910', kp2: '#251d31', py: '#1b1a22', py2: '#44414f', py3: '#5d5a6c', ujung: '#e8e4f4', gag: '#4a3c48', gag2: '#6e5a66',
+  f0: '#07060b', f1: '#161220', f2: '#2b2240', f3: '#4f3f6c', f4: '#8a72b4' };
 function makeHero(back, fr, cast) {
-  return sprite(26, 38, 13, 34, (g, cx, cy, glows) => {
+  return sprite(26, 42, 13, 37, (g, cx, cy, glows) => {
     const Y = cy + ((fr === 1 || fr === 3) ? -1 : 0);
     const stepL = fr === 1, stepR = fr === 3;
-    rect(g, cx - 3, cy - 1 - (stepL ? 1 : 0), 2, 2, HW.boot);
-    rect(g, cx + 1, cy - 1 - (stepR ? 1 : 0), 2, 2, HW.boot);
-    // jubah
-    for (let y = Y - 11; y <= Y - 2; y++) {
-      const t = (y - (Y - 11)) / 9, half = Math.round(3 + t * 1.7);
+    const M1 = back ? HW.m2 : HW.m1;
+    // sepatu
+    for (const [x, up] of [[cx - 3, stepL], [cx + 1, stepR]]) { rect(g, x, cy - 1 - (up ? 1 : 0), 2, 2, HW.spt); px(g, x, cy - 1 - (up ? 1 : 0), HW.spt2); }
+    // mantel panjang ramping
+    for (let y = Y - 14; y <= Y - 2; y++) {
+      const t = (y - (Y - 14)) / 12, half = Math.round(2.8 + t * 1.6);
       for (let x = cx - half; x <= cx + half; x++) {
         const u = (x - cx) / (half + 0.5);
-        let col = back ? (u < -0.45 ? HW.c2 : u < 0.4 ? HW.c2 : HW.c3) : (u < -0.45 ? HW.c1 : u < 0.4 ? HW.c2 : HW.c3);
-        if (y === Y - 2) col = HW.trim;
-        if (y === Y - 6) col = C.y2;
+        let col = u < -0.45 ? M1 : u < 0.4 ? HW.m2 : HW.m3;
+        if (y === Y - 2) col = HW.m4;
+        if (y === Y - 8) col = HW.m4; // sabuk
         px(g, x, y, col);
       }
     }
-    if (back) { px(g, cx, Y - 9, C.y1); px(g, cx - 1, Y - 8, C.y2); px(g, cx + 1, Y - 8, C.y2); px(g, cx, Y - 8, C.y1); px(g, cx, Y - 7, C.y2); }
-    else { vline(g, cx + 1, Y - 5, Y - 3, HW.c3); px(g, cx + 1, Y - 6, C.y1); }
-    // syal
-    rect(g, cx - 3, Y - 12, 7, 2, HW.sc1); px(g, cx + 3, Y - 11, HW.sc2);
-    const flap = [0, 1, 0, -1][fr];
-    if (!back) { px(g, cx - 4, Y - 11, HW.sc1); px(g, cx - 5, Y - 10 + flap, HW.sc1); px(g, cx - 6, Y - 10 + flap, HW.sc2); px(g, cx - 5, Y - 9 + flap, HW.sc2); }
-    else { vline(g, cx - 1, Y - 11, Y - 7 + flap, HW.sc1); px(g, cx, Y - 10, HW.sc2); }
-    // lengan kiri
-    vline(g, cx - 4, Y - 10, Y - 7, back ? HW.c2 : HW.c1); px(g, cx - 4, Y - 6, HW.sk);
-    // kepala
-    const hy = Y - 13;
-    rect(g, cx - 3, hy - 4, 6, 5, HW.sk); px(g, cx - 3, hy, HW.sks); px(g, cx + 2, hy, HW.sks);
     if (!back) {
-      rect(g, cx - 3, hy - 4, 6, 1, HW.hair); vline(g, cx - 3, hy - 3, hy - 1, HW.hair); px(g, cx + 2, hy - 3, HW.hair);
-      px(g, cx, hy - 3, HW.hair);
-      px(g, cx - 1, hy - 2, HW.eye); px(g, cx - 1, hy - 1, HW.eye); px(g, cx + 1, hy - 2, HW.eye); px(g, cx + 1, hy - 1, HW.eye);
-      px(g, cx - 2, hy, '#ffb3bd'); px(g, cx + 2, hy, '#ffb3bd');
+      // kerah, dasi merah, belahan mantel dua baris kancing
+      px(g, cx - 1, Y - 14, HW.m1); px(g, cx, Y - 14, HW.dasi); px(g, cx + 1, Y - 14, HW.m3); px(g, cx, Y - 13, HW.dasi2);
+      px(g, cx - 1, Y - 13, HW.m4); px(g, cx, Y - 12, HW.m4); px(g, cx, Y - 11, HW.m4); px(g, cx + 1, Y - 10, HW.m4); px(g, cx + 1, Y - 9, HW.m4);
+      px(g, cx + 2, Y - 12, HW.btn2); px(g, cx + 2, Y - 10, HW.btn2); px(g, cx - 1, Y - 11, HW.btn2);
+      px(g, cx, Y - 8, HW.bkl);
+      vline(g, cx + 1, Y - 7, Y - 3, HW.m4);
     } else {
-      rect(g, cx - 3, hy - 4, 6, 5, HW.hair); px(g, cx - 2, hy + 1, HW.hair); px(g, cx + 1, hy + 1, HW.hair);
+      vline(g, cx, Y - 6, Y - 3, HW.m4); rect(g, cx - 2, Y - 14, 5, 1, HW.m3);
     }
-    // topi penyihir
-    rect(g, cx - 6, hy - 5, 12, 1, HW.h2); px(g, cx - 6, hy - 5, HW.h1); px(g, cx + 5, hy - 5, HW.h3);
-    rect(g, cx - 4, hy - 6, 8, 1, HW.h2);
-    rect(g, cx - 3, hy - 7, 7, 1, C.y2); px(g, cx + 3, hy - 7, C.y3);
-    for (let j = 0; j < 8; j++) {
-      const w = Math.max(1, 6 - Math.floor(j * 0.8)), x0 = cx - 3 + Math.floor(j * 0.45) - (j > 5 ? (j - 5) * 2 : 0);
-      for (let i = 0; i < w; i++) px(g, x0 + i, hy - 8 - j, i === 0 ? HW.h1 : i >= w - 1 && w > 2 ? HW.h3 : HW.h2);
+    // kerah tegak
+    vline(g, cx - 3, Y - 16, Y - 15, M1); vline(g, cx + 3, Y - 16, Y - 15, HW.m3);
+    // lengan kiri + gesper manset + sarung tangan
+    for (let y = Y - 13; y <= Y - 7; y++) { px(g, cx - 4, y, M1); if (!back) px(g, cx - 3, y, HW.m3); }
+    px(g, cx - 4, Y - 8, HW.btn2); px(g, cx - 4, Y - 6, HW.sar); px(g, cx - 4, Y - 5, HW.sar2);
+    // kepala hitam (api digambar hidup di main.js)
+    const hy = Y - 15;
+    rect(g, cx - 2, hy - 4, 5, 5, HW.kp); px(g, cx - 3, hy - 2, HW.kp); px(g, cx - 3, hy - 3, HW.kp); px(g, cx + 3, hy - 2, HW.kp); px(g, cx + 3, hy - 3, HW.kp);
+    if (!back) vline(g, cx - 3, hy - 3, hy - 2, HW.kp2);
+    // lengan kanan + payung tertutup (gagang di bawah, ujung runcing di atas)
+    const sx = cx + 6, sy = cast ? -3 : 0, hand = Y - 9 + sy;
+    vline(g, cx + 4, Y - 13, hand, back ? HW.m3 : HW.m2); px(g, cx + 5, hand - 1, back ? HW.m3 : HW.m2);
+    for (const [x, y, c] of [[sx, hand + 2, HW.gag], [sx, hand + 3, HW.gag], [sx, hand + 4, HW.gag2], [sx - 1, hand + 5, HW.gag2], [sx - 2, hand + 4, HW.gag], [sx - 2, hand + 3, HW.gag]]) px(g, x, y, c);
+    vline(g, sx, hand - 2, hand - 1, HW.py);
+    const bot = hand - 3, top = bot - 11;
+    const lebar = [1, 3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1];
+    for (let j = 0; j < lebar.length; j++) {
+      const y = bot - j, w = lebar[j];
+      if (j === 0) { px(g, sx, y, '#6e6a80'); continue; }
+      const x0 = w === 3 ? sx - 1 : sx;
+      for (let i = 0; i < w; i++) {
+        const pita = (x0 + i + y) % 3 === 0; // lipatan kain yang melilit
+        px(g, x0 + i, y, i === 0 ? (pita ? HW.py3 : HW.py2) : i === w - 1 && w > 1 ? (pita ? HW.py : HW.m4) : (pita ? HW.py2 : HW.py));
+      }
     }
-    px(g, cx - 4, hy - 16, HW.h2); px(g, cx - 5, hy - 16, HW.h3);
-    if (!back) { px(g, cx + 1, hy - 10, C.y1); px(g, cx, hy - 11, C.y2); }
-    // tongkat
-    const sx = cx + 5, sy = cast ? -3 : 0;
-    vline(g, sx, Y - 16 + sy, Y - 1 + sy, C.wd2); vline(g, sx + 1, Y - 15 + sy, Y - 2 + sy, C.wd3);
-    px(g, sx, Y - 16 + sy, C.wd1);
-    rect(g, sx - 1, Y - 8 + sy, 2, 2, HW.sk); px(g, cx + 4, Y - 9 + (cast ? -2 : 0), back ? HW.c3 : HW.c2);
-    const ky = Y - 19 + sy;
-    px(g, sx, ky - 1, C.k1); px(g, sx - 1, ky, C.k2); px(g, sx, ky, C.k1); px(g, sx + 1, ky, C.k3); px(g, sx, ky + 1, C.k2); px(g, sx, ky + 2, C.k3);
-    if (cast) { px(g, sx - 2, ky, C.k1); px(g, sx + 2, ky, C.k1); px(g, sx, ky - 2, C.m1); }
-    glows.push({ x: sx - cx, y: ky - cy, r: cast ? 12 : 7, col: 'rgba(127,245,255,0.9)', core: C.k1 });
+    px(g, sx - 1, bot - 4, '#8a86a0'); px(g, sx, bot - 4, '#8a86a0'); px(g, sx + 1, bot - 4, HW.py2); // tali pengikat
+    px(g, sx, top, '#8f8ba0'); px(g, sx, top - 1, HW.ujung);
+    rect(g, sx - 1, hand, 2, 2, HW.sar); px(g, sx - 1, hand, HW.sar2);
+    if (cast) { px(g, sx - 2, top - 1, '#d9ccff'); px(g, sx + 2, top - 1, '#d9ccff'); px(g, sx, top - 3, '#ffffff'); }
+    glows.push({ x: sx - cx, y: top - 1 - cy, r: cast ? 12 : 6, col: 'rgba(190,160,255,0.9)', core: '#f1eaff' });
   });
 }
+// titik kepala (untuk api hitam yang bergerak), relatif ke jangkar sprite
+const KEPALA_Y = -20;
 
 // ---------------------------------------------------------------------
 // Makhluk kabut
@@ -487,17 +493,28 @@ function makeIcon(kind) {
 function makePortrait(kind) {
   return sprite(36, 36, 18, 18, (g, cx, cy, glows) => {
     if (kind === 'hero') {
-      for (let y = 27; y < 36; y++) { const w = 7 + (y - 27); for (let x = cx - w; x <= cx + w; x++) px(g, x, y, x < cx - w / 2 ? HW.c1 : x < cx + w / 2 ? HW.c2 : HW.c3); }
-      rect(g, cx - 7, 25, 14, 3, HW.sc1); rect(g, cx + 3, 26, 4, 2, HW.sc2);
-      ellipseFill(g, cx, 19, 8, 8, (x, y, u) => px(g, x, y, u > 0.6 ? HW.sks : HW.sk));
-      rect(g, cx - 8, 11, 16, 4, HW.hair); rect(g, cx - 8, 15, 2, 7, HW.hair); rect(g, cx + 6, 15, 2, 5, HW.hair);
-      for (const [x0, y0, w] of [[cx - 5, 15, 3], [cx + 1, 15, 2]]) rect(g, x0, y0, w, 1, HW.hair);
-      for (const ex of [cx - 4, cx + 2]) { rect(g, ex, 18, 2, 3, HW.eye); px(g, ex, 18, '#ffffff'); }
-      px(g, cx - 6, 22, '#ffb3bd'); px(g, cx - 5, 22, '#ffb3bd'); px(g, cx + 4, 22, '#ffb3bd'); px(g, cx + 5, 22, '#ffb3bd');
-      rect(g, cx - 1, 24, 2, 1, '#c56b6b');
-      rect(g, cx - 12, 10, 24, 2, HW.h2); rect(g, cx - 12, 10, 3, 1, HW.h1); rect(g, cx - 8, 8, 16, 2, C.y2);
-      for (let j = 0; j < 9; j++) { const w = 15 - j * 1.6, x0 = cx - 7 + j * 0.4 - (j > 6 ? (j - 6) * 3 : 0); rect(g, Math.round(x0), 7 - j, Math.max(2, Math.round(w)), 1, j % 3 === 0 ? HW.h1 : HW.h2); }
-      fillPoly(g, starPts(cx + 3, 3, 2.6, 1.1), C.y1);
+      // kepala hitam berapi: lapisan luar ungu gelap, tengah, inti hitam
+      const lidah = [[-7, 7, -2.5, 19], [-4, 12, -1.5, 15], [-1, 16, 0, 13], [2, 14, 1, 13], [5, 10, 2, 15], [7, 6, 3, 19]];
+      const api = (lap, col) => {
+        const e = lap === 2 ? 0 : lap ? 1 : 2;
+        ellipseFill(g, cx, 18, 6.5 + e, 7.5 + e, (x, y) => { if (lap === 2 || y < 22) px(g, x, y, col); });
+        for (const [dx, h, lean, y0] of lidah) for (let t = 0; t < h; t++) {
+          const k = t / h, w = 2.6 * (1 - k) + (2 - lap) * 0.9, x0 = cx + dx + lean * k * k, y = y0 - t;
+          for (let i = Math.ceil(-w); i <= Math.floor(w); i++) if (lap < 2 || k < 0.85) px(g, Math.round(x0 + i), y, col);
+        }
+      };
+      api(0, '#4d3c6e'); api(1, HW.f2);
+      // bahu mantel + kerah tegak + dasi merah
+      for (let y = 26; y < 36; y++) { const w = 8 + Math.round((y - 26) * 1.1); for (let x = cx - w; x <= cx + w; x++) px(g, x, y, x < cx - w / 2 ? HW.m1 : x < cx + w / 2 ? HW.m2 : HW.m3); }
+      fillPoly(g, [[cx - 3, 26], [cx + 3, 26], [cx + 1, 36], [cx - 1, 36]], HW.sar2);
+      fillPoly(g, [[cx - 1, 27], [cx + 1, 27], [cx + 1.5, 36], [cx - 1.5, 36]], HW.dasi); rect(g, cx - 1, 27, 2, 2, '#ef5a62'); vline(g, cx + 1, 29, 35, HW.dasi2);
+      fillPoly(g, [[cx - 9, 21], [cx - 4, 25], [cx - 1, 36], [cx - 5, 36], [cx - 10, 27]], HW.m1);
+      fillPoly(g, [[cx + 9, 21], [cx + 4, 25], [cx + 1, 36], [cx + 5, 36], [cx + 10, 27]], HW.m3);
+      px(g, cx - 4, 31, HW.btn2); px(g, cx + 4, 31, HW.btn2); px(g, cx - 5, 34, HW.btn2); px(g, cx + 5, 34, HW.btn2);
+      api(2, HW.kp);
+      for (const [dx, h, lean, y0] of lidah) { const x0 = Math.round(cx + dx + lean); px(g, x0, y0 - h, HW.f4); }
+      px(g, cx - 6, 16, HW.kp2); px(g, cx - 6, 17, HW.kp2); px(g, cx - 6, 18, HW.kp2);
+      for (const [x, y, c] of [[cx - 10, 5, HW.f3], [cx + 10, 3, HW.f3], [cx - 5, 0, HW.f4], [cx + 8, 8, HW.f4], [cx - 11, 12, HW.f3]]) px(g, x, y, c);
     } else if (kind === 'nirmala') {
       ellipseFill(g, cx + 6, cy + 2, 19, 13, (x, y, u, v) => {
         let col = v > 0.35 ? (v > 0.8 ? C.wb3 : C.wb2) : v < -0.6 ? C.wh1 : u < -0.6 ? C.wh3 : C.wh2;

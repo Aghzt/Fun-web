@@ -450,21 +450,87 @@ function decorSprite(d) {
 function heroSprite() {
   const front = H.fx + H.fy >= -0.01, right = H.fx - H.fy >= 0;
   const set = SPR2.hero[(front ? 'f' : 'b') + (right ? 'R' : 'L')];
-  return H.cast > 0 ? set.cast : set.walk[H.moving ? Math.floor(H.walkT * 8) % 4 : 0];
+  if (H.cast > 0) return { s: set.cast, bob: 0, right };
+  const f = H.moving ? Math.floor(H.walkT * 8) % 4 : 0;
+  return { s: set.walk[f], bob: f % 2 ? -1 : 0, right };
+}
+// Aura api hitam pahlawan: lidah api di kepala, asap naik, dan pusaran di badan
+const ASAP = [];
+let asapT = 0, asapLalu = 0;
+const gelapCache = new Map();
+const gelapVer = s => { let t = gelapCache.get(s); if (!t) { t = tinted(s, '#1a1424'); gelapCache.set(s, t); } return t; };
+function apiKepalaKolom(x, y) {
+  // lidah api runcing terpisah-pisah, bergoyang sendiri-sendiri, condong melawan arah gerak
+  const lean = H.moving ? -Math.sign(H.fx - H.fy || 1) * (H.dash > 0 ? 3 : 1.4) : 0.5 * Math.sin(T * 2.3);
+  const kol = [];
+  for (let i = -4; i <= 4; i++) {
+    const base = [1.5, 4.5, 1, 7.5, 2, 9.5, 2, 5.5, 1.5][i + 4], y0 = y + (Math.abs(i) === 4 ? 2 : 0);
+    const h = Math.round(base + 1.4 * Math.sin(T * 10 + i * 2.3) + 0.9 * Math.sin(T * 17.3 + i * 4.1));
+    if (h > 0) kol.push([i, h, y0]);
+  }
+  const at = (i, k, h) => Math.round(x + i + lean * (k / Math.max(1, h)) * Math.min(1, h / 5));
+  return { kol, at };
+}
+function apiKepalaLuar(W, A) {
+  // lapisan ungu gelap di belakang (digambar sebelum badan supaya tidak menutupi kepala)
+  W.fillStyle = '#231a33';
+  for (const [i, h, y0] of A.kol) for (let k = 0; k < h; k++) W.fillRect(A.at(i, k, h) - 1, y0 - k - (k === h - 1 ? 1 : 0), 3, 1 + (k === h - 1 ? 1 : 0));
+}
+function apiKepala(W, A, putih) {
+  for (const [i, h, y0] of A.kol) {
+    for (let k = 0; k < h; k++) {
+      const q = k / h;
+      W.fillStyle = putih ? '#ffffff' : k === h - 1 ? (h > 3 ? HW.f4 : HW.f3) : k === h - 2 ? HW.f3 : q > 0.55 ? HW.f2 : q > 0.25 ? HW.f1 : HW.f0;
+      W.fillRect(A.at(i, k, h), y0 - k, 1, 1);
+    }
+    if (!putih && h > 5 && Math.sin(T * 7 + i * 5) > 0.6) { W.fillStyle = HW.f3; W.fillRect(A.at(i, h, h), y0 - h - 1, 1, 1); } // bara lepas
+  }
+}
+function pusaranAura(W, x, y, depan) {
+  // dua pita asap hitam yang berputar di sekitar badan
+  for (let k = 0; k < 2; k++) for (let j = 0; j < 7; j++) {
+    const a = T * 2.1 + k * Math.PI - j * 0.2, sn = Math.sin(a);
+    if ((sn > 0) !== depan) continue;
+    const px_ = Math.round(x + Math.cos(a) * 9), py_ = Math.round(y - 10 + sn * 3.5 - j * 0.6 + Math.sin(T * 3 + k) * 2);
+    W.globalAlpha = 0.5 * (1 - j / 7); W.fillStyle = j < 2 ? '#0e0b14' : '#241c30';
+    W.fillRect(px_, py_, j < 3 ? 2 : 1, 1);
+  }
+  W.globalAlpha = 1;
 }
 function drawHero(W, ox, oy, glows, fx) {
   const R = S.rpg, p = toScr(R.x, R.y), x = Math.round(p.x + ox), y = Math.round(p.y + oy);
   for (const t of H.trail) {
-    const q = toScr(t.x, t.y), set = SPR2.hero[(t.front ? 'f' : 'b') + (t.right ? 'R' : 'L')], s = SPR2.white.get(set.walk[1]);
-    W.globalAlpha = t.life * 1.6; W.drawImage(s.c, Math.round(q.x + ox - s.ox), Math.round(q.y + oy - s.oy)); W.globalAlpha = 1;
+    const q = toScr(t.x, t.y), set = SPR2.hero[(t.front ? 'f' : 'b') + (t.right ? 'R' : 'L')], s = gelapVer(set.walk[1]);
+    W.globalAlpha = t.life * 2; W.drawImage(s.c, Math.round(q.x + ox - s.ox), Math.round(q.y + oy - s.oy)); W.globalAlpha = 1;
   }
+  // asap yang naik dari kepala (koordinat dunia-layar, jadi tertinggal saat berjalan)
+  const dtA = Math.min(0.1, Math.max(0, T - asapLalu)); asapLalu = T;
+  if (H.dead <= 0) {
+    asapT += dtA;
+    while (asapT > 0.07) {
+      asapT -= 0.07;
+      ASAP.push({ x: p.x + (Math.random() - 0.5) * 6, y: p.y + KEPALA_Y - 5 - Math.random() * 3, vx: (Math.random() - 0.5) * 4, vy: -10 - Math.random() * 8, life: 0.9, ph: Math.random() * 6 });
+    }
+  }
+  for (let i = ASAP.length - 1; i >= 0; i--) { const a = ASAP[i]; a.life -= dtA; a.x += (a.vx + Math.sin(T * 4 + a.ph) * 4) * dtA; a.y += a.vy * dtA; if (a.life <= 0) ASAP.splice(i, 1); }
   if (H.dead > 0) { W.globalAlpha = Math.max(0, H.dead / 2.2); }
   shadow(W, x, y, 6, 2.5);
-  let s = heroSprite();
-  if (H.inv > 0 && H.dash <= 0 && Math.floor(T * 18) % 2) s = SPR2.white.get(s);
+  const { s: s0, bob, right } = heroSprite();
+  const putih = H.inv > 0 && H.dash <= 0 && Math.floor(T * 18) % 2, s = putih ? SPR2.white.get(s0) : s0;
+  const al = W.globalAlpha;
+  const A = apiKepalaKolom(x - (right ? 0 : 1), y + bob + KEPALA_Y);
+  if (!putih) { pusaranAura(W, x, y, false); W.globalAlpha = al; apiKepalaLuar(W, A); }
   W.drawImage(s.c, x - s.ox, y - s.oy);
+  apiKepala(W, A, putih);
+  if (!putih) pusaranAura(W, x, y, true);
+  W.globalAlpha = al;
+  for (const a of ASAP) {
+    const q = a.life / 0.9, sz = q > 0.55 ? 2 : 1;
+    W.globalAlpha = al * Math.min(1, q * 1.4) * 0.85; W.fillStyle = q > 0.7 ? HW.f1 : q > 0.35 ? HW.f2 : HW.f3;
+    W.fillRect(Math.round(a.x + ox), Math.round(a.y + oy), sz, sz);
+  }
   W.globalAlpha = 1;
-  for (const q of s.glows) { glows.push({ ...q, x: x + q.x, y: y + q.y }); if (H.cast > 0) fx.push({ x: x + q.x, y: y + q.y, r: 12, col: 'rgba(127,245,255,0.8)' }); }
+  for (const q of s.glows) { glows.push({ ...q, x: x + q.x, y: y + q.y }); if (H.cast > 0) fx.push({ x: x + q.x, y: y + q.y, r: 12, col: 'rgba(190,160,255,0.8)' }); }
 }
 const esCache = new Map();
 const esVer = s => { let t = esCache.get(s); if (!t) { t = tinted(s, '#cdf2ff'); esCache.set(s, t); } return t; };

@@ -7,6 +7,9 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
 - `index.html` + folder `js/` — game **Pulau Langit**, RPG aksi pixel art (semua gambar dibuat dengan kode):
   - **Bab 1 (cerita reinkarnasi):** pekerja kantoran terbangun sebagai penyihir di dunia langit,
     dipanggil oleh Nirmala, sang Paus Agung. Pulau-pulau di sekitarnya dikuasai Kabut Kelam.
+  - **Pahlawan:** bermantel panjang hitam berdasi merah, memakai payung hitam tertutup sebagai tongkat sihir,
+    dan kepalanya hitam pekat diselimuti api hitam yang bergoyang serta asap yang terus naik.
+    Saat Langkah Angin, ia meninggalkan bayangan asap.
   - **Dunia terbuka:** Pulau Rumah di tengah, jembatan awan ke Hutan Jamur, Padang Kristal,
     Reruntuhan Bintang, Sarang Kabut (bos Raksasa Kabut), dan kota **Cakrawala** di selatan.
   - **Cakrawala, kota masa depan:** gedung kaca, mobil terbang, drone, hologram paus, dan warga tujuh ras

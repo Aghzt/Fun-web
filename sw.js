@@ -1,6 +1,6 @@
 // Service worker Pulau Langit: simpan file game supaya bisa dimainkan tanpa internet.
 // Naikkan nomor versi setiap kali daftar file di bawah berubah.
-const CACHE = 'pulau-langit-v4';
+const CACHE = 'pulau-langit-v5';
 const ASSETS = [
   './',
   './index.html',

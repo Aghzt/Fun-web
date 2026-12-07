@@ -55,8 +55,8 @@ const TOKOH = [
 ];
 const TOKO = {
   bengkel: { judul: 'Bengkel Brakka', siapa: 'brakka', kata: 'Logam bintang, dipalu tangan dwarf. Dijamin awet!', makasih: 'Hah! Senjatamu makin garang.',
-    barang: [{ id: 'tongkat', nama: 'Tongkat Kristal', ket: 'Serangan +2', harga: [80, 160, 280, 450, 700] },
-      { id: 'jubah', nama: 'Jubah Benang Bintang', ket: 'HP maksimal +10', harga: [120, 260, 450] }] },
+    barang: [{ id: 'tongkat', nama: 'Payung Rangka Bintang', ket: 'Serangan +2', harga: [80, 160, 280, 450, 700] },
+      { id: 'jubah', nama: 'Mantel Benang Bintang', ket: 'HP maksimal +10', harga: [120, 260, 450] }] },
   apotek: { judul: 'Apotek Daun Perak', siapa: 'silvena', kata: 'Racikan elf, dibuat dengan sabar selama seratus tahun.', makasih: 'Semoga cahayamu tidak pernah padam.',
     barang: [{ id: 'ramuan', nama: 'Ramuan Bulan', ket: 'Isi 1 ramuan', harga: 25, habis: true },
       { id: 'kantong', nama: 'Kantong Ramuan', ket: 'Bisa bawa +1 ramuan', harga: [100, 220, 400] },
@@ -203,7 +203,7 @@ const BICARA = {
     if (R.boss) say([{ who: w, t: () => `Langit kembali cerah berkat kamu, ${R.nama}. Seluruh Cakrawala berterima kasih.` }]);
     else say([{ who: w, t: left ? `Masih ada ${left} pulau yang tertutup kabut. Hati-hati di luar sana.` : 'Pulau-pulau sudah murni. Tinggal sumbernya: Sarang Kabut di utara.' }]);
   },
-  brakka: w => sapaToko('brakka', 'bengkel', w, 'Hah! Penyihir pakai tongkat kayu? Sini, biar kuperkuat dengan logam bintang.'),
+  brakka: w => sapaToko('brakka', 'bengkel', w, 'Hah! Penyihir pakai payung? Boleh juga. Sini, biar rangkanya kuperkuat dengan logam bintang.'),
   silvena: w => sapaToko('silvena', 'apotek', w, 'Selamat datang, pengembara. Ramuanku bisa menyelamatkan nyawamu di luar sana.'),
   jaka: w => sapaToko('jaka', 'warung', w, 'Wah, muka baru! Coba sate awan bakar, resep turun-temurun. Dijamin nagih!'),
   uki(w) {
@@ -307,8 +307,8 @@ function misiSampinganHTML() {
 }
 function perlengkapanHTML() {
   const R = S.rpg, p = [];
-  if (UPG('tongkat')) p.push(`Tongkat Kristal +${UPG('tongkat')}`);
-  if (UPG('jubah')) p.push(`Jubah +${UPG('jubah')}`);
+  if (UPG('tongkat')) p.push(`Payung Rangka Bintang +${UPG('tongkat')}`);
+  if (UPG('jubah')) p.push(`Mantel +${UPG('jubah')}`);
   if (UPG('mana')) p.push(`Kristal Mana +${UPG('mana')}`);
   if (UPG('kantong')) p.push(`Kantong Ramuan +${UPG('kantong')}`);
   if (R.kalung) p.push('Kalung Cakar');
