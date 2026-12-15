@@ -52,6 +52,14 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
 
 - `bajak-laut/gaya.html` — pratinjau gaya art untuk game berikutnya (bajak laut di dunia sihir):
   Pixel Art, Kartun Cerah, Peta Harta Karun, dan Low-poly 3D, dengan adegan yang sama.
+- `bajak-laut/` — **Layar Sihir**, prototipe game bajak laut 3D bergaya cat air
+  (https://aghzt.github.io/Fun-web/bajak-laut/). Berlayar bebas di laut terbuka dengan 6 pulau + 1 pulau melayang.
+  - Mesin 3D sendiri pakai WebGL2 (tanpa library): ombak Gerstner, bayangan, buih pantai & jejak kapal.
+  - Efek cat air: kertas bertekstur, pigmen menumpuk di tepi, rembesan basah, goyangan tangan, garis pensil tipis.
+  - Kontrol: **W/S** naik/turun layar, **A/D** kemudi, **Spasi** jangkar, seret mouse untuk putar kamera, scroll untuk zoom, **M** untuk peta.
+    Di HP: joystick kiri untuk arah, tombol ▲▼ untuk layar, seret layar untuk putar kamera, cubit untuk zoom.
+  - File: `js/inti.js` (matematika, noise, jaring), `js/shader.js` (GLSL), `js/dunia.js` (pulau & isi),
+    `js/kapal.js` (kapal & fisika), `js/main.js` (kamera, gambar, HUD).
 
 ## Main di HP (pasang sebagai aplikasi)
 

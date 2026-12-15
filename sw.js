@@ -1,6 +1,6 @@
 // Service worker Pulau Langit: simpan file game supaya bisa dimainkan tanpa internet.
 // Naikkan nomor versi setiap kali daftar file di bawah berubah.
-const CACHE = 'pulau-langit-v5';
+const CACHE = 'pulau-langit-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -37,9 +37,12 @@ self.addEventListener('activate', e => {
 });
 
 // Simpan salinan tanpa ?v=..., supaya satu file hanya punya satu salinan.
+// Hanya halaman utama game yang disimpan sebagai './'; halaman lain (mis. bajak-laut/) pakai alamatnya sendiri.
+const AKAR = new URL('./', self.location).pathname;
+function halamanUtama(u) { return u.pathname === AKAR || u.pathname === AKAR + 'index.html'; }
 function saveCopy(req, res) {
   if (res && res.ok) {
-    const u = new URL(req.url), key = req.mode === 'navigate' ? './' : u.origin + u.pathname, copy = res.clone();
+    const u = new URL(req.url), key = req.mode === 'navigate' && halamanUtama(u) ? './' : u.origin + u.pathname, copy = res.clone();
     caches.open(CACHE).then(c => c.put(key, copy));
   }
   return res;
@@ -49,7 +52,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   // Semua file: coba internet dulu (supaya update cepat sampai), pakai simpanan kalau offline/lambat.
-  const fromCache = () => caches.match(req, { ignoreSearch: true }).then(r => r || (req.mode === 'navigate' ? caches.match('./') : null));
+  const fromCache = () => caches.match(req, { ignoreSearch: true }).then(r => r || (req.mode === 'navigate' && halamanUtama(new URL(req.url)) ? caches.match('./') : null));
   e.respondWith(new Promise(resolve => {
     let done = false;
     const finish = r => { if (!done && r) { done = true; resolve(r); } };

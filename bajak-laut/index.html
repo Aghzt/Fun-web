@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2c4a5a">
+<title>Layar Sihir — Prototipe Laut Cat Air</title>
+<style>
+  :root { --tinta: #3b2a1c; --kertas: #f6efe0; --kertas2: #eadfc6; --aksen: #8a1f22; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e9e1cf; font-family: Georgia, 'Times New Roman', serif; color: var(--tinta); -webkit-user-select: none; user-select: none; touch-action: none; }
+  canvas#kanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .panel { background: linear-gradient(160deg, rgba(250,244,230,0.92), rgba(236,224,198,0.9)); border: 1px solid rgba(90,60,30,0.35); border-radius: 10px 14px 9px 13px; box-shadow: 0 2px 10px rgba(50,30,10,0.18), inset 0 0 18px rgba(170,130,70,0.18); }
+  #lokasi { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 12px; padding: 8px 14px 9px; max-width: min(360px, 60vw); pointer-events: none; }
+  #lokasi b { display: block; font-size: 18px; letter-spacing: 0.3px; }
+  #lokasi span { display: block; font-size: 13px; opacity: 0.8; font-style: italic; margin-top: 2px; }
+  #jumlah { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); padding: 5px 12px; font-size: 13px; pointer-events: none; }
+  #kanan { position: fixed; top: max(12px, env(safe-area-inset-top)); right: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  #kompas { width: 86px; height: 86px; border-radius: 50%; position: relative; pointer-events: none; }
+  #mawar, #angin { position: absolute; inset: 0; transition: transform 0.12s linear; }
+  #mawar svg, #angin svg { width: 100%; height: 100%; }
+  #peta { width: 150px; height: 150px; border-radius: 8px 12px 9px 11px; border: 1px solid rgba(90,60,30,0.45); box-shadow: 0 2px 10px rgba(50,30,10,0.2); cursor: pointer; transition: width .25s, height .25s; }
+  #peta.besar { width: min(380px, 80vw); height: min(380px, 80vw); }
+  #layarPanel { position: fixed; right: 12px; bottom: max(14px, env(safe-area-inset-bottom)); padding: 10px 14px; display: flex; align-items: center; gap: 12px; }
+  #layarBar { display: flex; flex-direction: column-reverse; gap: 3px; }
+  #layarBar i { width: 34px; height: 8px; border-radius: 3px; background: rgba(90,60,30,0.18); border: 1px solid rgba(90,60,30,0.3); }
+  #layarBar i.on { background: #f3ead6; box-shadow: inset 0 -3px 0 rgba(75,47,115,0.55); border-color: rgba(75,47,115,0.6); }
+  #layarNama { font-size: 15px; font-weight: bold; }
+  #kecepatan { font-size: 13px; opacity: 0.8; }
+  #tombolLayar { display: flex; flex-direction: column; gap: 6px; }
+  #tombolLayar button { font: inherit; font-size: 15px; width: 44px; height: 36px; border-radius: 8px; border: 1px solid rgba(90,60,30,0.45); background: rgba(255,250,238,0.9); color: var(--tinta); cursor: pointer; }
+  #tombolLayar button:active { background: #e6d6b4; }
+  #tombolLayar.ponsel button { width: 58px; height: 50px; font-size: 20px; }
+  #joy { position: fixed; left: max(22px, env(safe-area-inset-left)); bottom: max(22px, env(safe-area-inset-bottom)); width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, rgba(250,244,230,0.35), rgba(236,224,198,0.55)); border: 2px solid rgba(90,60,30,0.35); touch-action: none; }
+  #joyTitik { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fffaf0, #d8c49c); border: 2px solid rgba(90,60,30,0.5); box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+  #toast { position: fixed; top: 74px; left: 50%; transform: translate(-50%, -16px); opacity: 0; padding: 12px 22px; text-align: center; transition: opacity .5s, transform .5s; pointer-events: none; max-width: 86vw; }
+  #toast.muncul { opacity: 1; transform: translate(-50%, 0); }
+  #toast b { display: block; font-size: 19px; color: var(--aksen); }
+  #toast span { display: block; font-size: 14px; font-style: italic; margin-top: 3px; }
+  #kandas { position: fixed; top: 42%; left: 50%; transform: translateX(-50%); font-size: 22px; color: var(--aksen); font-weight: bold; text-shadow: 0 1px 0 #fff8e8, 0 0 10px #fff8e8; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  #kandas.muncul { opacity: 1; }
+  #bantuan { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 9px 16px; font-size: 14px; text-align: center; max-width: min(640px, 56vw); transition: opacity 1.2s 4s; pointer-events: none; }
+  #bantuan.pudar { opacity: 0; }
+  #kembali { position: fixed; left: 12px; top: calc(max(12px, env(safe-area-inset-top)) + 70px); font-size: 13px; color: var(--tinta); text-decoration: none; padding: 4px 10px; opacity: 0.85; }
+  #muat { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 40%, #f8f1e1, #e4d6b8); transition: opacity .9s; z-index: 10; }
+  #muat.selesai { opacity: 0; pointer-events: none; }
+  #muat h1 { font-size: clamp(34px, 7vw, 64px); margin: 0; letter-spacing: 1px; color: #2f4f5f; font-weight: normal; font-style: italic; }
+  #muat p { margin: 10px 0 0; font-size: 16px; opacity: 0.75; }
+  #muat .noda { width: 220px; height: 30px; margin-top: 22px; border-radius: 50%; background: radial-gradient(ellipse, rgba(70,130,150,0.5), rgba(70,130,150,0) 70%); animation: noda 1.6s ease-in-out infinite; }
+  @keyframes noda { 50% { transform: scaleX(1.3); opacity: .6; } }
+  #galat { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 30px; background: #efe5cf; z-index: 11; font-size: 18px; }
+  @media (max-width: 640px) {
+    #lokasi b { font-size: 15px; } #lokasi span { font-size: 12px; }
+    #kompas { width: 66px; height: 66px; } #peta { width: 110px; height: 110px; }
+    #jumlah { display: none; } #bantuan { max-width: 80vw; font-size: 12px; bottom: 190px; }
+    #toast { top: 128px; } #toast b { font-size: 16px; } #toast span { font-size: 12.5px; }
+    #kembali { top: calc(max(12px, env(safe-area-inset-top)) + 62px); }
+  }
+</style>
+</head>
+<body>
+<canvas id="kanvas"></canvas>
+
+<div id="lokasi" class="panel"><b>Laut Terbuka</b><span>Ikuti kompas, cari pulau baru.</span></div>
+<div id="jumlah" class="panel">Pulau ditemukan 0/7</div>
+<a id="kembali" class="panel" href="../index.html">← Pulau Langit</a>
+
+<div id="kanan">
+  <div id="kompas" class="panel">
+    <div id="mawar"><svg viewBox="-50 -50 100 100">
+      <circle r="44" fill="none" stroke="#7a5a3a" stroke-width="1" opacity=".5"/>
+      <path d="M0,-40 L7,0 L0,6 L-7,0Z" fill="#8a1f22"/><path d="M0,40 L7,0 L0,-6 L-7,0Z" fill="#5a4a3a" opacity=".7"/>
+      <path d="M-40,0 L0,-5 L5,0 L0,5Z M40,0 L0,-5 L-5,0 L0,5Z" fill="#5a4a3a" opacity=".55"/>
+      <text y="-30" text-anchor="middle" font-size="13" font-family="Georgia" fill="#3b2a1c" font-weight="bold" dy="-1">U</text>
+    </svg></div>
+    <div id="angin"><svg viewBox="-50 -50 100 100"><path d="M0,-47 L4,-39 L0,-41 L-4,-39Z" fill="#2f6f86"/><text y="-39" x="9" font-size="9" font-family="Georgia" fill="#2f6f86">angin</text></svg></div>
+  </div>
+  <canvas id="peta" width="360" height="360" title="Klik untuk memperbesar"></canvas>
+</div>
+
+<div id="layarPanel" class="panel">
+  <div id="layarBar"><i></i><i></i><i></i></div>
+  <div><div id="layarNama">Jangkar</div><div id="kecepatan">0.0 knot</div></div>
+  <div id="tombolLayar"><button id="naik" title="Naikkan layar (W)">▲</button><button id="turun" title="Turunkan layar (S)">▼</button></div>
+</div>
+
+<div id="joy" hidden><div id="joyTitik"></div></div>
+<div id="toast" class="panel"><b></b><span></span></div>
+<div id="kandas">Kandas! Putar haluan…</div>
+<div id="bantuan" class="panel"><span id="bantuanTeks"></span></div>
+
+<div id="muat"><h1>Layar Sihir</h1><p id="muatTeks">Menyiapkan kuas…</p><div class="noda"></div></div>
+<div id="galat" hidden><div>Browser ini belum mendukung WebGL2, jadi laut cat airnya tidak bisa digambar.<br>Coba buka di Chrome, Edge, Firefox, atau Safari versi terbaru.</div></div>
+
+<script src="js/inti.js?v=1"></script>
+<script src="js/shader.js?v=1"></script>
+<script src="js/dunia.js?v=1"></script>
+<script src="js/kapal.js?v=1"></script>
+<script src="js/main.js?v=1"></script>
+</body>
+</html>
