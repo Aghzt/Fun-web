@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bajak Laut Sihir — Pilih Gaya Art</title>
+<style>
+  :root { --bg:#0f2236; --ink:#eaf4ff; --muted:#9fb6cc; --card:#16304a; --line:#22476a; --accent:#ffb347; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { max-width:1240px; margin:0 auto; padding:28px 20px 8px; }
+  h1 { margin:0; font-size: clamp(22px, 3vw, 32px); letter-spacing:-.01em; }
+  header p { margin:6px 0 0; color:var(--muted); max-width:720px; line-height:1.45; }
+  main { max-width:1240px; margin:0 auto; padding: 12px 20px 24px; display:grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap:20px; }
+  .card { background:var(--card); border-radius:18px; overflow:hidden; box-shadow: 0 8px 28px rgba(0,0,0,.25); display:flex; flex-direction:column; border:1px solid var(--line); }
+  .card canvas { width:100%; aspect-ratio: 16 / 10; display:block; background:#123; }
+  .card .pixel { image-rendering: pixelated; }
+  .body { padding: 14px 18px 18px; }
+  .title { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  h2 { margin:0; font-size:19px; }
+  .badge { font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--accent); color:#2a1a00; }
+  .vibe { margin:4px 0 8px; color:var(--muted); font-size:14px; }
+  ul { margin:0; padding-left:18px; line-height:1.5; font-size:14.5px; }
+  li.plus::marker { content: "+  "; color:#5fd38a; font-weight:700; }
+  li.minus::marker { content: "−  "; color:#ff7b7b; font-weight:700; }
+  .level { margin-top:10px; font-size:13px; color:var(--muted); display:flex; gap:16px; flex-wrap:wrap; }
+  .dots { letter-spacing:2px; color:var(--ink); }
+  .hint { margin:6px 0 0; font-size:12.5px; color:var(--muted); }
+  #c4 { cursor:grab; touch-action:pan-y; }
+  #c4:active { cursor:grabbing; }
+  footer { max-width:1240px; margin:0 auto; padding: 0 20px 40px; color:var(--muted); font-size:14px; line-height:1.5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bajak Laut Sihir — pilih gaya art</h1>
+  <p>Keempat gambar di bawah memakai adegan yang sama: kapal layar sihir menembaki benteng musuh, pulau yang sudah jadi milikmu,
+    pulau melayang dengan air terjun, dan ular laut. Semuanya digambar 100% pakai kode, jadi gaya mana pun bisa langsung dijadikan game.</p>
+</header>
+
+<main>
+  <section class="card">
+    <canvas id="c1" class="pixel" aria-label="Adegan bajak laut gaya pixel art"></canvas>
+    <div class="body">
+      <div class="title"><h2>1. Pixel Art</h2><span class="badge">Saran</span></div>
+      <p class="vibe">Retro, tajam, satu keluarga dengan Pulau Langit</p>
+      <ul>
+        <li class="plus">Paling ringan di HP, aman untuk dunia terbuka yang luas</li>
+        <li class="plus">Alat sprite dari Pulau Langit bisa dipakai ulang</li>
+        <li class="plus">Gampang menambah banyak pulau, kapal, dan musuh</li>
+        <li class="minus">Detail kecil terbatas</li>
+      </ul>
+      <div class="level"><span>Beban HP: <span class="dots">●○○</span></span><span>Waktu bikin: <span class="dots">●●○</span></span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <canvas id="c2" aria-label="Adegan bajak laut gaya kartun cerah"></canvas>
+    <div class="body">
+      <div class="title"><h2>2. Kartun Cerah</h2></div>
+      <p class="vibe">Garis tebal, warna segar, terasa seperti game mobile modern</p>
+      <ul>
+        <li class="plus">Paling jelas dibaca di layar kecil</li>
+        <li class="plus">Ceria dan modern</li>
+        <li class="minus">Tiap objek butuh lebih banyak kerja (bentuk halus)</li>
+        <li class="minus">Sedikit lebih berat dari pixel art</li>
+      </ul>
+      <div class="level"><span>Beban HP: <span class="dots">●●○</span></span><span>Waktu bikin: <span class="dots">●●○</span></span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <canvas id="c3" aria-label="Adegan bajak laut gaya peta harta karun"></canvas>
+    <div class="body">
+      <div class="title"><h2>3. Peta Harta Karun</h2></div>
+      <p class="vibe">Tinta di kertas tua, seperti peta bajak laut sungguhan</p>
+      <ul>
+        <li class="plus">Paling terasa “bajak laut”</li>
+        <li class="plus">Cocok sekali untuk layar peta dunia</li>
+        <li class="minus">Kurang jelas untuk pertarungan cepat</li>
+        <li class="minus">Lebih pas sebagai pelengkap (peta, menu) daripada gaya utama</li>
+      </ul>
+      <div class="level"><span>Beban HP: <span class="dots">●○○</span></span><span>Waktu bikin: <span class="dots">●●○</span></span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <canvas id="c4" aria-label="Adegan bajak laut gaya low-poly 3D yang bisa diputar"></canvas>
+    <div class="body">
+      <div class="title"><h2>4. Low-poly 3D</h2></div>
+      <p class="vibe">3D sederhana, ombak bergerak, kamera bisa diputar</p>
+      <ul>
+        <li class="plus">Rasa berlayar paling nyata (cakrawala, ombak)</li>
+        <li class="plus">Bisa dilihat dari segala arah</li>
+        <li class="minus">Paling berat, bisa patah-patah di HP lama</li>
+        <li class="minus">Waktu bikin paling lama</li>
+      </ul>
+      <div class="level"><span>Beban HP: <span class="dots">●●●</span></span><span>Waktu bikin: <span class="dots">●●●</span></span></div>
+      <p class="hint">Geser gambarnya untuk memutar kamera.</p>
+    </div>
+  </section>
+</main>
+<footer>Pilih nomor gaya yang kamu suka (boleh gabungan, misalnya 1 untuk dunia + 3 untuk layar peta).</footer>
+
+<script>
+'use strict';
+// ===========================================================================
+// Adegan bersama (koordinat logis 320 x 200, tampak atas agak miring)
+// ===========================================================================
+const SW = 320, SH = 200;
+const BIG = { x: 226, y: 80, rx: 62, ry: 34, seed: 1.3 };
+const SMALL = { x: 66, y: 160, rx: 30, ry: 15, seed: 4.1 };
+const ISLES = [BIG, SMALL];
+const SHIP = { x: 132, y: 124 };
+const FORT = { x: 246, y: 72 };
+const CRYSTAL = { x: 204, y: 68 };
+const PALMS = [[186, 90, 0], [200, 102, 1], [226, 106, 0], [270, 100, 1], [284, 86, 0], [54, 158, 1], [80, 161, 0]];
+const FLAG_MINE = { x: 66, y: 153 };
+const SERPENT = { x: 280, y: 166 };
+const SKY = { x: 62, y: 44 };
+const SHOT_FROM = { x: 148, y: 110 }, SHOT_TO = { x: 246, y: 64 }, SHOT_T = 2.6;
+
+function hash(a, b) {
+  let h = Math.imul((a * 374761393 + b * 668265263) | 0, 1274126177);
+  h ^= h >>> 13; h = Math.imul(h, 1103515245); h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function isleR(I, a) { return 1 + 0.1 * Math.sin(3 * a + I.seed) + 0.07 * Math.sin(5 * a + I.seed * 2.3) + 0.04 * Math.sin(9 * a + I.seed); }
+// jarak ternormalisasi ke pantai: <1 darat, 1 garis pantai
+function isleK(I, x, y) { const dx = (x - I.x) / I.rx, dy = (y - I.y) / I.ry; return Math.hypot(dx, dy) / isleR(I, Math.atan2(dy, dx)); }
+function kAt(x, y) { return Math.min(isleK(BIG, x, y), isleK(SMALL, x, y)); }
+function islePts(I, k = 1, n = 72, dx = 0, dy = 0) {
+  const p = [];
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, r = isleR(I, a) * k; p.push([I.x + dx + Math.cos(a) * I.rx * r, I.y + dy + Math.sin(a) * I.ry * r]); }
+  return p;
+}
+function polyPath(ctx, pts, closed = true) { ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); if (closed) ctx.closePath(); }
+// posisi peluru sihir: fase 0..0.7 terbang, 0.7..1 ledakan
+function shotState(t) {
+  const p = (t % SHOT_T) / SHOT_T;
+  if (p < 0.7) {
+    const u = p / 0.7;
+    return { fly: true, u, x: SHOT_FROM.x + (SHOT_TO.x - SHOT_FROM.x) * u, y: SHOT_FROM.y + (SHOT_TO.y - SHOT_FROM.y) * u - 30 * Math.sin(Math.PI * u), p };
+  }
+  return { fly: false, boom: (p - 0.7) / 0.3, x: SHOT_TO.x, y: SHOT_TO.y, p };
+}
+function shotAt(t) { const s = shotState(t); return s.fly ? s : null; }
+function mk(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; return { c, g }; }
+function hexRgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function glow(ctx, x, y, r, col, a = 1) {
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a;
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.restore();
+}
+
+// ===========================================================================
+// 1. PIXEL ART (digambar di kanvas 320x200 lalu diperbesar)
+// ===========================================================================
+const OL = '#1d1a2e';
+function outline(c, col = OL) {
+  const g = c.getContext('2d'), w = c.width, h = c.height, img = g.getImageData(0, 0, w, h), d = img.data;
+  const solid = i => d[i * 4 + 3] > 40, out = [];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x; if (solid(i)) continue;
+    if ((x > 0 && solid(i - 1)) || (x < w - 1 && solid(i + 1)) || (y > 0 && solid(i - w)) || (y < h - 1 && solid(i + w))) out.push(i);
+  }
+  const [r, gg, b] = hexRgb(col);
+  for (const i of out) { d[i * 4] = r; d[i * 4 + 1] = gg; d[i * 4 + 2] = b; d[i * 4 + 3] = 255; }
+  g.putImageData(img, 0, 0);
+}
+const P = (g, x, y, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), 1, 1); };
+const R = (g, x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+const dith = (x, y, t) => BAYER[(y & 3) * 4 + (x & 3)] / 16 < t;
+
+function pxPalm(flip) {
+  const { c, g } = mk(24, 28), bx = 12, by = 27, f = flip ? -1 : 1;
+  let tx = bx, ty = by;
+  for (let k = 0; k <= 13; k++) { const x = bx + Math.round(Math.sin(k / 13 * 1.3) * 4) * f, y = by - k; R(g, x - (f < 0 ? 1 : 0), y, 2, 1, k % 3 === 0 ? '#7a4f2c' : '#a7743f'); tx = x; ty = y; }
+  for (const a of [-2.9, -2.3, -1.6, -0.9, -0.25]) {
+    for (let i = 1; i <= 8; i++) {
+      const x = tx + Math.cos(a) * i, y = ty + Math.sin(a) * i * 0.75 + i * i * 0.09;
+      P(g, x, y, i < 6 ? '#3f9c45' : '#2f7d3a'); if (i < 6) P(g, x, y + 1, '#2f7d3a'); if (i > 1 && i < 5) P(g, x, y - 1, '#86dc63');
+    }
+  }
+  R(g, tx - 1, ty + 1, 2, 2, '#6b4a2a'); P(g, tx + 1, ty + 2, '#6b4a2a');
+  outline(c); return { c, ox: bx, oy: by };
+}
+function pxFort() {
+  const { c, g } = mk(48, 42), ox = 24, oy = 38;
+  const brick = (x0, y0, w, h, base, hi, lo) => {
+    R(g, x0, y0, w, h, base);
+    for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) {
+      if ((y - y0) % 4 === 3) P(g, x, y, lo);
+      else if ((x + (Math.floor((y - y0) / 4) % 2) * 3) % 6 === 0) P(g, x, y, lo);
+      if (x === x0) P(g, x, y, hi);
+    }
+  };
+  brick(4, 24, 40, 14, '#b9b4c8', '#d9d5e6', '#948fa8');
+  R(g, 4, 22, 40, 2, '#dcd8e8');
+  for (let x = 4; x < 44; x += 5) R(g, x, 19, 3, 3, '#cfcadc');
+  brick(16, 8, 16, 16, '#c2bdd0', '#e0dcec', '#9a95ae'); R(g, 16, 6, 16, 2, '#e4e0ee');
+  for (let x = 16; x < 32; x += 5) R(g, x, 3, 3, 3, '#d5d0e2');
+  R(g, 23, 12, 2, 4, '#3a2f3f');
+  R(g, 21, 30, 6, 8, '#6b4329'); R(g, 22, 29, 4, 1, '#6b4329'); vlineP(g, 24, 30, 37, '#4e2f1c');
+  R(g, 1, 27, 5, 2, '#2b2b33'); R(g, 42, 27, 5, 2, '#2b2b33');
+  outline(c); return { c, ox, oy };
+}
+function vlineP(g, x, y0, y1, c) { R(g, x, y0, 1, y1 - y0 + 1, c); }
+function pxCrystal() {
+  const { c, g } = mk(14, 22), ox = 7, oy = 20;
+  for (let y = 1; y <= 20; y++) {
+    const half = y <= 8 ? Math.round((y - 1) * 5 / 7) : Math.round((20 - y) * 5 / 12);
+    for (let x = 7 - half; x <= 7 + half; x++) P(g, x, y, x < 7 ? (y < 8 ? '#efe0ff' : '#c9a3ff') : x === 7 ? '#ffffff' : (y < 8 ? '#b48cff' : '#8d5cf0'));
+  }
+  outline(c, '#2a1a4a'); return { c, ox, oy };
+}
+function pxShip() {
+  const { c, g } = mk(60, 50), ox = 28, oy = 40;
+  // lambung
+  for (let x = 4; x <= 51; x++) {
+    const top = Math.round(30 - Math.max(0, 11 - x) * 0.7 - Math.max(0, x - 44) * 0.8);
+    const bot = Math.round(40 - Math.max(0, 14 - x) * 0.55 - Math.max(0, x - 40) * 1.1);
+    for (let y = top; y <= bot; y++) {
+      let col = '#8a5a3a';
+      if (y === top) col = '#d39a5e'; else if (y === top + 1) col = '#f2c14e';
+      else if (y >= bot - 1) col = '#5e3a26'; else if ((y - top) % 3 === 1) col = '#6e4529';
+      P(g, x, y, col);
+    }
+  }
+  for (let i = 0; i < 6; i++) P(g, 51 + i, 28 - i * 0.6, '#7a4f2c');
+  R(g, 6, 24, 9, 6, '#a3683f'); R(g, 6, 24, 9, 1, '#d39a5e'); R(g, 8, 26, 2, 2, '#ffe9a0'); R(g, 11, 26, 2, 2, '#ffe9a0');
+  // tiang
+  vlineP(g, 26, 2, 30, '#6b4329'); vlineP(g, 27, 2, 30, '#4e2f1c'); vlineP(g, 39, 9, 30, '#6b4329');
+  R(g, 15, 4, 24, 1, '#6b4329'); R(g, 15, 23, 24, 1, '#6b4329'); R(g, 31, 11, 16, 1, '#6b4329');
+  // layar utama menggembung
+  for (let y = 5; y <= 22; y++) {
+    const b = Math.round(Math.sin((y - 5) / 17 * Math.PI) * 3);
+    for (let x = 17 - b; x <= 36 + b; x++) P(g, x, y, x > 30 + b ? '#d9cfe8' : y > 19 ? '#e6dcf0' : '#fbf6ec');
+  }
+  for (let y = 12; y <= 22; y++) { const b = Math.round(Math.sin((y - 12) / 10 * Math.PI) * 2); for (let x = 33 - b; x <= 45 + b; x++) if (x > 37) P(g, x, y, x > 42 ? '#d9cfe8' : '#fbf6ec'); }
+  for (let i = 0; i < 13; i++) for (let x = 41; x <= 41 + Math.round(i * 0.9); x++) P(g, x, 13 + i, '#efe8d6');
+  outline(c); return { c, ox, oy };
+}
+function pxHump() {
+  const { c, g } = mk(20, 13), ox = 10, oy = 12;
+  for (let y = 0; y <= 12; y++) for (let x = 0; x < 20; x++) {
+    const d = Math.hypot(x + 0.5 - 10, y + 0.5 - 12.5);
+    if (d < 8.5 && d > 4.5) P(g, x, y, d < 5.6 ? '#c6f5d6' : y < 6 ? '#3fd0ae' : '#26a58c');
+  }
+  for (const x of [6, 10, 14]) { P(g, x, 2, '#b48cff'); P(g, x, 1, '#d8c2ff'); }
+  outline(c); return { c, ox, oy };
+}
+function pxHead() {
+  const { c, g } = mk(26, 26), ox = 16, oy = 25;
+  for (let k = 0; k <= 14; k++) { const x = 16 - Math.round(Math.sin(k / 14 * 1.4) * 6), y = 25 - k; R(g, x - 2, y, 5, 1, k % 4 === 0 ? '#26a58c' : '#33bc9c'); P(g, x - 2, y, '#c6f5d6'); }
+  for (let y = 4; y <= 12; y++) for (let x = 2; x <= 14; x++) {
+    const u = (x - 9) / 7, v = (y - 8) / 4; if (u * u + v * v <= 1) P(g, x, y, v > 0.35 ? '#c6f5d6' : u < -0.3 ? '#3fd0ae' : '#33bc9c');
+  }
+  R(g, 1, 9, 6, 1, '#1f7f6e'); P(g, 6, 6, '#ffe66b'); P(g, 7, 6, '#ffe66b');
+  for (const [x, y] of [[12, 3], [14, 4], [15, 6], [13, 2]]) P(g, x, y, '#b48cff');
+  outline(c); return { c, ox, oy };
+}
+function pxSky() {
+  const { c, g } = mk(56, 50), ox = 28, oy = 12;
+  for (let y = 14; y <= 46; y++) {
+    const half = Math.round(23 * Math.pow(1 - (y - 14) / 33, 0.85));
+    for (let x = 28 - half; x <= 28 + half; x++) {
+      const band = (y + Math.round(Math.sin(x * 0.6) * 1.5)) % 7;
+      P(g, x, y, x > 28 + half * 0.4 ? '#4f436a' : band < 2 ? '#8a7aa0' : '#6f6088');
+    }
+  }
+  for (const [x, y] of [[20, 22], [33, 26], [27, 34]]) { P(g, x, y, '#7ff5ff'); P(g, x, y - 1, '#d4fbff'); }
+  for (let y = 6; y <= 17; y++) for (let x = 4; x <= 52; x++) {
+    const u = (x - 28) / 24, v = (y - 12) / 6; if (u * u + v * v <= 1) P(g, x, y, v > 0.55 ? '#3f8f3a' : u < -0.2 && v < 0 ? '#8fd85a' : '#6cc24a');
+  }
+  for (let y = 0; y <= 8; y++) for (let x = 12; x <= 22; x++) { const u = (x - 17) / 5, v = (y - 4) / 4.5; if (u * u + v * v <= 1) P(g, x, y, u < 0 && v < 0 ? '#8fd85a' : '#3f9c45'); }
+  vlineP(g, 17, 8, 11, '#7a4f2c');
+  R(g, 33, 3, 3, 8, '#cfcadc'); R(g, 37, 6, 3, 5, '#cfcadc'); R(g, 32, 2, 5, 1, '#e4e0ee');
+  outline(c); return { c, ox, oy };
+}
+function pxFlag(g, x, y, col, mark, t, len = 7) {
+  vlineP(g, x, y, y + 9, '#4e2f1c');
+  for (let i = 1; i <= len; i++) {
+    const w = Math.round(Math.sin(t * 6 - i * 0.9) * (i / len) * 1.2);
+    for (let j = 0; j < 4; j++) P(g, x + i, y + j + w, col);
+  }
+  const m = Math.round(Math.sin(t * 6 - 4 * 0.9) * 0.6);
+  P(g, x + 4, y + 1 + m, mark); P(g, x + 4, y + 2 + m, mark); P(g, x + 3, y + 2 + m, mark); P(g, x + 5, y + 2 + m, mark);
+}
+
+function makePixel() {
+  const W = SW, H = SH, N = W * H;
+  const K = new Float32Array(N), ANG = new Float32Array(N), base = new Uint8ClampedArray(N * 4);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x, kb = isleK(BIG, x + 0.5, y + 0.5), ks = isleK(SMALL, x + 0.5, y + 0.5), I = kb < ks ? BIG : SMALL;
+    K[i] = Math.min(kb, ks); ANG[i] = Math.atan2((y - I.y) / I.ry, (x - I.x) / I.rx);
+  }
+  const put = (i, hex) => { const [r, g, b] = hexRgb(hex); base[i * 4] = r; base[i * 4 + 1] = g; base[i * 4 + 2] = b; base[i * 4 + 3] = 255; };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x, k = K[i]; if (k > 1) continue;
+    if (k > 0.82) { put(i, k > 0.95 ? '#e3bd72' : hash(x, y) > 0.93 ? '#d9b066' : '#f6dc96'); continue; }
+    if (k > 0.77) { put(i, '#3f8f3a'); continue; }
+    const kl = K[Math.max(0, i - W - 1)], kr = K[Math.min(N - 1, i + W + 1)], sl = kl - kr; // >0 lereng menghadap kiri-atas? (k mengecil ke puncak)
+    let col = '#6cc24a';
+    if (sl > 0.012 && dith(x, y, clamp(sl * 40, 0, 1))) col = '#8fd85a';
+    if (sl < -0.012 && dith(x, y, clamp(-sl * 40, 0, 1))) col = '#4fa63c';
+    if (hash(x * 3, y * 7) > 0.97) col = '#a5e26a';
+    put(i, col);
+  }
+  const spr = { palm: [pxPalm(false), pxPalm(true)], fort: pxFort(), crystal: pxCrystal(), ship: pxShip(), hump: pxHump(), head: pxHead(), sky: pxSky() };
+  const img = new ImageData(W, H), d = img.data;
+  const SEA = ['#1f4f8f', '#2763a8', '#4a8fd6', '#a9dcff', '#3fa3d0', '#62cbd8', '#eafcff', '#1a4380'].map(hexRgb);
+  const drawSpr = (g, s, x, y) => g.drawImage(s.c, Math.round(x - s.ox), Math.round(y - s.oy));
+  return function render(g, t) {
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x, k = K[i], o = i * 4;
+      if (k <= 1) { d[o] = base[o]; d[o + 1] = base[o + 1]; d[o + 2] = base[o + 2]; d[o + 3] = 255; continue; }
+      let ci;
+      if (k < 1.09) ci = k < 1.035 + 0.035 * (0.5 + 0.5 * Math.sin(ANG[i] * 11 + t * 2.4)) ? 6 : 5;
+      else if (k < 1.3) ci = dith(x, y, (k - 1.09) / 0.21) ? 4 : 5;
+      else if (k < 1.6) ci = dith(x, y, (k - 1.3) / 0.3) ? 1 : 4;
+      else {
+        ci = dith(x, y, 0.35 + y / H * 0.5) ? 1 : 0;
+        if ((y + 2) % 8 === 0) {
+          const j = (y + 2) >> 3, s = ((x + j * 13 + t * (j % 2 ? 7 : -5)) % 28 + 28) % 28;
+          if (s < 6) ci = s > 1 && s < 4 ? 3 : 2;
+        }
+      }
+      const sx = (x - SKY.x) / 20, sy = (y - 104) / 5; if (sx * sx + sy * sy < 1 && ci < 3) ci = 7;
+      const c = SEA[ci]; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    // jejak kapal
+    const bob = Math.round(Math.sin(t * 2.2));
+    for (let i = 0; i < 46; i++) {
+      if ((i + Math.floor(t * 14)) % 5 > 2) continue;
+      const x = SHIP.x - 26 - i, sp = 2 + i * 0.28;
+      P(g, x, SHIP.y + 1 - sp * 0.5, i < 20 ? '#eafcff' : '#a9dcff'); P(g, x, SHIP.y + 1 + sp * 0.5, i < 20 ? '#eafcff' : '#a9dcff');
+    }
+    // air terjun & bayangan pulau melayang
+    for (let y = 50; y <= 102; y++) for (let x = 80; x <= 82; x++) P(g, x, y, ((y + Math.floor(t * 30)) % 6 < 2) ? '#ffffff' : x === 82 ? '#7fc8f0' : '#bfe8ff');
+    for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + t * 2; P(g, 81 + Math.cos(a) * (4 + (i % 3)), 103 + Math.sin(a) * 1.5, '#eafcff'); }
+    // objek urut dari belakang ke depan
+    const objs = [];
+    objs.push({ y: 44, f: () => drawSpr(g, spr.sky, SKY.x, SKY.y) });
+    objs.push({ y: FORT.y, f: () => { drawSpr(g, spr.fort, FORT.x, FORT.y); pxFlag(g, FORT.x, FORT.y - 44, '#d23a44', '#2a1d2a', t); } });
+    const cb = Math.round(Math.sin(t * 2) * 1.5);
+    objs.push({ y: CRYSTAL.y, f: () => drawSpr(g, spr.crystal, CRYSTAL.x, CRYSTAL.y - 3 + cb) });
+    PALMS.forEach(([x, y, v]) => objs.push({ y, f: () => drawSpr(g, spr.palm[v], x, y) }));
+    objs.push({ y: FLAG_MINE.y, f: () => pxFlag(g, FLAG_MINE.x, FLAG_MINE.y - 14, '#3a6fe0', '#ffd34d', t + 1) });
+    objs.push({ y: SHIP.y, f: () => { drawSpr(g, spr.ship, SHIP.x, SHIP.y + bob); pxFlag(g, SHIP.x - 2, SHIP.y - 46 + bob, '#3a6fe0', '#ffd34d', t + 2, 6); } });
+    objs.push({ y: SERPENT.y, f: () => {
+      for (let i = 0; i < 3; i++) {
+        const hx = SERPENT.x - 34 + i * 14, hy = SERPENT.y + Math.round(Math.sin(t * 2.5 - i) * 1.5);
+        drawSpr(g, spr.hump, hx, hy);
+        for (let q = -9; q <= 9; q += 2) if ((q + Math.floor(t * 8)) % 4) P(g, hx + q, hy + 1, '#eafcff');
+      }
+      const hy = SERPENT.y + Math.round(Math.sin(t * 2.5 + 1) * 2);
+      drawSpr(g, spr.head, SERPENT.x + 12, hy); for (let q = -4; q <= 4; q += 2) P(g, SERPENT.x + 12 + q, hy + 1, '#eafcff');
+    } });
+    objs.sort((a, b) => a.y - b.y).forEach(o => o.f());
+    // cahaya sihir
+    glow(g, CRYSTAL.x, CRYSTAL.y - 12 + cb, 16, 'rgba(180,140,255,0.75)', 0.7 + 0.3 * Math.sin(t * 3));
+    for (let i = 0; i < 3; i++) { const a = t * 1.6 + i * 2.1; P(g, CRYSTAL.x + Math.cos(a) * 9, CRYSTAL.y - 12 + Math.sin(a) * 4 + cb, '#efe0ff'); }
+    glow(g, SHIP.x - 2, SHIP.y - 27 + bob, 10, 'rgba(127,245,255,0.8)', 0.6 + 0.3 * Math.sin(t * 4));
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; P(g, SHIP.x - 2 + Math.round(Math.cos(a) * 4), SHIP.y - 27 + bob + Math.round(Math.sin(a) * 4), '#7ff5ff'); }
+    P(g, SHIP.x - 2, SHIP.y - 27 + bob, '#ffffff');
+    glow(g, SHIP.x - 21, SHIP.y - 13 + bob, 7, 'rgba(255,210,120,0.8)');
+    glow(g, SERPENT.x + 4, SERPENT.y - 18, 5, 'rgba(255,230,107,0.8)', 0.6 + 0.4 * Math.sin(t * 5));
+    // peluru sihir
+    const s = shotState(t);
+    if (s.fly) {
+      for (let k = 1; k <= 6; k++) { const q = shotState(t - k * 0.04); if (q.fly) P(g, q.x, q.y, k < 3 ? '#7ff5ff' : '#3fa3d0'); }
+      R(g, s.x - 1, s.y - 1, 3, 3, '#bff8ff'); P(g, s.x, s.y, '#ffffff'); glow(g, s.x, s.y, 9, 'rgba(127,245,255,0.9)');
+      if (s.u < 0.1) glow(g, SHOT_FROM.x, SHOT_FROM.y, 10, 'rgba(255,240,200,0.9)', 1 - s.u * 10);
+    } else {
+      const r = 2 + s.boom * 12;
+      for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; P(g, s.x + Math.cos(a) * r, s.y + Math.sin(a) * r * 0.6, i % 2 ? '#ffd36b' : '#ff8a3d'); }
+      if (s.boom < 0.5) glow(g, s.x, s.y, 14, 'rgba(255,200,120,0.9)', 1 - s.boom * 2);
+    }
+  };
+}
+
+// ===========================================================================
+// 2. KARTUN CERAH (vektor halus, garis tebal)
+// ===========================================================================
+const KOL = '#21304a';
+function cStroke(ctx, lw = 1.3, col = KOL) { ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
+function cPalm(ctx, x, y, v, t) {
+  const f = v ? -1 : 1, sway = Math.sin(t * 1.4 + x) * 0.9, tx = x + 6 * f + sway, ty = y - 21;
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 5 * f, y - 9, tx, ty);
+  cStroke(ctx, 4.4); ctx.strokeStyle = '#b37a45'; ctx.lineWidth = 2.6; ctx.stroke();
+  for (let k = 1; k < 5; k++) { const u = k / 5, px = x + (tx - x) * u + Math.sin(u * 3) * f, py = y + (ty - y) * u; ctx.beginPath(); ctx.moveTo(px - 1.2, py); ctx.lineTo(px + 1.2, py); cStroke(ctx, 0.6, '#7a4f2c'); }
+  for (const a of [-2.75, -2.15, -1.55, -0.95, -0.35]) {
+    const ex = tx + Math.cos(a) * 12, ey = ty + Math.sin(a) * 7 + 6, mx = tx + Math.cos(a) * 7, my = ty + Math.sin(a) * 6 - 1;
+    ctx.beginPath(); ctx.moveTo(tx, ty); ctx.quadraticCurveTo(mx, my - 2.2, ex, ey); ctx.quadraticCurveTo(mx, my + 2, tx, ty);
+    ctx.fillStyle = a < -1.4 ? '#58d26a' : '#3dbb55'; ctx.fill(); cStroke(ctx, 1);
+    ctx.beginPath(); ctx.moveTo(tx, ty); ctx.quadraticCurveTo(mx, my, ex, ey); cStroke(ctx, 0.5, '#2a8f45');
+  }
+  for (const [dx, dy] of [[-1.5, 2], [1.5, 2.2]]) { ctx.beginPath(); ctx.arc(tx + dx, ty + dy, 1.6, 0, 7); ctx.fillStyle = '#7a4a2a'; ctx.fill(); cStroke(ctx, 0.7); }
+}
+function cFlag(ctx, x, y, col, mark, t, len = 9) {
+  ctx.beginPath(); ctx.moveTo(x, y + 12); ctx.lineTo(x, y); cStroke(ctx, 2.2); ctx.strokeStyle = '#8a5a3a'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x, y);
+  for (let i = 0; i <= 6; i++) { const u = i / 6; ctx.lineTo(x + u * len, y + Math.sin(t * 6 - u * 4) * u * 1.4); }
+  for (let i = 6; i >= 0; i--) { const u = i / 6; ctx.lineTo(x + u * len, y + 5.5 + Math.sin(t * 6 - u * 4) * u * 1.4); }
+  ctx.closePath(); ctx.fillStyle = col; ctx.fill(); cStroke(ctx, 0.9);
+  ctx.beginPath(); ctx.arc(x + len * 0.5, y + 2.8 + Math.sin(t * 6 - 2) * 0.7, 1.4, 0, 7); ctx.fillStyle = mark; ctx.fill();
+}
+function cFort(ctx, x, y, t) {
+  const cyl = (cx, top, bot, r, col, shade, roof) => {
+    ctx.beginPath(); ctx.moveTo(cx - r, top); ctx.lineTo(cx - r, bot); ctx.ellipse(cx, bot, r, r * 0.4, 0, Math.PI, 0, true); ctx.lineTo(cx + r, top); ctx.closePath();
+    const gr = ctx.createLinearGradient(cx - r, 0, cx + r, 0); gr.addColorStop(0, col); gr.addColorStop(0.65, col); gr.addColorStop(1, shade);
+    ctx.fillStyle = gr; ctx.fill(); cStroke(ctx);
+    ctx.beginPath(); ctx.moveTo(cx - r - 2, top); ctx.lineTo(cx, top - r * 1.7); ctx.lineTo(cx + r + 2, top); ctx.quadraticCurveTo(cx, top + 2.5, cx - r - 2, top);
+    ctx.fillStyle = roof; ctx.fill(); cStroke(ctx);
+    ctx.beginPath(); ctx.moveTo(cx + 1, top - r * 1.5); ctx.lineTo(cx + r + 1, top); ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 1.5; ctx.stroke();
+  };
+  // tembok
+  ctx.beginPath(); ctx.roundRect(x - 20, y - 14, 40, 14, 2); const gw = ctx.createLinearGradient(0, y - 14, 0, y); gw.addColorStop(0, '#eeeaf6'); gw.addColorStop(1, '#c4bdd6');
+  ctx.fillStyle = gw; ctx.fill(); cStroke(ctx);
+  for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.roundRect(x - 19 + i * 7, y - 18, 4, 4, 0.8); ctx.fillStyle = '#eeeaf6'; ctx.fill(); cStroke(ctx, 1); }
+  ctx.beginPath(); ctx.moveTo(x - 3.5, y); ctx.lineTo(x - 3.5, y - 6); ctx.arc(x, y - 6, 3.5, Math.PI, 0); ctx.lineTo(x + 3.5, y); ctx.fillStyle = '#6b4329'; ctx.fill(); cStroke(ctx, 1);
+  for (const cx of [x - 22, x + 22]) { ctx.beginPath(); ctx.roundRect(cx - 3, y - 9, 6, 3, 1.4); ctx.fillStyle = '#2b2b38'; ctx.fill(); cStroke(ctx, 0.8); }
+  cyl(x - 20, y - 20, y - 2, 5, '#e6e1f0', '#b9b1cc', '#ff7a5a');
+  cyl(x + 20, y - 20, y - 2, 5, '#e6e1f0', '#b9b1cc', '#ff7a5a');
+  cyl(x, y - 30, y - 12, 7, '#f1edf8', '#c2bad6', '#ff6447');
+  ctx.beginPath(); ctx.roundRect(x - 1, y - 24, 2, 5, 1); ctx.fillStyle = '#3a2f3f'; ctx.fill();
+  cFlag(ctx, x, y - 54, '#e0414c', '#2a1d2a', t);
+}
+function cShip(ctx, x, y, t) {
+  ctx.save(); ctx.translate(x, y + Math.sin(t * 2.2) * 1.1); ctx.rotate(Math.sin(t * 1.6) * 0.03);
+  // layar dulu yang di belakang tiang depan
+  const sail = (x0, x1, top, bot, bulge, shade) => {
+    ctx.beginPath(); ctx.moveTo(x0, top); ctx.quadraticCurveTo((x0 + x1) / 2, top - 3, x1, top);
+    ctx.quadraticCurveTo(x1 + bulge, (top + bot) / 2, x1, bot); ctx.quadraticCurveTo((x0 + x1) / 2, bot + 2.5, x0, bot);
+    ctx.quadraticCurveTo(x0 + bulge * 0.5, (top + bot) / 2, x0, top);
+    const g = ctx.createLinearGradient(x0, 0, x1 + bulge, 0); g.addColorStop(0, '#fffaf0'); g.addColorStop(0.6, '#fbf3ff'); g.addColorStop(1, shade);
+    ctx.fillStyle = g; ctx.fill(); cStroke(ctx, 1.1);
+  };
+  // lambung
+  ctx.beginPath(); ctx.moveTo(-24, -9); ctx.lineTo(18, -7); ctx.quadraticCurveTo(26, -7, 31, -12); ctx.quadraticCurveTo(26, 4, 14, 8);
+  ctx.lineTo(-14, 8); ctx.quadraticCurveTo(-23, 6, -25, -9); ctx.closePath();
+  const gh = ctx.createLinearGradient(0, -9, 0, 8); gh.addColorStop(0, '#d08a52'); gh.addColorStop(0.55, '#a7623a'); gh.addColorStop(1, '#7a4226');
+  ctx.fillStyle = gh; ctx.fill(); cStroke(ctx, 1.4);
+  ctx.beginPath(); ctx.moveTo(-23, -6); ctx.lineTo(18, -4); ctx.quadraticCurveTo(25, -4, 29, -8); cStroke(ctx, 1.3, '#ffd166');
+  for (const px of [-10, -2, 6]) { ctx.beginPath(); ctx.arc(px, 0, 1.4, 0, 7); ctx.fillStyle = '#2b2b38'; ctx.fill(); cStroke(ctx, 0.6, '#ffd166'); }
+  ctx.beginPath(); ctx.roundRect(-25, -16, 10, 8, 1.5); ctx.fillStyle = '#b8743f'; ctx.fill(); cStroke(ctx, 1.1);
+  for (const wx of [-23, -19]) { ctx.beginPath(); ctx.roundRect(wx, -14, 2.6, 3, 0.8); ctx.fillStyle = '#ffe08a'; ctx.fill(); }
+  // tiang
+  for (const [mx, top] of [[-2, -50], [12, -38]]) { ctx.beginPath(); ctx.moveTo(mx, -7); ctx.lineTo(mx, top); cStroke(ctx, 3); ctx.strokeStyle = '#8a5a3a'; ctx.lineWidth = 1.6; ctx.stroke(); }
+  sail(-14, 9, -44, -17, 4, '#e2d2f5');
+  sail(5, 19, -33, -14, 3, '#e2d2f5');
+  ctx.beginPath(); ctx.moveTo(14, -36); ctx.quadraticCurveTo(25, -24, 30, -12); ctx.lineTo(14, -12); ctx.closePath(); ctx.fillStyle = '#fff6e8'; ctx.fill(); cStroke(ctx, 1.1);
+  // rune sihir di layar utama
+  const pul = 0.6 + 0.4 * Math.sin(t * 4);
+  glow(ctx, -2, -30, 12, 'rgba(94,231,255,0.9)', pul);
+  ctx.beginPath(); ctx.arc(-2, -30, 5.5, 0, 7); cStroke(ctx, 1.2, '#26c6e8');
+  ctx.beginPath(); for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * Math.PI * 4 / 5; ctx[i ? 'lineTo' : 'moveTo'](-2 + Math.cos(a) * 4.2, -30 + Math.sin(a) * 4.2); } ctx.closePath(); cStroke(ctx, 0.8, '#26c6e8');
+  cFlag(ctx, -2, -58, '#3a6fe0', '#ffd34d', t + 2);
+  glow(ctx, -21, -12, 8, 'rgba(255,210,120,0.8)');
+  ctx.restore();
+}
+function cSerpent(ctx, x, y, t) {
+  for (let i = 0; i < 3; i++) {
+    const hx = x - 34 + i * 13, hy = y + Math.sin(t * 2.5 - i) * 1.3;
+    ctx.beginPath(); ctx.ellipse(hx, hy + 0.5, 9, 2.6, 0, 0, 7); ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(hx, hy, 5.5, Math.PI, 0); cStroke(ctx, 5.6); ctx.strokeStyle = '#2fc39a'; ctx.lineWidth = 3.6; ctx.stroke();
+    ctx.beginPath(); ctx.arc(hx, hy, 6.5, Math.PI * 1.2, Math.PI * 1.6); ctx.strokeStyle = '#9ff7d6'; ctx.lineWidth = 1; ctx.stroke();
+    for (const a of [-2.3, -1.57, -0.8]) {
+      const sx = hx + Math.cos(a) * 7.3, sy = hy + Math.sin(a) * 7.3;
+      ctx.beginPath(); ctx.moveTo(sx - 1.5, sy + 0.6); ctx.lineTo(sx + Math.cos(a) * 2.8, sy + Math.sin(a) * 2.8); ctx.lineTo(sx + 1.5, sy + 0.6); ctx.closePath();
+      ctx.fillStyle = '#b48cff'; ctx.fill(); cStroke(ctx, 0.7);
+    }
+  }
+  const hx = x + 10, hy = y + Math.sin(t * 2.5 + 1) * 1.6;
+  ctx.beginPath(); ctx.ellipse(hx, hy + 0.5, 7, 2.2, 0, 0, 7); ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(hx, hy); ctx.quadraticCurveTo(hx + 6, hy - 8, hx + 1, hy - 16); cStroke(ctx, 5.8); ctx.strokeStyle = '#2fc39a'; ctx.lineWidth = 3.8; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(hx - 3, hy - 18, 7, 4.3, -0.2, 0, 7); ctx.fillStyle = '#3fd0ae'; ctx.fill(); cStroke(ctx, 1.1);
+  ctx.beginPath(); ctx.ellipse(hx - 4, hy - 16.3, 5, 1.6, -0.2, 0, Math.PI); ctx.fillStyle = '#c6f5d6'; ctx.fill();
+  for (const [a, l] of [[-0.6, 6], [-0.1, 7], [0.4, 5]]) { ctx.beginPath(); ctx.moveTo(hx + 2, hy - 19); ctx.lineTo(hx + 2 + Math.cos(a) * l, hy - 19 + Math.sin(a) * l - 3); ctx.lineTo(hx + 3, hy - 16); ctx.closePath(); ctx.fillStyle = '#b48cff'; ctx.fill(); cStroke(ctx, 0.7); }
+  ctx.beginPath(); ctx.arc(hx - 5, hy - 19.5, 1.6, 0, 7); ctx.fillStyle = '#ffe66b'; ctx.fill(); cStroke(ctx, 0.6);
+  glow(ctx, hx - 5, hy - 19.5, 5, 'rgba(255,230,107,0.8)', 0.6 + 0.4 * Math.sin(t * 5));
+}
+function cSky(ctx, t) {
+  const x = SKY.x, y = SKY.y;
+  ctx.beginPath(); ctx.moveTo(x - 24, y + 2); ctx.quadraticCurveTo(x - 18, y + 20, x - 2, y + 36); ctx.quadraticCurveTo(x + 4, y + 30, x + 8, y + 24); ctx.quadraticCurveTo(x + 18, y + 14, x + 24, y + 2); ctx.closePath();
+  const gr = ctx.createLinearGradient(x - 24, 0, x + 24, 0); gr.addColorStop(0, '#9a88b4'); gr.addColorStop(0.6, '#7a6a96'); gr.addColorStop(1, '#5a4c78');
+  ctx.fillStyle = gr; ctx.fill(); cStroke(ctx);
+  for (const [cx, cy] of [[x - 8, y + 12], [x + 6, y + 16]]) { ctx.beginPath(); ctx.moveTo(cx, cy - 4); ctx.lineTo(cx + 2, cy); ctx.lineTo(cx, cy + 4); ctx.lineTo(cx - 2, cy); ctx.closePath(); ctx.fillStyle = '#7ff5ff'; ctx.fill(); cStroke(ctx, 0.6); glow(ctx, cx, cy, 6, 'rgba(127,245,255,0.7)'); }
+  ctx.beginPath(); ctx.ellipse(x, y + 1, 25, 7, 0, 0, 7); ctx.fillStyle = '#5fd068'; ctx.fill(); cStroke(ctx);
+  ctx.beginPath(); ctx.ellipse(x - 6, y - 1, 14, 3.5, 0, 0, 7); ctx.fillStyle = '#86e279'; ctx.fill();
+  ctx.beginPath(); ctx.arc(x - 10, y - 6, 5, 0, 7); ctx.fillStyle = '#3dbb55'; ctx.fill(); cStroke(ctx, 1);
+  ctx.beginPath(); ctx.roundRect(x + 6, y - 10, 4, 10, 1); ctx.fillStyle = '#eeeaf6'; ctx.fill(); cStroke(ctx, 1);
+  ctx.beginPath(); ctx.roundRect(x + 12, y - 6, 4, 6, 1); ctx.fillStyle = '#eeeaf6'; ctx.fill(); cStroke(ctx, 1);
+}
+function cWaterfall(ctx, t) {
+  const x = 84, y0 = SKY.y + 4, y1 = 104;
+  const g = ctx.createLinearGradient(x - 3, 0, x + 3, 0); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#a8e4ff');
+  ctx.beginPath(); ctx.roundRect(x - 2.5, y0, 5, y1 - y0, 2); ctx.fillStyle = g; ctx.fill(); cStroke(ctx, 1);
+  ctx.save(); ctx.beginPath(); ctx.rect(x - 2.5, y0, 5, y1 - y0); ctx.clip();
+  for (let yy = y0 - 10 + (t * 40) % 10; yy < y1; yy += 10) { ctx.beginPath(); ctx.moveTo(x - 1, yy); ctx.lineTo(x - 1, yy + 4); cStroke(ctx, 0.8, '#7fc8f0'); }
+  ctx.restore();
+  for (let i = 0; i < 5; i++) { const a = t * 2 + i * 1.3; ctx.beginPath(); ctx.arc(x + Math.cos(a) * 5, y1 + Math.sin(a) * 1.5, 2.5 + (i % 2), 0, 7); ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fill(); }
+}
+function cIsle(ctx, I, t) {
+  polyPath(ctx, islePts(I)); ctx.fillStyle = '#ffe2a3'; ctx.fill(); cStroke(ctx, 1.4);
+  ctx.save(); polyPath(ctx, islePts(I)); ctx.clip();
+  polyPath(ctx, islePts(I, 1, 72, 2, 3)); ctx.fillStyle = '#f2c97c'; ctx.fill(); // bayangan pasir
+  ctx.restore();
+  polyPath(ctx, islePts(I, 0.78, 72, 0, -1.5)); ctx.fillStyle = '#5fd068'; ctx.fill(); cStroke(ctx, 1.2);
+  ctx.save(); polyPath(ctx, islePts(I, 0.78, 72, 0, -1.5)); ctx.clip();
+  polyPath(ctx, islePts(I, 0.78, 72, 4, 3)); ctx.fillStyle = 'rgba(30,120,70,0.35)'; ctx.fill();
+  polyPath(ctx, islePts(I, 0.5, 72, -I.rx * 0.18, -I.ry * 0.25)); ctx.fillStyle = 'rgba(190,255,160,0.45)'; ctx.fill();
+  ctx.restore();
+}
+function drawCartoon(ctx, w, h, t) {
+  ctx.save(); ctx.scale(w / SW, h / SH);
+  const gs = ctx.createLinearGradient(0, 0, 0, SH); gs.addColorStop(0, '#22b8dc'); gs.addColorStop(1, '#1689c8');
+  ctx.fillStyle = gs; ctx.fillRect(0, 0, SW, SH);
+  ctx.beginPath(); ctx.ellipse(SKY.x, 104, 20, 5, 0, 0, 7); ctx.fillStyle = 'rgba(10,60,110,0.25)'; ctx.fill();
+  for (const I of ISLES) { polyPath(ctx, islePts(I, 1.42)); ctx.fillStyle = 'rgba(120,235,235,0.28)'; ctx.fill(); polyPath(ctx, islePts(I, 1.2)); ctx.fillStyle = '#62d6d8'; ctx.fill(); }
+  // ombak kartun
+  ctx.lineCap = 'round';
+  for (let j = 0; j < 13; j++) for (let i = 0; i < 11; i++) {
+    const x = ((i * 34 + (j % 2) * 17 + t * (j % 2 ? 5 : -4)) % 374 + 374) % 374 - 27, y = j * 16 + 6 + Math.sin(t * 1.5 + i + j) * 1;
+    if (kAt(x, y) < 1.55) continue;
+    ctx.beginPath(); ctx.arc(x, y, 4.5, 0.25 * Math.PI, 0.75 * Math.PI); ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 1.2; ctx.stroke();
+  }
+  for (const I of ISLES) {
+    polyPath(ctx, islePts(I, 1.07)); ctx.setLineDash([5, 3.5]); ctx.lineDashOffset = -t * 7; cStroke(ctx, 1.8, '#ffffff'); ctx.setLineDash([]);
+  }
+  // jejak kapal
+  for (const s of [-1, 1]) {
+    ctx.beginPath(); ctx.moveTo(SHIP.x - 22, SHIP.y + 2); ctx.quadraticCurveTo(SHIP.x - 50, SHIP.y + 2 + s * 4, SHIP.x - 80, SHIP.y + 2 + s * 12);
+    ctx.setLineDash([6, 4]); ctx.lineDashOffset = t * 12; cStroke(ctx, 1.6, 'rgba(255,255,255,0.8)'); ctx.setLineDash([]);
+  }
+  for (const I of ISLES) cIsle(ctx, I, t);
+  cWaterfall(ctx, t); cSky(ctx, t);
+  const objs = [];
+  objs.push({ y: FORT.y, f: () => cFort(ctx, FORT.x, FORT.y, t) });
+  objs.push({ y: CRYSTAL.y, f: () => {
+    const cy = CRYSTAL.y - 4 + Math.sin(t * 2) * 1.5;
+    glow(ctx, CRYSTAL.x, cy - 8, 20, 'rgba(190,150,255,0.85)', 0.6 + 0.3 * Math.sin(t * 3));
+    ctx.beginPath(); ctx.moveTo(CRYSTAL.x, cy - 20); ctx.lineTo(CRYSTAL.x + 6, cy - 9); ctx.lineTo(CRYSTAL.x, cy + 2); ctx.lineTo(CRYSTAL.x - 6, cy - 9); ctx.closePath();
+    const g = ctx.createLinearGradient(CRYSTAL.x - 6, 0, CRYSTAL.x + 6, 0); g.addColorStop(0, '#f1e4ff'); g.addColorStop(0.5, '#c4a0ff'); g.addColorStop(1, '#8a58ee');
+    ctx.fillStyle = g; ctx.fill(); cStroke(ctx, 1.1);
+    ctx.beginPath(); ctx.moveTo(CRYSTAL.x, cy - 20); ctx.lineTo(CRYSTAL.x, cy + 2); cStroke(ctx, 0.6, 'rgba(255,255,255,0.8)');
+    for (let i = 0; i < 3; i++) {
+      const a = t * 1.3 + i * 2.1, sx = CRYSTAL.x + Math.cos(a) * 11, sy = cy - 9 + Math.sin(a) * 5, r = 1.6 + Math.sin(t * 5 + i) * 0.8;
+      ctx.beginPath(); ctx.moveTo(sx, sy - r * 2); ctx.lineTo(sx + r * 0.5, sy - r * 0.5); ctx.lineTo(sx + r * 2, sy); ctx.lineTo(sx + r * 0.5, sy + r * 0.5); ctx.lineTo(sx, sy + r * 2); ctx.lineTo(sx - r * 0.5, sy + r * 0.5); ctx.lineTo(sx - r * 2, sy); ctx.lineTo(sx - r * 0.5, sy - r * 0.5); ctx.closePath();
+      ctx.fillStyle = '#ffffff'; ctx.fill();
+    }
+  } });
+  PALMS.forEach(([x, y, v]) => objs.push({ y, f: () => cPalm(ctx, x, y, v, t) }));
+  objs.push({ y: FLAG_MINE.y, f: () => cFlag(ctx, FLAG_MINE.x, FLAG_MINE.y - 16, '#3a6fe0', '#ffd34d', t + 1) });
+  objs.push({ y: SHIP.y, f: () => cShip(ctx, SHIP.x, SHIP.y, t) });
+  objs.push({ y: SERPENT.y, f: () => cSerpent(ctx, SERPENT.x, SERPENT.y, t) });
+  objs.sort((a, b) => a.y - b.y).forEach(o => o.f());
+  const s = shotState(t);
+  if (s.fly) {
+    ctx.beginPath(); for (let k = 0; k <= 8; k++) { const q = shotState(t - k * 0.03); if (q.fly) ctx[k ? 'lineTo' : 'moveTo'](q.x, q.y); }
+    cStroke(ctx, 2.2, 'rgba(127,245,255,0.6)');
+    glow(ctx, s.x, s.y, 12, 'rgba(127,245,255,0.95)');
+    ctx.beginPath(); ctx.arc(s.x, s.y, 2.6, 0, 7); ctx.fillStyle = '#e8fdff'; ctx.fill(); cStroke(ctx, 0.9, '#26c6e8');
+  } else {
+    const r = 3 + s.boom * 14;
+    glow(ctx, s.x, s.y, r * 1.4, 'rgba(255,190,100,0.9)', 1 - s.boom);
+    ctx.beginPath(); for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, q = i % 2 ? r : r * 0.55; ctx[i ? 'lineTo' : 'moveTo'](s.x + Math.cos(a) * q, s.y + Math.sin(a) * q * 0.75); } ctx.closePath();
+    ctx.globalAlpha = 1 - s.boom; ctx.fillStyle = '#ffd36b'; ctx.fill(); cStroke(ctx, 1, '#ff8a3d'); ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+
+// ===========================================================================
+// 3. PETA HARTA KARUN (tinta & cat air di kertas tua)
+// ===========================================================================
+const INK = '#3b2a1a';
+function inkPts(pts, seed, amp = 0.7) { return pts.map(([x, y], i) => [x + (hash(seed + i, 11) - 0.5) * amp, y + (hash(seed + i, 23) - 0.5) * amp]); }
+function inkLine(ctx, pts, closed, seed, lw = 0.8, col = INK, amp = 0.7) { polyPath(ctx, inkPts(pts, seed, amp), closed); ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
+let kertas = null;
+function makeKertas() {
+  const S = 3, { c, g } = mk(SW * S, SH * S); g.imageSmoothingEnabled = true; g.scale(S, S);
+  g.fillStyle = '#ead7ab'; g.fillRect(0, 0, SW, SH);
+  for (let i = 0; i < 140; i++) {
+    const x = hash(i, 1) * SW, y = hash(i, 2) * SH, r = 4 + hash(i, 3) * 26;
+    const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${150 + hash(i, 4) * 40},${110 + hash(i, 5) * 30},60,${0.05 + hash(i, 6) * 0.06})`); gr.addColorStop(1, 'rgba(150,110,60,0)');
+    g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  const v = g.createRadialGradient(SW / 2, SH / 2, SH * 0.35, SW / 2, SH / 2, SW * 0.62); v.addColorStop(0, 'rgba(120,80,30,0)'); v.addColorStop(1, 'rgba(110,70,25,0.45)');
+  g.fillStyle = v; g.fillRect(0, 0, SW, SH);
+  // laut: sapuan biru-hijau di dekat pantai
+  for (const I of ISLES) for (let k = 0; k < 4; k++) { polyPath(g, islePts(I, 1.55 - k * 0.1)); g.fillStyle = 'rgba(90,150,150,0.06)'; g.fill(); }
+  for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(90,60,20,${hash(i, 9) * 0.08})`; g.fillRect(hash(i, 7) * SW, hash(i, 8) * SH, 0.6, 0.6); }
+  return c;
+}
+function mPalm(ctx, x, y, v, seed) {
+  const f = v ? -1 : 1;
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 3 * f, y - 6, x + 4 * f, y - 12); ctx.lineWidth = 1; ctx.strokeStyle = INK; ctx.stroke();
+  for (const a of [-2.7, -2, -1.2, -0.45]) { const tx = x + 4 * f, ty = y - 12; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.quadraticCurveTo(tx + Math.cos(a) * 4, ty + Math.sin(a) * 4 - 1, tx + Math.cos(a) * 7, ty + Math.sin(a) * 3 + 3); ctx.lineWidth = 0.8; ctx.stroke(); }
+  ctx.beginPath(); ctx.ellipse(x + 1, y + 0.5, 3, 0.8, 0, 0, 7); ctx.fillStyle = 'rgba(60,40,20,0.25)'; ctx.fill();
+}
+function mHill(ctx, x, y, s) {
+  ctx.beginPath(); ctx.moveTo(x - 7 * s, y); ctx.quadraticCurveTo(x - 2 * s, y - 9 * s, x, y - 8 * s); ctx.quadraticCurveTo(x + 3 * s, y - 9 * s, x + 7 * s, y);
+  ctx.fillStyle = 'rgba(150,170,90,0.45)'; ctx.fill(); ctx.lineWidth = 0.8; ctx.strokeStyle = INK; ctx.stroke();
+  for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(x + (1 + i * 1.4) * s, y - (6 - i * 1.4) * s); ctx.lineTo(x + (2.6 + i * 1.4) * s, y - (4.2 - i * 1.4) * s); ctx.lineWidth = 0.5; ctx.stroke(); }
+}
+function drawMap(ctx, w, h, t) {
+  if (!kertas) kertas = makeKertas();
+  ctx.drawImage(kertas, 0, 0, w, h);
+  ctx.save(); ctx.scale(w / SW, h / SH);
+  // tanda ombak
+  for (let j = 0; j < 9; j++) for (let i = 0; i < 9; i++) {
+    const x = 12 + i * 36 + (j % 2) * 18 + (hash(i, j) - 0.5) * 10, y = 14 + j * 22 + (hash(j, i) - 0.5) * 8 + Math.sin(t * 1.2 + i + j) * 0.6;
+    if (kAt(x, y) < 1.7 || (x > 272 && y < 56)) continue;
+    ctx.beginPath(); ctx.moveTo(x - 4, y); ctx.quadraticCurveTo(x - 2, y - 2.2, x, y); ctx.quadraticCurveTo(x + 2, y - 2.2, x + 4, y);
+    ctx.lineWidth = 0.6; ctx.strokeStyle = 'rgba(59,42,26,0.55)'; ctx.stroke();
+  }
+  // garis riak pantai
+  for (const I of ISLES) [[1.1, 0.6], [1.22, 0.4], [1.36, 0.22]].forEach(([k, a], n) => inkLine(ctx, islePts(I, k, 90), true, 50 + n * 97 + I.seed * 10, 0.55, `rgba(59,42,26,${a})`, 0.9));
+  // pulau: cat air + tinta
+  for (const I of ISLES) {
+    for (let n = 0; n < 3; n++) { polyPath(ctx, islePts(I, 1 - n * 0.02, 72, (hash(n, 3) - 0.5) * 2, (hash(n, 4) - 0.5) * 2)); ctx.fillStyle = 'rgba(214,176,104,0.32)'; ctx.fill(); }
+    for (let n = 0; n < 3; n++) { polyPath(ctx, islePts(I, 0.78 - n * 0.04, 72, (hash(n, 5) - 0.5) * 2, -1 + (hash(n, 6) - 0.5) * 2)); ctx.fillStyle = 'rgba(132,160,78,0.3)'; ctx.fill(); }
+    ctx.save(); polyPath(ctx, islePts(I)); ctx.clip(); ctx.beginPath(); ctx.rect(I.x + I.rx * 0.15, I.y + I.ry * 0.1, I.rx, I.ry); ctx.clip();
+    ctx.beginPath(); for (let d = -80; d < 80; d += 2.2) { ctx.moveTo(I.x + d, I.y - 40); ctx.lineTo(I.x + d + 40, I.y + 40); }
+    ctx.lineWidth = 0.35; ctx.strokeStyle = 'rgba(59,42,26,0.35)'; ctx.stroke(); ctx.restore();
+    inkLine(ctx, islePts(I, 1, 90), true, I.seed * 100, 1, INK, 0.8);
+  }
+  mHill(ctx, 220, 86, 1.1); mHill(ctx, 236, 90, 0.8); mHill(ctx, 270, 82, 0.7);
+  PALMS.forEach(([x, y, v], i) => mPalm(ctx, x, y, v, i));
+  // benteng musuh
+  const fx = FORT.x, fy = FORT.y;
+  ctx.fillStyle = 'rgba(200,190,170,0.6)'; ctx.fillRect(fx - 14, fy - 10, 28, 10); ctx.fillRect(fx - 5, fy - 22, 10, 12);
+  inkLine(ctx, [[fx - 14, fy], [fx - 14, fy - 10], [fx - 11, fy - 10], [fx - 11, fy - 12], [fx - 8, fy - 12], [fx - 8, fy - 10], [fx - 5, fy - 10], [fx - 5, fy - 22], [fx - 3, fy - 22], [fx - 3, fy - 24], [fx - 1, fy - 24], [fx - 1, fy - 22], [fx + 1, fy - 22], [fx + 1, fy - 24], [fx + 3, fy - 24], [fx + 3, fy - 22], [fx + 5, fy - 22], [fx + 5, fy - 10], [fx + 8, fy - 10], [fx + 8, fy - 12], [fx + 11, fy - 12], [fx + 11, fy - 10], [fx + 14, fy - 10], [fx + 14, fy]], true, 7, 0.8, INK, 0.4);
+  ctx.beginPath(); ctx.moveTo(fx - 2, fy); ctx.lineTo(fx - 2, fy - 4); ctx.arc(fx, fy - 4, 2, Math.PI, 0); ctx.lineTo(fx + 2, fy); ctx.fillStyle = INK; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(fx, fy - 24); ctx.lineTo(fx, fy - 34); ctx.lineWidth = 0.8; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(fx, fy - 34); ctx.lineTo(fx + 8, fy - 32 + Math.sin(t * 5) * 0.8); ctx.lineTo(fx, fy - 29); ctx.closePath(); ctx.fillStyle = 'rgba(178,40,40,0.75)'; ctx.fill(); ctx.stroke();
+  // kristal sihir
+  const cy = CRYSTAL.y - 6, pul = 0.5 + 0.5 * Math.sin(t * 2.5);
+  const gr = ctx.createRadialGradient(CRYSTAL.x, cy, 0, CRYSTAL.x, cy, 16); gr.addColorStop(0, `rgba(150,90,220,${0.25 + pul * 0.2})`); gr.addColorStop(1, 'rgba(150,90,220,0)');
+  ctx.fillStyle = gr; ctx.fillRect(CRYSTAL.x - 16, cy - 16, 32, 32);
+  polyPath(ctx, [[CRYSTAL.x, cy - 10], [CRYSTAL.x + 4, cy - 3], [CRYSTAL.x, cy + 5], [CRYSTAL.x - 4, cy - 3]]); ctx.fillStyle = 'rgba(140,90,210,0.55)'; ctx.fill(); ctx.lineWidth = 0.8; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(CRYSTAL.x, cy - 10); ctx.lineTo(CRYSTAL.x, cy + 5); ctx.lineWidth = 0.4; ctx.stroke();
+  // tanda X harta
+  ctx.beginPath(); ctx.moveTo(212, 92); ctx.lineTo(220, 100); ctx.moveTo(220, 92); ctx.lineTo(212, 100); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(170,30,30,0.85)'; ctx.stroke();
+  // pulau milikmu
+  ctx.beginPath(); ctx.moveTo(FLAG_MINE.x, FLAG_MINE.y); ctx.lineTo(FLAG_MINE.x, FLAG_MINE.y - 12); ctx.lineWidth = 0.8; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(FLAG_MINE.x, FLAG_MINE.y - 12); ctx.lineTo(FLAG_MINE.x + 8, FLAG_MINE.y - 10 + Math.sin(t * 5 + 1) * 0.8); ctx.lineTo(FLAG_MINE.x, FLAG_MINE.y - 7); ctx.closePath(); ctx.fillStyle = 'rgba(40,80,170,0.7)'; ctx.fill(); ctx.stroke();
+  // rute
+  ctx.beginPath(); ctx.moveTo(84, 150); ctx.bezierCurveTo(98, 140, 92, 128, SHIP.x - 22, SHIP.y + 2);
+  ctx.setLineDash([3, 2.2]); ctx.lineDashOffset = -t * 6; ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(170,30,30,0.8)'; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(SHIP.x + 26, SHIP.y - 4); ctx.bezierCurveTo(170, 110, 196, 104, 212, 98); ctx.stroke(); ctx.setLineDash([]);
+  // pulau melayang
+  const sx = SKY.x, sy = SKY.y + 6;
+  ctx.beginPath(); ctx.ellipse(sx, sy, 22, 5.5, 0, 0, 7); ctx.fillStyle = 'rgba(132,160,78,0.35)'; ctx.fill();
+  inkLine(ctx, [[sx - 22, sy], [sx - 14, sy + 12], [sx - 4, sy + 26], [sx + 4, sy + 16], [sx + 14, sy + 10], [sx + 22, sy]], false, 77, 0.9);
+  ctx.beginPath(); ctx.ellipse(sx, sy, 22, 5.5, 0, 0, 7); ctx.lineWidth = 0.9; ctx.strokeStyle = INK; ctx.stroke();
+  for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(sx - 12 + i * 4, sy + 4); ctx.lineTo(sx - 9 + i * 3.2, sy + 12 + (i % 2) * 3); ctx.lineWidth = 0.4; ctx.stroke(); }
+  ctx.beginPath(); for (let y = sy + 4; y < 102; y += 3) { ctx.moveTo(sx + 19, y); ctx.lineTo(sx + 19 + Math.sin(y * 0.4 + t * 6) * 0.6, y + 1.6); } ctx.lineWidth = 0.5; ctx.strokeStyle = 'rgba(40,90,150,0.7)'; ctx.stroke();
+  ctx.setLineDash([1.5, 1.5]); ctx.beginPath(); ctx.ellipse(sx, 104, 18, 4, 0, 0, 7); ctx.strokeStyle = 'rgba(59,42,26,0.4)'; ctx.stroke(); ctx.setLineDash([]);
+  // kapal
+  ctx.save(); ctx.translate(SHIP.x, SHIP.y + Math.sin(t * 2.2) * 0.8); ctx.rotate(Math.sin(t * 1.6) * 0.03);
+  polyPath(ctx, [[-22, -6], [20, -5], [28, -10], [22, 3], [12, 7], [-14, 7], [-21, 3]]); ctx.fillStyle = 'rgba(150,100,55,0.55)'; ctx.fill();
+  inkLine(ctx, [[-22, -6], [20, -5], [28, -10], [22, 3], [12, 7], [-14, 7], [-21, 3]], true, 31, 1, INK, 0.5);
+  for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.moveTo(-16 + i * 4, 6); ctx.lineTo(-13 + i * 4, -3); ctx.lineWidth = 0.35; ctx.strokeStyle = INK; ctx.stroke(); }
+  for (const [mx, top] of [[-2, -44], [11, -33]]) { ctx.beginPath(); ctx.moveTo(mx, -5); ctx.lineTo(mx, top); ctx.lineWidth = 1; ctx.stroke(); }
+  for (const [x0, x1, top, bot] of [[-13, 9, -40, -16], [5, 18, -30, -13]]) {
+    polyPath(ctx, [[x0, top], [x1, top], [x1 + 3, (top + bot) / 2], [x1, bot], [x0, bot], [x0 + 2, (top + bot) / 2]]); ctx.fillStyle = 'rgba(250,240,215,0.85)'; ctx.fill();
+    inkLine(ctx, [[x0, top], [x1, top], [x1 + 3, (top + bot) / 2], [x1, bot], [x0, bot], [x0 + 2, (top + bot) / 2]], true, x0 + 40, 0.8, INK, 0.4);
+  }
+  ctx.beginPath(); ctx.arc(-2, -28, 5, 0, 7); ctx.lineWidth = 0.9; ctx.strokeStyle = `rgba(110,60,190,${0.6 + 0.4 * Math.sin(t * 4)})`; ctx.stroke();
+  ctx.beginPath(); for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * Math.PI * 4 / 5; ctx[i ? 'lineTo' : 'moveTo'](-2 + Math.cos(a) * 3.8, -28 + Math.sin(a) * 3.8); } ctx.closePath(); ctx.lineWidth = 0.6; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-2, -44); ctx.lineTo(-2, -50); ctx.strokeStyle = INK; ctx.lineWidth = 0.8; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-2, -50); ctx.lineTo(6, -48 + Math.sin(t * 5) * 0.7); ctx.lineTo(-2, -45.5); ctx.closePath(); ctx.fillStyle = 'rgba(40,80,170,0.7)'; ctx.fill(); ctx.stroke();
+  ctx.restore();
+  // ular laut
+  for (let i = 0; i < 3; i++) {
+    const hx = SERPENT.x - 34 + i * 13, hy = SERPENT.y + Math.sin(t * 2.5 - i) * 1;
+    ctx.beginPath(); ctx.arc(hx, hy, 5.5, Math.PI, 0); ctx.arc(hx, hy, 2.8, 0, Math.PI, true); ctx.closePath(); ctx.fillStyle = 'rgba(60,140,120,0.5)'; ctx.fill(); ctx.lineWidth = 0.8; ctx.strokeStyle = INK; ctx.stroke();
+    for (let k = 0; k < 4; k++) { const a = Math.PI + 0.4 + k * 0.7; ctx.beginPath(); ctx.arc(hx + Math.cos(a) * 4.2, hy + Math.sin(a) * 4.2, 1, a, a + Math.PI); ctx.lineWidth = 0.35; ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(hx - 9, hy); ctx.quadraticCurveTo(hx - 7, hy - 1.5, hx - 5, hy); ctx.moveTo(hx + 5, hy); ctx.quadraticCurveTo(hx + 7, hy - 1.5, hx + 9, hy); ctx.lineWidth = 0.5; ctx.stroke();
+  }
+  const hx = SERPENT.x + 10, hy = SERPENT.y + Math.sin(t * 2.5 + 1) * 1.2;
+  ctx.beginPath(); ctx.moveTo(hx - 2, hy); ctx.quadraticCurveTo(hx + 6, hy - 9, hx, hy - 15); ctx.lineTo(hx - 9, hy - 18); ctx.quadraticCurveTo(hx - 11, hy - 15, hx - 4, hy - 13); ctx.quadraticCurveTo(hx, hy - 8, hx - 5, hy); ctx.closePath();
+  ctx.fillStyle = 'rgba(60,140,120,0.5)'; ctx.fill(); ctx.lineWidth = 0.8; ctx.stroke();
+  ctx.beginPath(); ctx.arc(hx - 4, hy - 16, 0.9, 0, 7); ctx.fillStyle = INK; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(hx, hy - 15); ctx.lineTo(hx + 5, hy - 20); ctx.lineTo(hx + 2, hy - 13); ctx.moveTo(hx + 1, hy - 11); ctx.lineTo(hx + 6, hy - 13); ctx.lineWidth = 0.6; ctx.stroke();
+  // peluru sihir (garis tinta ungu)
+  const s = shotState(t);
+  if (s.fly) {
+    ctx.beginPath(); for (let k = 0; k <= 10; k++) { const q = shotState(t - k * 0.035); if (q.fly) ctx[k ? 'lineTo' : 'moveTo'](q.x, q.y); }
+    ctx.setLineDash([1.5, 1.5]); ctx.lineWidth = 0.9; ctx.strokeStyle = 'rgba(110,60,190,0.8)'; ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(s.x, s.y, 1.8, 0, 7); ctx.fillStyle = 'rgba(110,60,190,0.9)'; ctx.fill();
+  } else {
+    ctx.globalAlpha = 1 - s.boom;
+    ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2, r = (i % 2 ? 4 : 9) * (0.5 + s.boom); ctx[i ? 'lineTo' : 'moveTo'](s.x + Math.cos(a) * r, s.y + Math.sin(a) * r * 0.7); } ctx.closePath();
+    ctx.fillStyle = 'rgba(200,90,40,0.5)'; ctx.fill(); ctx.lineWidth = 0.7; ctx.strokeStyle = INK; ctx.stroke(); ctx.globalAlpha = 1;
+  }
+  // mawar angin
+  const rx = 296, ry = 31;
+  ctx.beginPath(); ctx.arc(rx, ry, 13, 0, 7); ctx.lineWidth = 0.6; ctx.strokeStyle = INK; ctx.stroke(); ctx.beginPath(); ctx.arc(rx, ry, 11, 0, 7); ctx.lineWidth = 0.4; ctx.stroke();
+  for (let i = 0; i < 8; i++) {
+    const a = -Math.PI / 2 + i * Math.PI / 4, L = i % 2 ? 8 : 15, side = 2.4;
+    for (const sd of [-1, 1]) {
+      polyPath(ctx, [[rx, ry], [rx + Math.cos(a) * L, ry + Math.sin(a) * L], [rx + Math.cos(a + sd * 0.5) * side, ry + Math.sin(a + sd * 0.5) * side]]);
+      ctx.fillStyle = sd > 0 ? INK : 'rgba(234,215,171,0.95)'; ctx.fill(); ctx.lineWidth = 0.4; ctx.strokeStyle = INK; ctx.stroke();
+    }
+  }
+  ctx.font = 'italic 700 7px Georgia, serif'; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText('U', rx, ry - 16.5);
+  // label
+  ctx.font = 'italic 600 7.5px Georgia, "Times New Roman", serif';
+  for (const [txt, x, y] of [['Benteng Karang Merah', 246, 126], ['Pulau Milikmu', 66, 186], ['Ular Laut', 268, 186], ['Pulau Melayang', 62, 22]]) ctx.fillText(txt, x, y);
+  ctx.font = 'italic 600 11px Georgia, serif'; ctx.fillStyle = 'rgba(59,42,26,0.55)';
+  ctx.fillText('L a u t   U n g u', 168, 172);
+  ctx.lineWidth = 1.2; ctx.strokeStyle = INK; ctx.strokeRect(4, 4, SW - 8, SH - 8); ctx.lineWidth = 0.5; ctx.strokeRect(6.5, 6.5, SW - 13, SH - 13);
+  ctx.restore();
+}
+
+// ===========================================================================
+// 4. LOW-POLY 3D (mesin 3D kecil di kanvas 2D)
+// ===========================================================================
+function makeLowPoly() {
+  const to3 = (x, y) => [(x - SW / 2) / 16, (y - SH / 2) / 16 * 1.7];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+  const LIGHT = norm([-0.5, 0.35, 0.85]);
+  const I3 = ISLES.map(I => { const [cx, cy] = to3(I.x, I.y); return { I, cx, cy, rx: I.rx / 16, ry: I.ry / 16 * 1.7, top: I === BIG ? 1.7 : 0.9 }; });
+  const PROF = [[0, 1], [0.42, 0.72], [0.72, 0.32], [0.86, 0.2], [1, 0.03]];
+  function heightAt(x, y) {
+    let best = 0;
+    for (const J of I3) {
+      const dx = (x - J.cx) / J.rx, dy = (y - J.cy) / J.ry, k = Math.hypot(dx, dy) / isleR(J.I, Math.atan2(dy, dx));
+      if (k >= 1) continue;
+      for (let i = 1; i < PROF.length; i++) if (k <= PROF[i][0]) { const [k0, h0] = PROF[i - 1], [k1, h1] = PROF[i]; const u = (k - k0) / (k1 - k0); best = Math.max(best, (h0 + (h1 - h0) * u) * (i <= 2 ? J.top : J.top === 1.7 ? 1 : 0.8)); break; }
+    }
+    return best;
+  }
+  function kAt3(x, y) { let m = 9; for (const J of I3) { const dx = (x - J.cx) / J.rx, dy = (y - J.cy) / J.ry; m = Math.min(m, Math.hypot(dx, dy) / isleR(J.I, Math.atan2(dy, dx))); } return m; }
+  // ---- jaring statis
+  const ST = [];
+  const tri = (list, v, col, o = {}) => list.push({ v, col, em: o.em || 0, two: !!o.two, c: o.c, a: o.a == null ? 1 : o.a });
+  const quad = (list, a, b, c, d, col, o) => { tri(list, [a, b, c], col, o); tri(list, [a, c, d], col, o); };
+  for (const J of I3) {
+    const N = 26, rings = [[1.0, 0.03, '#f0d28a'], [0.86, 0.2 * (J.top === 1.7 ? 1 : 0.8), '#f4dc9a'], [0.72, 0.32 * (J.top === 1.7 ? 1 : 0.8), '#6cc24f'], [0.42, 0.72 * J.top, '#5cb246']];
+    const ringPts = rings.map(([k, z], ri) => Array.from({ length: N }, (_, i) => {
+      const a = i / N * Math.PI * 2, r = isleR(J.I, a) * k * (1 + (hash(i + ri * 31, J.top * 10) - 0.5) * 0.08);
+      return [J.cx + Math.cos(a) * J.rx * r, J.cy + Math.sin(a) * J.ry * r, z + (ri ? (hash(i, ri) - 0.5) * 0.12 : 0)];
+    }));
+    const center = [J.cx, J.cy, J.top]; const ctr = [J.cx, J.cy, 0];
+    for (let i = 0; i < N; i++) {
+      const j = (i + 1) % N;
+      for (let r = 0; r < rings.length - 1; r++) quad(ST, ringPts[r][i], ringPts[r][j], ringPts[r + 1][j], ringPts[r + 1][i], rings[r + 1][2] === '#6cc24f' && r === 1 ? '#7ccf55' : rings[r][2] === '#6cc24f' ? '#6cc24f' : rings[r][2], { c: ctr });
+      tri(ST, [ringPts[3][i], ringPts[3][j], center], '#58ad42', { c: ctr });
+    }
+  }
+  function prism(list, x, y, z0, z1, r, n, col, rot = 0) {
+    const ctr = [x, y, (z0 + z1) / 2];
+    for (let i = 0; i < n; i++) {
+      const a0 = rot + i / n * Math.PI * 2, a1 = rot + (i + 1) / n * Math.PI * 2;
+      const p = (a, z) => [x + Math.cos(a) * r, y + Math.sin(a) * r, z];
+      quad(list, p(a0, z0), p(a1, z0), p(a1, z1), p(a0, z1), col, { c: ctr });
+      tri(list, [p(a0, z1), p(a1, z1), [x, y, z1]], col, { c: [x, y, z0] });
+    }
+  }
+  function cone(list, x, y, z0, z1, r, n, col) {
+    for (let i = 0; i < n; i++) { const a0 = i / n * Math.PI * 2, a1 = (i + 1) / n * Math.PI * 2; tri(list, [[x + Math.cos(a0) * r, y + Math.sin(a0) * r, z0], [x + Math.cos(a1) * r, y + Math.sin(a1) * r, z0], [x, y, z1]], col, { c: [x, y, z0] }); }
+  }
+  function box(list, x0, y0, z0, x1, y1, z1, col) {
+    const c = [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2];
+    const v = (i, j, k) => [i ? x1 : x0, j ? y1 : y0, k ? z1 : z0];
+    for (const [a, b, cc, d] of [[[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]], [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]], [[0, 1, 0], [1, 1, 0], [1, 1, 1], [0, 1, 1]], [[0, 0, 0], [0, 1, 0], [0, 1, 1], [0, 0, 1]], [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]]])
+      quad(list, v(...a), v(...b), v(...cc), v(...d), col, { c });
+  }
+  // perairan dangkal: cincin datar di sekitar pulau (digambar tepat setelah air)
+  const SHALLOW = [];
+  for (const J of I3) {
+    const N = 40, ring = k => Array.from({ length: N }, (_, i) => { const a = i / N * Math.PI * 2, r = isleR(J.I, a) * k; return [J.cx + Math.cos(a) * J.rx * r, J.cy + Math.sin(a) * J.ry * r, 0]; });
+    const r0 = ring(0.98), r1 = ring(1.2), r2 = ring(1.45);
+    for (let i = 0; i < N; i++) { const j = (i + 1) % N; quad(SHALLOW, r1[i], r1[j], r2[j], r2[i], '#3fa9d2', { a: 0.75, two: true }); quad(SHALLOW, r0[i], r0[j], r1[j], r1[i], '#62d3d8', { a: 0.95, two: true }); }
+  }
+  // pohon kelapa
+  for (const [sx, sy, vv] of PALMS) {
+    const [x, y] = to3(sx, sy), z = heightAt(x, y) - 0.05, lean = vv ? -0.25 : 0.25;
+    let px = x, pz = z;
+    for (let s = 0; s < 3; s++) { const nx = x + lean * (s + 1) / 3 * 1.2, nz = z + (s + 1) * 0.42; box(ST, Math.min(px, nx) - 0.05, y - 0.05, pz, Math.max(px, nx) + 0.05, y + 0.05, nz, s % 2 ? '#8a5a34' : '#a7743f'); px = nx; pz = nz; }
+    for (let i = 0; i < 6; i++) {
+      const a = i / 6 * Math.PI * 2 + vv, ex = px + Math.cos(a) * 0.75, ey = y + Math.sin(a) * 0.75, mx = px + Math.cos(a) * 0.4, my = y + Math.sin(a) * 0.4, pa = a + Math.PI / 2;
+      tri(ST, [[px, y, pz + 0.05], [mx + Math.cos(pa) * 0.16, my + Math.sin(pa) * 0.16, pz + 0.1], [ex, ey, pz - 0.28]], i % 2 ? '#3f9c45' : '#4fb84f', { two: true });
+      tri(ST, [[px, y, pz + 0.05], [mx - Math.cos(pa) * 0.16, my - Math.sin(pa) * 0.16, pz + 0.1], [ex, ey, pz - 0.28]], i % 2 ? '#358a3c' : '#45a846', { two: true });
+    }
+  }
+  // benteng
+  { const [x, y] = to3(FORT.x, FORT.y), z = heightAt(x, y) - 0.1, s = 0.7;
+    box(ST, x - s, y - s, z, x + s, y - s + 0.18, z + 0.45, '#c9c4d8'); box(ST, x - s, y + s - 0.18, z, x + s, y + s, z + 0.45, '#c9c4d8');
+    box(ST, x - s, y - s, z, x - s + 0.18, y + s, z + 0.45, '#c9c4d8'); box(ST, x + s - 0.18, y - s, z, x + s, y + s, z + 0.45, '#c9c4d8');
+    for (const [cx, cy] of [[x - s, y - s], [x + s, y - s], [x - s, y + s], [x + s, y + s]]) { prism(ST, cx, cy, z, z + 0.7, 0.18, 6, '#d6d1e4'); cone(ST, cx, cy, z + 0.7, z + 1.05, 0.24, 6, '#e0574a'); }
+    prism(ST, x, y, z, z + 1.3, 0.3, 6, '#dcd7ea'); cone(ST, x, y, z + 1.3, z + 1.85, 0.4, 6, '#ef5a4a');
+    FORT.z3 = [x, y, z + 1.85]; }
+  // pulau melayang
+  { const [x, y] = to3(SKY.x, SKY.y + 20), zt = 4.4, N = 10;
+    const top = Array.from({ length: N }, (_, i) => { const a = i / N * Math.PI * 2; return [x + Math.cos(a) * 1.5, y + Math.sin(a) * 1.3, zt]; });
+    for (let i = 0; i < N; i++) { const j = (i + 1) % N; tri(ST, [top[i], top[j], [x, y, zt + 0.1]], '#6cc24f', { c: [x, y, 0] }); tri(ST, [top[j], top[i], [x + 0.2, y, zt - 2.2]], i % 2 ? '#7a6a96' : '#6a5a88', { c: [x, y, zt - 0.8] }); }
+    box(ST, x - 0.6, y - 0.15, zt, x - 0.4, y + 0.05, zt + 0.5, '#8a5a34'); prism(ST, x - 0.5, y - 0.05, zt + 0.45, zt + 0.9, 0.32, 5, '#4fb84f');
+    prism(ST, x + 0.5, y - 0.3, zt, zt + 0.7, 0.1, 5, '#e6e1f0');
+    // air terjun
+    const wx = x + 1.35, wy = y + 0.45;
+    quad(ST, [wx - 0.13, wy, zt], [wx + 0.13, wy, zt], [wx + 0.13, wy, 0.02], [wx - 0.13, wy, 0.02], '#cdefff', { two: true, em: 0.55, a: 0.85 });
+    SKY.water3 = [wx, wy]; }
+  // ---- jaring bergerak
+  function shipTris(t) {
+    const out = [], [sx, sy] = to3(SHIP.x, SHIP.y), [fx, fy] = to3(FORT.x, FORT.y), yaw = Math.atan2(fy - sy, fx - sx);
+    const bob = Math.sin(t * 2.2) * 0.06, roll = Math.sin(t * 1.6) * 0.06, cy = Math.cos(yaw), syw = Math.sin(yaw);
+    const T = ([lx, ly, lz]) => { const ry = ly * Math.cos(roll) - lz * Math.sin(roll), rz = ly * Math.sin(roll) + lz * Math.cos(roll); return [sx + lx * cy - ry * syw, sy + lx * syw + ry * cy, rz + bob]; };
+    const secs = [[-1.4, 0.5, 0.75], [-0.8, 0.62, 0.55], [0, 0.66, 0.5], [0.8, 0.55, 0.52], [1.5, 0.12, 0.62]];
+    const ring = secs.map(([x, w, zd]) => [[x, -w, zd], [x, -w * 0.9, 0.12], [x, 0, -0.18], [x, w * 0.9, 0.12], [x, w, zd]].map(T));
+    const ctr = T([0, 0, 0.2]);
+    for (let s = 0; s < ring.length - 1; s++) for (let k = 0; k < 4; k++) quad(out, ring[s][k], ring[s][k + 1], ring[s + 1][k + 1], ring[s + 1][k], k === 0 || k === 3 ? '#9a5c34' : '#7a4426', { c: ctr });
+    for (let s = 0; s < ring.length - 1; s++) quad(out, ring[s][0], ring[s + 1][0], ring[s + 1][4], ring[s][4], '#c98d55', { c: T([0, 0, -2]) });
+    quad(out, ring[0][0], ring[0][1], ring[0][3], ring[0][4], '#8a4f2c', { c: ctr }); tri(out, [ring[0][1], ring[0][2], ring[0][3]], '#8a4f2c', { c: ctr });
+    // tiang & layar
+    for (const [mx, h, sw] of [[-0.1, 3.1, 0.95], [0.85, 2.4, 0.7]]) {
+      const b0 = T([mx, 0, 0.5]), b1 = T([mx, 0, h]);
+      for (const [dx, dy] of [[-0.05, -0.05], [0.05, 0.05]]) quad(out, [b0[0] + dx, b0[1] + dy, b0[2]], [b0[0] - dx, b0[1] - dy, b0[2]], [b1[0] - dx, b1[1] - dy, b1[2]], [b1[0] + dx, b1[1] + dy, b1[2]], '#6b4329', { two: true });
+      const rows = 4, cols = 4, z0 = 1.0 + (h - 3.1) * 0.6, z1 = h - 0.25;
+      for (let r = 0; r < rows; r++) for (let cc = 0; cc < cols; cc++) {
+        const P2 = (ri, ci) => { const v = ri / rows, u = ci / cols * 2 - 1; return T([mx + 0.28 * Math.sin(v * Math.PI) * (1 - u * u * 0.6) + 0.05, u * sw, z1 - (z1 - z0) * v]); };
+        const rune = mx < 0 && (r === 1 || r === 2) && (cc === 1 || cc === 2);
+        quad(out, P2(r, cc), P2(r, cc + 1), P2(r + 1, cc + 1), P2(r + 1, cc), rune ? '#8ff6ff' : '#f6efe0', { two: true, em: rune ? 0.6 + 0.3 * Math.sin(t * 4) : 0.12 });
+      }
+    }
+    const fp = T([-0.1, 0, 3.1]), fw = Math.sin(t * 6) * 0.08;
+    quad(out, fp, [fp[0], fp[1], fp[2] + 0.28], [fp[0] - 0.55 * cy, fp[1] - 0.55 * syw + fw, fp[2] + 0.26], [fp[0] - 0.55 * cy, fp[1] - 0.55 * syw + fw, fp[2] - 0.02], '#3a6fe0', { two: true });
+    return out;
+  }
+  function flagTris(t, at, col) {
+    const [x, y, z] = at, w = Math.sin(t * 6) * 0.08, out = [];
+    quad(out, [x - 0.02, y, z], [x + 0.02, y, z], [x + 0.02, y, z + 0.7], [x - 0.02, y, z + 0.7], '#6b4329', { two: true });
+    quad(out, [x, y, z + 0.4], [x + 0.55, y + w, z + 0.42], [x + 0.55, y + w, z + 0.7], [x, y, z + 0.7], col, { two: true });
+    return out;
+  }
+  function serpentTris(t) {
+    const out = [], [x, y] = to3(SERPENT.x, SERPENT.y - 6);
+    for (let i = 0; i < 3; i++) {
+      const hx = x - 2.1 + i * 0.85, R0 = 0.36, rr = 0.14, n = 7, hz = Math.sin(t * 2.5 - i) * 0.06;
+      for (let s = 0; s < n; s++) {
+        const a0 = Math.PI * s / n, a1 = Math.PI * (s + 1) / n;
+        const C = a => [hx + Math.cos(a) * R0, y, Math.sin(a) * R0 + hz - 0.05];
+        const c0 = C(a0), c1 = C(a1);
+        for (let k = 0; k < 4; k++) {
+          const b0 = k / 4 * Math.PI * 2, b1 = (k + 1) / 4 * Math.PI * 2;
+          const off = (c, a, b) => [c[0] + Math.cos(a) * Math.cos(b) * rr, c[1] + Math.sin(b) * rr, c[2] + Math.sin(a) * Math.cos(b) * rr];
+          quad(out, off(c0, a0, b0), off(c0, a0, b1), off(c1, a1, b1), off(c1, a1, b0), k === 0 ? '#3fd0ae' : k === 2 ? '#c6f5d6' : '#2bb090', { c: [hx, y, 0] });
+        }
+      }
+      cone(out, hx, y, 0.32 + hz, 0.6 + hz, 0.08, 4, '#b48cff');
+    }
+    const hx = x + 0.7, hz = Math.sin(t * 2.5 + 1) * 0.08;
+    box(out, hx - 0.12, y - 0.12, -0.1, hx + 0.12, y + 0.12, 0.8 + hz, '#33bc9c');
+    box(out, hx - 0.45, y - 0.18, 0.75 + hz, hx + 0.15, y + 0.18, 1.05 + hz, '#3fd0ae');
+    box(out, hx - 0.42, y - 0.2, 0.9 + hz, hx - 0.3, y - 0.12, 0.98 + hz, '#ffe66b'); out[out.length - 1].em = out[out.length - 2].em = 1;
+    cone(out, hx + 0.05, y, 1.0 + hz, 1.35 + hz, 0.12, 4, '#b48cff');
+    return out;
+  }
+  function crystalTris(t) {
+    const out = [], [x, y] = to3(CRYSTAL.x, CRYSTAL.y), z = heightAt(x, y) + 0.7 + Math.sin(t * 2) * 0.12, r = 0.3, rot = t * 0.8;
+    const top = [x, y, z + 0.55], bot = [x, y, z - 0.45];
+    for (let i = 0; i < 4; i++) {
+      const a0 = rot + i * Math.PI / 2, a1 = a0 + Math.PI / 2, p0 = [x + Math.cos(a0) * r, y + Math.sin(a0) * r, z], p1 = [x + Math.cos(a1) * r, y + Math.sin(a1) * r, z];
+      tri(out, [p0, p1, top], i % 2 ? '#c9a3ff' : '#efe0ff', { em: 0.5, c: [x, y, z] }); tri(out, [p1, p0, bot], i % 2 ? '#8d5cf0' : '#b48cff', { em: 0.4, c: [x, y, z] });
+    }
+    return out;
+  }
+  function shotTris(t) {
+    const out = [], s = shotState(t), [x, y] = to3(s.x, s.y);
+    if (s.fly) {
+      const u = s.u, [x0, y0] = to3(SHOT_FROM.x, SHOT_FROM.y), [x1, y1] = [FORT.z3[0], FORT.z3[1]];
+      const X = x0 + (x1 - x0) * u, Y = y0 + (y1 - y0) * u, Z = 1 + (FORT.z3[2] - 1) * u + 2.6 * Math.sin(Math.PI * u), r = 0.18;
+      for (const [a, b, c] of [[[r, 0, 0], [0, r, 0], [0, 0, r]], [[0, r, 0], [-r, 0, 0], [0, 0, r]], [[-r, 0, 0], [0, -r, 0], [0, 0, r]], [[0, -r, 0], [r, 0, 0], [0, 0, r]], [[0, r, 0], [r, 0, 0], [0, 0, -r]], [[-r, 0, 0], [0, r, 0], [0, 0, -r]], [[0, -r, 0], [-r, 0, 0], [0, 0, -r]], [[r, 0, 0], [0, -r, 0], [0, 0, -r]]])
+        tri(out, [[X + a[0], Y + a[1], Z + a[2]], [X + b[0], Y + b[1], Z + b[2]], [X + c[0], Y + c[1], Z + c[2]]], '#bff8ff', { em: 1, two: true });
+      out.glow = [X, Y, Z];
+    } else { out.boom = [FORT.z3[0], FORT.z3[1], FORT.z3[2] - 0.6, s.boom]; }
+    return out;
+  }
+  const state = { az: -0.45, drag: null, idleUntil: 0 };
+  const WN = 24, WS = 46;
+  function render(ctx, w, h, t) {
+    if (!state.drag && t > state.idleUntil) state.az += (-0.45 + Math.sin(t * 0.15) * 0.5 - state.az) * 0.01;
+    const el = 0.62, dist = 21, tgt = [0.6, 0.3, 0.6];
+    const pos = [tgt[0] + dist * Math.cos(el) * Math.sin(state.az), tgt[1] + dist * Math.cos(el) * Math.cos(state.az), tgt[2] + dist * Math.sin(el)];
+    const f = norm(sub(tgt, pos)), r = norm(cross([0, 0, 1], f)), u = cross(f, r);
+    const F = Math.min(w * 0.92, h * 1.5);
+    const proj = p => { const d = sub(p, pos), cz = dot(d, f); return [w / 2 + dot(d, r) / cz * F, h * 0.5 - dot(d, u) / cz * F, cz]; };
+    const sky = ctx.createLinearGradient(0, 0, 0, h * 0.5); sky.addColorStop(0, '#7cc6f2'); sky.addColorStop(1, '#d8f1ff');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+    const fogC = [214, 238, 252];
+    const shade = (tr, cz) => {
+      const [a, b, c] = tr.v; let n = norm(cross(sub(b, a), sub(c, a)));
+      if (tr.c) { const m = [(a[0] + b[0] + c[0]) / 3 - tr.c[0], (a[1] + b[1] + c[1]) / 3 - tr.c[1], (a[2] + b[2] + c[2]) / 3 - tr.c[2]]; if (dot(n, m) < 0) n = [-n[0], -n[1], -n[2]]; }
+      let l = dot(n, LIGHT); if (tr.two) l = Math.abs(l);
+      const k = 0.52 + 0.48 * Math.max(0, l) + tr.em * 0.5, base = hexRgb(tr.col), fog = clamp((cz - 14) / 26, 0, 0.75);
+      return `rgba(${base.map((cc, i) => Math.round(Math.min(255, cc * k) * (1 - fog) + fogC[i] * fog)).join(',')},${tr.a})`;
+    };
+    // air: grid besar yang bergelombang
+    const water = [], gz = (x, y) => 0.1 * Math.sin(x * 0.9 + t * 1.6) + 0.07 * Math.sin(y * 1.3 - t * 1.2 + x * 0.3);
+    const step = WS / WN, x0 = -WS / 2 + 0.6, y0 = -WS / 2 + 0.3;
+    for (let j = 0; j < WN; j++) for (let i = 0; i < WN; i++) {
+      const xa = x0 + i * step, ya = y0 + j * step, xb = xa + step, yb = ya + step;
+      const p = [[xa, ya, gz(xa, ya)], [xb, ya, gz(xb, ya)], [xb, yb, gz(xb, yb)], [xa, yb, gz(xa, yb)]];
+      const col = '#2a74b4';
+      water.push({ v: [p[0], p[1], p[2]], col, em: 0, a: 1 }, { v: [p[0], p[2], p[3]], col, em: 0, a: 1 });
+    }
+    const draw = list => {
+      const items = [];
+      for (const tr of list) { const q = tr.v.map(proj); if (q.some(p => p[2] < 0.5)) continue; items.push({ tr, q, d: (q[0][2] + q[1][2] + q[2][2]) / 3 }); }
+      items.sort((a, b) => b.d - a.d);
+      for (const it of items) {
+        const col = shade(it.tr, it.d); ctx.beginPath(); ctx.moveTo(it.q[0][0], it.q[0][1]); ctx.lineTo(it.q[1][0], it.q[1][1]); ctx.lineTo(it.q[2][0], it.q[2][1]); ctx.closePath();
+        ctx.fillStyle = col; ctx.fill(); if (it.tr.a === 1) { ctx.strokeStyle = col; ctx.lineWidth = 0.6; ctx.stroke(); }
+      }
+    };
+    draw(water);
+    draw(SHALLOW.map(tr => ({ ...tr, v: tr.v.map(([x, y]) => [x, y, 0.06]) })));
+    // buih pantai & jejak kapal (titik putih di atas air)
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    for (const J of I3) for (let i = 0; i < 40; i++) {
+      const a = i / 40 * Math.PI * 2 + t * 0.15, k = 1.06 + 0.04 * Math.sin(a * 7 + t * 2), rr = isleR(J.I, a) * k;
+      const q = proj([J.cx + Math.cos(a) * J.rx * rr, J.cy + Math.sin(a) * J.ry * rr, 0.05]); ctx.fillRect(q[0] - 1, q[1] - 0.6, 2.2, 1.2);
+    }
+    { const [sx, sy] = to3(SHIP.x, SHIP.y), [fx, fy] = to3(FORT.x, FORT.y), yaw = Math.atan2(fy - sy, fx - sx);
+      for (let i = 0; i < 26; i++) { const d = 1.4 + i * 0.22, spread = 0.25 + i * 0.07; if ((i + Math.floor(t * 10)) % 4 === 0) continue;
+        for (const s of [-1, 1]) { const q = proj([sx - Math.cos(yaw) * d - Math.sin(yaw) * spread * s, sy - Math.sin(yaw) * d + Math.cos(yaw) * spread * s, 0.06]); ctx.fillRect(q[0] - 1, q[1] - 0.6, 2, 1.2); } } }
+    const sh = shotTris(t);
+    const all = ST.concat(shipTris(t), serpentTris(t), crystalTris(t), flagTris(t, [to3(FLAG_MINE.x, FLAG_MINE.y)[0], to3(FLAG_MINE.x, FLAG_MINE.y)[1], heightAt(...to3(FLAG_MINE.x, FLAG_MINE.y))], '#3a6fe0'), flagTris(t, FORT.z3, '#e0414c'), sh);
+    draw(all);
+    // cahaya
+    const cg = to3(CRYSTAL.x, CRYSTAL.y), cq = proj([cg[0], cg[1], heightAt(cg[0], cg[1]) + 0.75]);
+    glow(ctx, cq[0], cq[1], F * 0.04, 'rgba(190,150,255,0.7)', 0.5 + 0.3 * Math.sin(t * 3));
+    if (sh.glow) { const q = proj(sh.glow); glow(ctx, q[0], q[1], F * 0.05, 'rgba(127,245,255,0.95)'); }
+    if (sh.boom) { const q = proj(sh.boom); glow(ctx, q[0], q[1], F * (0.04 + sh.boom[3] * 0.08), 'rgba(255,190,100,0.95)', 1 - sh.boom[3]); }
+    const wq = proj([SKY.water3[0], SKY.water3[1], 0.05]);
+    for (let i = 0; i < 6; i++) { const a = t * 2 + i; ctx.beginPath(); ctx.arc(wq[0] + Math.cos(a) * 6, wq[1] + Math.sin(a) * 2, 3, 0, 7); ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fill(); }
+  }
+  return { render, state };
+}
+
+// ===========================================================================
+// Jalankan
+// ===========================================================================
+const pixelRender = makePixel();
+const lowPoly = makeLowPoly();
+const pixBuf = mk(SW, SH);
+const views = [
+  { el: document.getElementById('c1'), pixel: true },
+  { el: document.getElementById('c2'), draw: drawCartoon },
+  { el: document.getElementById('c3'), draw: drawMap },
+  { el: document.getElementById('c4'), draw: lowPoly.render },
+];
+for (const v of views) { v.ctx = v.el.getContext('2d'); v.visible = true; }
+const io = new IntersectionObserver(es => es.forEach(e => { views.find(v => v.el === e.target).visible = e.isIntersecting; }));
+views.forEach(v => io.observe(v.el));
+const c4 = document.getElementById('c4');
+c4.addEventListener('pointerdown', e => { lowPoly.state.drag = { x: e.clientX, az: lowPoly.state.az }; c4.setPointerCapture(e.pointerId); });
+c4.addEventListener('pointermove', e => { const d = lowPoly.state.drag; if (d) lowPoly.state.az = d.az - (e.clientX - d.x) * 0.012; });
+const endDrag = () => { lowPoly.state.drag = null; lowPoly.state.idleUntil = T + 3; };
+c4.addEventListener('pointerup', endDrag); c4.addEventListener('pointercancel', endDrag);
+function sizeAll() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  for (const v of views) {
+    const r = v.el.getBoundingClientRect(); v.w = r.width; v.h = r.height; v.dpr = dpr;
+    if (v.pixel) { const k = Math.max(1, Math.round(r.width * dpr / SW)); v.el.width = SW * k; v.el.height = SH * k; }
+    else { v.el.width = Math.max(1, Math.round(r.width * dpr)); v.el.height = Math.max(1, Math.round(r.height * dpr)); }
+  }
+}
+new ResizeObserver(sizeAll).observe(document.querySelector('main'));
+sizeAll();
+let T = 0, last = performance.now();
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (!reduce) T += dt;
+  for (const v of views) {
+    if (!v.visible) continue;
+    const ctx = v.ctx;
+    if (v.pixel) {
+      pixelRender(pixBuf.g, T);
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false; ctx.drawImage(pixBuf.c, 0, 0, v.el.width, v.el.height);
+    } else { ctx.setTransform(v.dpr, 0, 0, v.dpr, 0, 0); v.draw(ctx, v.w, v.h, T); }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

@@ -50,6 +50,9 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
   5. Sketsa / Buku Cerita
   6. Neon / Cyber
 
+- `bajak-laut/gaya.html` — pratinjau gaya art untuk game berikutnya (bajak laut di dunia sihir):
+  Pixel Art, Kartun Cerah, Peta Harta Karun, dan Low-poly 3D, dengan adegan yang sama.
+
 ## Main di HP (pasang sebagai aplikasi)
 
 Link game: https://aghzt.github.io/Fun-web/
