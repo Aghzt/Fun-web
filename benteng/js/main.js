@@ -594,8 +594,10 @@ function pasangInput() {
     if (u) pilihU = G.unit.filter(v => v.sisi === 0 && v.jenis === u.jenis && (() => { const q = proyeksi([v.x, v.y, v.z]); return q && q[0] > 0 && q[0] < lebarCss && q[1] > 0 && q[1] < tinggiCss; })());
   });
   addEventListener('keydown', e => {
-    if (!G || e.target.tagName === 'INPUT') return;
+    if (e.target.tagName === 'INPUT') return;
     const k = e.key.toLowerCase();
+    if (k === 'l' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) { layarPenuh(); return; }
+    if (!G) return;
     tombolDitekan.add(k);
     if (k === 'escape') { if (mode !== 'normal') batalMode(); else if (pilihU.length || pilihB) { pilihU = []; pilihB = null; } else bukaMenu(); }
     if (k === ' ') { e.preventDefault(); setKecepatan(G.kecepatan ? 0 : (G.kecepatanTadi || 1)); }
@@ -1001,7 +1003,7 @@ const BANTUAN = () => `
   </ul>
   ${SENTUH ? `<ul><li><b>Sentuh:</b> geser satu jari = geser kamera, dua jari = zoom/putar. Ketuk pasukan untuk memilih, lalu ketuk tanah/musuh untuk memberi perintah. Tombol ⬚ untuk memilih area, 🪖 semua pasukan.</li></ul>`
     : `<ul><li><b>Mouse:</b> klik pilih, seret kotak untuk banyak pasukan, klik kanan perintah (gerak/serang), seret kanan putar kamera, roda zoom, tombol tengah geser.</li>
-       <li><b>Keyboard:</b> WASD/panah geser, Q/E putar, Spasi jeda, F semua pasukan, K kapten, H istana, 1–7 sihir, Esc batal.</li></ul>`}`;
+       <li><b>Keyboard:</b> WASD/panah geser, Q/E putar, Spasi jeda, F semua pasukan, K kapten, H istana, L layar penuh, 1–7 sihir, Esc batal.</li></ul>`}`;
 
 function levelTerbuka(i) { return i === 0 || SIMPAN.menang.includes(KAMPANYE[i - 1].istana); }
 function tampilkanMulai() {
@@ -1040,6 +1042,8 @@ function tampilkanAkhir() {
 
 function pasangUI() {
   for (const b of $('kecepatan').children) b.onclick = () => { Suara.klik(); setKecepatan(+b.dataset.k); };
+  $('tLayar').onclick = layarPenuh; $('tLayarMulai').onclick = layarPenuh; $('tLayarMenu').onclick = layarPenuh;
+  ikonLayar();
   $('tMenu').onclick = () => { Suara.klik(); bukaMenu(); };
   $('tLanjut').onclick = () => { $('layarMenu').hidden = true; setKecepatan(G.kecepatanTadi || 1); };
   $('tUlang').onclick = () => mulaiLevel(G.levelIdx);
@@ -1064,6 +1068,46 @@ function pasangUI() {
   $('tSuara').textContent = 'Suara: ' + (SET.suara ? 'Nyala' : 'Mati');
   $('tSuara').onclick = () => { SET.suara = !SET.suara; $('tSuara').textContent = 'Suara: ' + (SET.suara ? 'Nyala' : 'Mati'); simpanSet(); };
 }
+
+// ---------------------------------------------------------------------------
+// Layar penuh
+// ---------------------------------------------------------------------------
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+const fsBisa = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+const terpasang = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone === true;
+const IKON_MASUK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+const IKON_KELUAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+// pesan singkat yang tetap muncul walau belum ada permainan
+let kabarT = 0;
+function kabar(teks, ms = 4500) {
+  let d = $('kabar');
+  if (!d) { d = document.createElement('div'); d.id = 'kabar'; d.setAttribute('role', 'status'); document.body.appendChild(d); }
+  d.textContent = teks; d.hidden = false;
+  clearTimeout(kabarT); kabarT = setTimeout(() => { d.hidden = true; }, ms);
+}
+function layarPenuh() {
+  Suara.klik();
+  if (!fsBisa) {
+    kabar(/iPhone|iPad|iPod/.test(navigator.userAgent) ? 'Di iPhone: ketuk Bagikan lalu "Tambahkan ke Layar Utama", buka dari ikonnya supaya layar penuh.' : 'Browser ini belum mendukung layar penuh.', 7000);
+    return;
+  }
+  try {
+    if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else {
+      const el = document.documentElement, r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: 'hide' });
+      if (r && r.catch) r.catch(() => kabar('Browser menolak layar penuh. Coba ketuk tombolnya sekali lagi.'));
+    }
+  } catch (e) { kabar('Layar penuh tidak didukung di browser ini.'); }
+}
+function ikonLayar() {
+  const pen = !!fsEl();
+  $('tLayar').innerHTML = pen ? IKON_KELUAR : IKON_MASUK;
+  $('tLayar').title = pen ? 'Keluar dari layar penuh (L)' : 'Layar penuh (L)';
+  for (const id of ['tLayarMulai', 'tLayarMenu']) $(id).innerHTML = (pen ? IKON_KELUAR : IKON_MASUK) + (pen ? 'Keluar layar penuh' : 'Layar penuh');
+  // sudah dipasang sebagai aplikasi atau browser tak mendukung: tombol di bar atas tidak perlu
+  $('tLayar').hidden = terpasang || !fsBisa;
+}
+for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => { ikonLayar(); tombolDitekan.clear(); });
 
 // pengait untuk tes otomatis
 window.__info = () => G && ({ waktu: +G.waktu.toFixed(1), fase: G.cahaya && G.cahaya.fase.id, unit: G.unit.length, bangunan: G.bangunan.length, res: Object.fromEntries(Object.entries(G.res).map(([k, v]) => [k, Math.round(v)])), warga: G.warga, semangat: Math.round(G.semangat), status: G.status, kualitas: +kualitas.toFixed(2), ms: +rataMs.toFixed(1), gelombang: G.musuh.gelombang, kam: { t: kamera.target.map(v => +v.toFixed(1)), d: +kamera.dist.toFixed(0) } });

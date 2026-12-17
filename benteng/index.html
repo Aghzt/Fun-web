@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#14121c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Benteng Arkana">
 <title>Benteng Arkana</title>
 <style>
   :root { --emas:#d9b45a; --ungu:#a07bff; --latar:rgba(16,15,24,.86); --garis:rgba(255,255,255,.12); --teks:#ece8f4; --redup:#a6a1b5; --bahaya:#ff6b5a; --baik:#7be38f; }
@@ -81,6 +85,9 @@
   .kartu { max-width:980px; width:100%; padding:22px; max-height:100%; overflow:auto; }
   .kartu h1 { margin:0 0 4px; font-size:30px; letter-spacing:.3px; }
   .kartu h1 span { color:var(--emas); }
+  .judul { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:4px; }
+  .judul h1 { margin:0; }
+  .judul button { padding:7px 12px; }
   .kartu h2 { margin:18px 0 8px; font-size:17px; }
   .sub { color:var(--redup); margin:0 0 14px; }
   .kamp { display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:10px; }
@@ -97,6 +104,11 @@
   .bantu { color:#cfcadb; font-size:13.5px; }
   .bantu ul { margin:6px 0; padding-left:18px; }
   .bantu b { color:#fff; }
+  #kabar { position:fixed; left:12px; right:12px; margin:0 auto; bottom:calc(max(14px, env(safe-area-inset-bottom)) + 8px); z-index:60; width:fit-content; max-width:460px; padding:10px 14px; border-radius:12px; background:#1e1a28; border:1px solid var(--emas); color:#f3ead2; text-align:center; box-shadow:0 8px 30px rgba(0,0,0,.5); animation:muncul .25s ease-out; pointer-events:none; }
+  #tLayar { display:inline-flex; align-items:center; justify-content:center; padding:5px 8px; }
+  #tLayar[hidden] { display:none; }
+  #tLayar svg, .tLayar svg { width:17px; height:17px; display:block; }
+  .tLayar { display:inline-flex; align-items:center; gap:6px; }
   #galat { position:fixed; left:10px; right:10px; bottom:10px; background:#3a1010; color:#ffd; padding:10px; border-radius:8px; z-index:50; white-space:pre-wrap; font:12px monospace; }
   #muat { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:30; background:#0d0b14; font-size:15px; color:var(--redup); }
   #muat[hidden] { display:none; }
@@ -152,6 +164,7 @@
   <div id="jam" title="Waktu"><span id="jamIkon">☀️</span><span id="jamTeks">Siang</span><i id="jamBar"></i></div>
   <div class="isi"></div>
   <div id="kecepatan"><button data-k="0" title="Jeda (Spasi)">⏸</button><button data-k="1" class="aktif">1×</button><button data-k="2">2×</button><button data-k="3">3×</button></div>
+  <button id="tLayar" title="Layar penuh (L)"></button>
   <button id="tMenu" title="Menu (Esc)">☰</button>
 </header>
 <canvas id="mini" title="Peta: ketuk untuk pindah kamera"></canvas>
@@ -169,7 +182,7 @@
 
 <div id="layarMulai" class="layar">
   <div class="kartu pnl">
-    <h1>Benteng <span>Arkana</span></h1>
+    <div class="judul"><h1>Benteng <span>Arkana</span></h1><button id="tLayarMulai" class="tLayar utama">Layar penuh</button></div>
     <p class="sub">Bangun benteng moderen penuh sihir, jaga warga dari siang sampai malam, lalu taklukkan 6 istana. Tiap kapten yang kalah menyerahkan sihir dan pasukan khasnya lewat Cermin Jiwa.</p>
     <div class="kamp" id="daftarLevel"></div>
     <h2>Cara main</h2>
@@ -189,6 +202,7 @@
     <div class="bantu" id="bantuanMenu"></div>
     <div class="tombol">
       <button class="utama" id="tLanjut">Lanjut</button>
+      <button id="tLayarMenu" class="tLayar">Layar penuh</button>
       <button id="tUlang">Ulangi istana ini</button>
       <button id="tKeluar">Peta kampanye</button>
     </div>
@@ -210,6 +224,6 @@
 <script src="js/aturan.js?v=2"></script>
 <script src="js/bangunan.js?v=2"></script>
 <script src="js/logika.js?v=2"></script>
-<script src="js/main.js?v=2"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>

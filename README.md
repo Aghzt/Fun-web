@@ -70,8 +70,10 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
   - Kampanye 6 istana. Tiap kapten yang kalah menyerahkan sihirnya lewat Cermin Jiwa, dan 3 pasukan khasnya bisa kamu latih.
     Kemajuan tersimpan di browser.
   - Kontrol PC: klik pilih, seret kotak, klik kanan perintah, roda zoom, seret kanan putar, WASD/panah geser,
-    Q/E putar, Spasi jeda, F semua pasukan, K kapten, H istana, 1–7 sihir.
+    Q/E putar, Spasi jeda, F semua pasukan, K kapten, H istana, L layar penuh, 1–7 sihir.
     Di HP: geser satu jari, cubit/putar dua jari, ketuk pasukan lalu ketuk tujuan, tombol ⬚ untuk pilih area.
+  - Layar penuh: tombol ⛶ di bar atas, di layar awal, atau di menu jeda. Di iPhone (Safari belum mendukung
+    layar penuh untuk halaman web) pakai Bagikan → Tambahkan ke Layar Utama, lalu buka dari ikonnya.
   - File game: `index.html`, `js/waktu.js` (siang–malam), `js/peta.js` (peta, grid, A*), `js/aturan.js` (data bangunan,
     pasukan, sihir, kampanye), `js/bangunan.js` (model bangunan & tembok), `js/logika.js` (simulasi), `js/main.js`
     (gambar, kamera, kendali, HUD).
