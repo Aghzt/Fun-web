@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benteng Arkana — gaya art, istana, kapten & pasukan</title>
+<style>
+  :root { --bg:#121620; --ink:#ecf0f7; --muted:#9aa6ba; --card:#1b2130; --card2:#222a3b; --line:#2c3549; --accent:#d9b45a; --ungu:#a07bff; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
+  .lebar { max-width:1260px; margin:0 auto; padding:0 20px; }
+  header { padding:28px 0 6px; }
+  h1 { margin:0; font-size: clamp(24px, 3.4vw, 36px); letter-spacing:-.01em; }
+  h1 span { color:var(--accent); }
+  header p { margin:8px 0 0; color:var(--muted); max-width:780px; }
+  h2.bagian { margin:34px 0 6px; font-size: clamp(20px, 2.4vw, 26px); }
+  p.sub { margin:0 0 14px; color:var(--muted); max-width:820px; }
+  .petunjuk { display:flex; gap:10px; align-items:center; flex-wrap:wrap; color:var(--muted); font-size:14px; margin:10px 0 12px; }
+  .petunjuk b { color:var(--ink); }
+  button.kecil { background:var(--card2); color:var(--ink); border:1px solid var(--line); border-radius:999px; padding:6px 12px; font:inherit; font-size:13px; cursor:pointer; }
+  button.kecil:hover { border-color:#4a5672; }
+  .grid-gaya { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:18px; }
+  @media (max-width: 860px) { .grid-gaya { grid-template-columns: 1fr; } }
+  .kartu { background:var(--card); border-radius:18px; overflow:hidden; border:1px solid var(--line); box-shadow:0 10px 30px rgba(0,0,0,.25); display:flex; flex-direction:column; }
+  .kartu canvas.adegan { width:100%; aspect-ratio: 16 / 10; display:block; background:#1a2030; cursor:grab; touch-action: pan-y; }
+  .kartu canvas.adegan:active { cursor:grabbing; }
+  .isi { padding:14px 18px 18px; }
+  .judul { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .judul h3 { margin:0; font-size:19px; }
+  .badge { font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--accent); color:#2a1d00; }
+  .badge.u { background:var(--ungu); color:#160b33; }
+  .vibe { margin:4px 0 8px; color:var(--muted); font-size:14px; }
+  ul.pk { margin:0; padding-left:18px; font-size:14.5px; }
+  li.plus::marker { content:"+  "; color:#5fd38a; font-weight:700; }
+  li.minus::marker { content:"−  "; color:#ff7b7b; font-weight:700; }
+  .level { margin-top:10px; font-size:13px; color:var(--muted); display:flex; gap:16px; flex-wrap:wrap; }
+  .dots { letter-spacing:2px; color:var(--ink); }
+  .saran { margin:18px 0 0; background:linear-gradient(120deg, #2a2340, #1d2a3a); border:1px solid #3d3560; border-radius:16px; padding:14px 18px; }
+  .saran b { color:var(--accent); }
+  ul.konsep { margin:0; padding-left:20px; max-width:900px; }
+  ul.konsep li { margin:4px 0; }
+  .pilih-gaya { display:inline-flex; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:3px; gap:2px; flex-wrap:wrap; }
+  .pilih-gaya button { background:none; border:0; color:var(--muted); padding:6px 12px; border-radius:999px; font:inherit; font-size:13.5px; cursor:pointer; }
+  .pilih-gaya button[aria-pressed="true"] { background:var(--accent); color:#2a1d00; font-weight:700; }
+  .istana { background:var(--card); border:1px solid var(--line); border-radius:20px; margin:16px 0; overflow:hidden; }
+  .istana-kepala { display:flex; gap:14px; align-items:center; padding:14px 18px; border-bottom:1px solid var(--line); }
+  .istana-kepala svg { flex:none; width:46px; height:46px; }
+  .istana-kepala h3 { margin:0; font-size:20px; }
+  .istana-kepala p { margin:2px 0 0; color:var(--muted); font-size:14px; }
+  .istana-badan { display:grid; grid-template-columns: minmax(280px, 380px) 1fr; }
+  @media (max-width: 860px) { .istana-badan { grid-template-columns: 1fr; } }
+  .kapten { display:flex; flex-direction:column; gap:8px; padding:16px 18px; border-right:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.02), transparent); }
+  @media (max-width: 860px) { .kapten { border-right:0; border-bottom:1px solid var(--line); } }
+  .kapten-atas { display:flex; gap:14px; align-items:flex-start; }
+  canvas.potret { width:124px; height:124px; border-radius:14px; background:#252d3e; flex:none; display:block; }
+  canvas.potret.besar { width:160px; height:160px; }
+  .kapten h4 { margin:0; font-size:18px; }
+  .gelar { color:var(--muted); font-size:13.5px; }
+  .sifat { display:inline-block; margin-top:6px; font-size:12px; font-weight:700; padding:2px 9px; border-radius:999px; }
+  .kapten .baris { font-size:14px; }
+  .kapten .baris b { color:var(--ink); }
+  .kalimat { font-style:italic; color:#c9d1e0; font-size:14px; border-left:3px solid var(--accent); padding-left:10px; }
+  .pasukan-khas { padding:12px 14px; display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:12px; align-content:start; }
+  .unit { background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:10px; display:flex; gap:10px; align-items:flex-start; }
+  .unit h5 { margin:0; font-size:15px; }
+  .unit .peran { color:var(--muted); font-size:12.5px; }
+  .unit p { margin:4px 0 0; font-size:13px; color:#c4ccdb; }
+  .statistik { display:grid; grid-template-columns:auto 1fr; gap:1px 8px; font-size:11.5px; color:var(--muted); margin-top:6px; align-items:center; }
+  .bar { display:flex; gap:2px; }
+  .bar i { width:12px; height:6px; border-radius:2px; background:#3a4458; }
+  .bar i.on { background:var(--accent); }
+  .biaya { margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; font-size:11.5px; }
+  .biaya span { padding:1px 7px; border-radius:999px; background:#2f3850; }
+  .biaya .emas { color:#ffd77a; } .biaya .besi { color:#cfd6e2; } .biaya .mana { color:#c9a8ff; } .biaya .gratis { color:#9fe0b0; }
+  .kosong-khas { padding:16px 18px; color:var(--muted); font-size:14px; }
+  .kosong-khas b { color:var(--ink); }
+  .gedung { margin:18px 0 6px; font-size:17px; color:var(--accent); }
+  .grid-umum { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:12px; }
+  .kuatlemah { margin-top:4px; font-size:12px; color:var(--muted); }
+  .kuatlemah b { color:#9fe0b0; font-weight:600; } .kuatlemah i { color:#ff9b9b; font-style:normal; }
+  footer { margin:40px 0 50px; color:var(--muted); font-size:14px; }
+  footer a { color:var(--accent); }
+  #galat { position:fixed; left:12px; right:12px; bottom:12px; background:#3a1820; border:1px solid #7a3040; color:#ffd8de; padding:12px 14px; border-radius:12px; font-size:14px; z-index:10; }
+</style>
+</head>
+<body>
+<div class="lebar">
+<header>
+  <h1>Benteng <span>Arkana</span> — gaya art, istana & pasukan</h1>
+  <p>Konsep game membangun dan mempertahankan benteng, versi moderen + sihir. Keempat gambar di bawah adalah adegan 3D yang sama
+    (istanamu sedang diserang Istana Badai Neon), dilukis dengan 4 gaya berbeda. Semua digambar langsung pakai kode di browser.</p>
+</header>
+
+<h2 class="bagian">1. Pilih gaya art</h2>
+<div class="petunjuk"><span><b>Geser</b> gambar mana saja untuk memutar kamera (keempatnya ikut berputar). <b>Scroll / cubit</b> untuk zoom.</span>
+  <button class="kecil" id="ulangKamera" type="button">Kembalikan kamera</button></div>
+<div class="grid-gaya">
+  <section class="kartu">
+    <canvas class="adegan" id="g-realis" aria-label="Adegan istana bergaya diorama realis"></canvas>
+    <div class="isi">
+      <div class="judul"><h3>1. Diorama Realis</h3><span class="badge">Saran</span></div>
+      <p class="vibe">Seperti maket miniatur sungguhan: bayangan lembut, cahaya sore, tepi gambar sedikit kabur</p>
+      <ul class="pk">
+        <li class="plus">Paling “real”, cocok untuk ratusan pasukan kecil</li>
+        <li class="plus">Tembok, gedung, dan pasukan gampang dibaca dari atas</li>
+        <li class="minus">Paling berat untuk HP lama (kualitas otomatis turun)</li>
+      </ul>
+      <div class="level"><span>Beban HP: <span class="dots">●●●</span></span><span>Waktu bikin: <span class="dots">●●○</span></span></div>
+    </div>
+  </section>
+  <section class="kartu">
+    <canvas class="adegan" id="g-catair" aria-label="Adegan istana bergaya cat air"></canvas>
+    <div class="isi">
+      <div class="judul"><h3>2. Cat Air</h3><span class="badge u">Satu keluarga dengan Layar Sihir</span></div>
+      <p class="vibe">Lukisan cat air di kertas, seperti game bajak laut kemarin</p>
+      <ul class="pk">
+        <li class="plus">Paling artistik dan beda dari game lain</li>
+        <li class="plus">Kedua game terasa satu dunia</li>
+        <li class="minus">Pasukan kecil agak “luntur” saat ramai</li>
+      </ul>
+      <div class="level"><span>Beban HP: <span class="dots">●●○</span></span><span>Waktu bikin: <span class="dots">●○○</span></span></div>
+    </div>
+  </section>
+  <section class="kartu">
+    <canvas class="adegan" id="g-neon" aria-label="Adegan istana bergaya neon arkana malam hari"></canvas>
+    <div class="isi">
+      <div class="judul"><h3>3. Neon Arkana</h3></div>
+      <p class="vibe">Malam di kota sihir: rune, lampu, dan petir menyala terang</p>
+      <ul class="pk">
+        <li class="plus">Paling terasa “moderen + magic”</li>
+        <li class="plus">Efek sihir paling keren</li>
+        <li class="minus">Gelap, tanah dan detail kecil kurang terlihat</li>
+      </ul>
+      <div class="level"><span>Beban HP: <span class="dots">●●○</span></span><span>Waktu bikin: <span class="dots">●○○</span></span></div>
+    </div>
+  </section>
+  <section class="kartu">
+    <canvas class="adegan" id="g-piksel" aria-label="Adegan istana bergaya piksel 3D"></canvas>
+    <div class="isi">
+      <div class="judul"><h3>4. Piksel 3D</h3></div>
+      <p class="vibe">Dunia 3D yang digambar seperti pixel art, nyambung dengan Pulau Langit</p>
+      <ul class="pk">
+        <li class="plus">Paling ringan di HP</li>
+        <li class="plus">Garis tepi tegas, pasukan tetap jelas</li>
+        <li class="minus">Detail halus (wajah, rune kecil) hilang</li>
+      </ul>
+      <div class="level"><span>Beban HP: <span class="dots">●○○</span></span><span>Waktu bikin: <span class="dots">●○○</span></span></div>
+    </div>
+  </section>
+</div>
+<div class="saran"><b>Saranku:</b> Diorama Realis untuk siang, lalu otomatis berubah jadi Neon Arkana saat malam (ada siklus siang–malam).
+  Keduanya dari mesin yang sama, jadi tidak dobel kerja. Tapi kamu bebas pilih satu atau campur yang lain.</div>
+
+<h2 class="bagian">2. Konsep singkat</h2>
+<ul class="konsep" id="konsep"></ul>
+
+<h2 class="bagian">3. Istana & kapten</h2>
+<p class="sub">Ada 6 istana lawan. Tiap istana punya kapten dengan gaya main sendiri, satu sihir andalan, dan 3 pasukan khas. Potretnya juga model 3D dari game.</p>
+<div class="petunjuk"><span>Gaya potret:</span><div class="pilih-gaya" id="pilihPotret" role="group" aria-label="Gaya potret pasukan"></div></div>
+<div id="daftarIstana"></div>
+
+<h2 class="bagian">4. Pasukan umum</h2>
+<p class="sub">Bisa direkrut semua istana, termasuk kamu. Totalnya 18 pasukan umum + 18 pasukan khas + 7 kapten.</p>
+<div id="daftarUmum"></div>
+
+<footer>
+  Ini baru pratinjau gaya dan rancangan pasukan, belum bisa dimainkan. Setelah kamu pilih gayanya, aku lanjut bikin game-nya.
+  <br><a href="../">← Pulau Langit</a> · <a href="../bajak-laut/">Layar Sihir (game bajak laut)</a>
+</footer>
+</div>
+<div id="galat" hidden></div>
+
+<script src="js/inti.js?v=1"></script>
+<script src="js/data.js?v=1"></script>
+<script src="js/model.js?v=1"></script>
+<script src="js/shader.js?v=1"></script>
+<script src="js/adegan.js?v=1"></script>
+<script src="js/render.js?v=1"></script>
+<script src="js/halaman.js?v=1"></script>
+</body>
+</html>

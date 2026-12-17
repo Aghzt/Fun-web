@@ -60,6 +60,15 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
     Di HP: joystick kiri untuk arah, tombol ▲▼ untuk layar, seret layar untuk putar kamera, cubit untuk zoom.
   - File: `js/inti.js` (matematika, noise, jaring), `js/shader.js` (GLSL), `js/dunia.js` (pulau & isi),
     `js/kapal.js` (kapal & fisika), `js/main.js` (kamera, gambar, HUD).
+- `benteng/gaya.html` — **Benteng Arkana**, konsep game membangun & mempertahankan benteng versi moderen + sihir
+  (https://aghzt.github.io/Fun-web/benteng/gaya.html).
+  - Satu adegan 3D yang sama (istanamu diserang Istana Badai Neon) dilukis dengan 4 gaya: Diorama Realis,
+    Cat Air, Neon Arkana (malam), dan Piksel 3D. Keempatnya ikut berputar saat kamera digeser.
+  - 7 istana dengan kapten masing-masing (sifat, gaya main, sihir khas, pasif), 18 pasukan khas (3 per istana),
+    dan 18 pasukan umum dari Barak, Akademi Sihir, dan Bengkel Kepung. Semua punya potret 3D.
+  - Mesin WebGL2 sendiri (deferred: G-buffer, bayangan, 16 lampu, lalu efek tiap gaya).
+  - File: `js/data.js` (istana, kapten, pasukan), `js/model.js` (model 3D), `js/adegan.js` (peta & animasi),
+    `js/shader.js` + `js/render.js` (gaya gambar), `js/halaman.js` (isi halaman, kamera, potret).
 
 ## Main di HP (pasang sebagai aplikasi)
 
