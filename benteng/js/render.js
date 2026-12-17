@@ -19,7 +19,7 @@ function buatRenderer() {
   const P = {
     geo: buatProgram(gl, VS_GEO, FS_GEO), air: buatProgram(gl, VS_AIR, FS_AIR), bayang: buatProgram(gl, VS_BAYANG, FS_BAYANG),
     cahaya: buatProgram(gl, VS_LAYAR, FS_CAHAYA),
-    realis: buatProgram(gl, VS_LAYAR, FS_REALIS), catair: buatProgram(gl, VS_LAYAR, FS_CATAIR), neon: buatProgram(gl, VS_LAYAR, FS_NEON), piksel: buatProgram(gl, VS_LAYAR, FS_PIKSEL),
+    realis: buatProgram(gl, VS_LAYAR, FS_REALIS), hari: buatProgram(gl, VS_LAYAR, FS_HARI), catair: buatProgram(gl, VS_LAYAR, FS_CATAIR), neon: buatProgram(gl, VS_LAYAR, FS_NEON), piksel: buatProgram(gl, VS_LAYAR, FS_PIKSEL),
   };
   const kosong = gl.createVertexArray();
 
@@ -69,7 +69,7 @@ function buatRenderer() {
     // 1. bayangan
     const pb = dunia.pusatBayang || [0, 0, 0], HB = dunia.HB || 150;
     const texel = HB * 2 / UB;
-    const mata = tambah(pb, kali(MATAHARI, HB * 2.2));
+    const mata = tambah(pb, kali(dunia.matahari || MATAHARI, HB * 2.2));
     let V = m4lihat(mata, pb);
     const pc = m4titik(V, pb); V[12] -= pc[0] - Math.round(pc[0] / texel) * texel; V[13] -= pc[1] - Math.round(pc[1] / texel) * texel;
     const luz = m4kali(m4orto(-HB, HB, -HB, HB, 1, HB * 4.4), V);
@@ -106,7 +106,7 @@ function buatRenderer() {
   }
 
   function lukis(T, gayaId, kam, luz, dunia, t, opsi = {}) {
-    const g = GAYA[gayaId];
+    const g = opsi.param || GAYA[gayaId], W3 = v => (typeof v === 'string' ? warna(v) : v);
     gl.disable(gl.DEPTH_TEST); gl.depthMask(false);
     gl.bindVertexArray(kosong);
     // pencahayaan
@@ -115,9 +115,9 @@ function buatRenderer() {
     const tx = (unit, tex, nama, p) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); set(p, nama, 'uniform1i', unit); };
     tx(0, T.g0, 'tG0', pC); tx(1, T.g1, 'tG1', pC); tx(2, T.z, 'tZ', pC); tx(3, bayang.tex, 'uShadow', pC);
     gl.uniformMatrix4fv(pC.u.uInvVP, false, kam.invVP); gl.uniformMatrix4fv(pC.u.uLuz, false, luz);
-    set(pC, 'uCam', 'uniform3fv', kam.mata); set(pC, 'uSun', 'uniform3fv', MATAHARI); set(pC, 'uSunC', 'uniform3fv', g.sunC);
+    set(pC, 'uCam', 'uniform3fv', kam.mata); set(pC, 'uSun', 'uniform3fv', dunia.matahari || MATAHARI); set(pC, 'uCakram', 'uniform3fv', g.cakram || [0, 0, 0]); set(pC, 'uHangat', 'uniform1f', g.hangat || 0); set(pC, 'uSunC', 'uniform3fv', g.sunC);
     set(pC, 'uAmbT', 'uniform3fv', g.ambT); set(pC, 'uAmbB', 'uniform3fv', g.ambB);
-    set(pC, 'uLangitAtas', 'uniform3fv', warna(g.atas)); set(pC, 'uLangitUfuk', 'uniform3fv', warna(g.ufuk)); set(pC, 'uFog', 'uniform3fv', warna(g.fog));
+    set(pC, 'uLangitAtas', 'uniform3fv', W3(g.atas)); set(pC, 'uLangitUfuk', 'uniform3fv', W3(g.ufuk)); set(pC, 'uFog', 'uniform3fv', W3(g.fog));
     set(pC, 'uFogJarak', 'uniform1f', g.fogJarak * (opsi.fogSkala || 1)); set(pC, 'uMalam', 'uniform1f', g.malam); set(pC, 'uT', 'uniform1f', t);
     set(pC, 'uEmisi', 'uniform1f', g.emisi); set(pC, 'uKontras', 'uniform1f', g.kontras); set(pC, 'uLampuKuat', 'uniform1f', g.lampu); set(pC, 'uAwan', 'uniform1f', g.awan);
     set(pC, 'uPakaiBayang', 'uniform1f', 1);
@@ -133,8 +133,8 @@ function buatRenderer() {
     tx(0, T.lit, 'tL', pp); tx(1, T.g1, 'tG1', pp); tx(2, T.z, 'tZ', pp);
     set(pp, 'uRes', 'uniform2f', T.w, T.h); set(pp, 'uNear', 'uniform1f', kam.near); set(pp, 'uFar', 'uniform1f', kam.far);
     set(pp, 'uSkala', 'uniform1f', opsi.skala || 1); set(pp, 'uT', 'uniform1f', t);
-    set(pp, 'uFokus', 'uniform1f', kam.dist); set(pp, 'uTilt', 'uniform1f', opsi.tilt ?? 1); set(pp, 'uAO', 'uniform1f', 1); set(pp, 'uProj', 'uniform1f', 1 / Math.tan(kam.fov / 2));
-    set(pp, 'uKuat', 'uniform1f', opsi.kuat ?? 1);
+    set(pp, 'uFokus', 'uniform1f', kam.dist); set(pp, 'uTilt', 'uniform1f', opsi.tilt ?? 1); set(pp, 'uProj', 'uniform1f', 1 / Math.tan(kam.fov / 2));
+    set(pp, 'uKuat', 'uniform1f', opsi.kuat ?? 1); set(pp, 'uMalam', 'uniform1f', g.malam || 0); set(pp, 'uHangat', 'uniform1f', g.hangat || 0); set(pp, 'uAO', 'uniform1f', opsi.ao ?? 1);
     set(pp, 'uBlok', 'uniform1f', opsi.blok || Math.max(2, Math.round(T.h / 190)));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }

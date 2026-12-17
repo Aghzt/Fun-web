@@ -191,7 +191,8 @@ out vec4 o;
 uniform sampler2D tG0, tG1, tZ;
 uniform mat4 uInvVP, uLuz;
 uniform vec3 uCam, uSun, uSunC, uAmbT, uAmbB, uLangitAtas, uLangitUfuk, uFog;
-uniform float uFogJarak, uMalam, uT, uEmisi, uKontras, uLampuKuat, uAwan;
+uniform float uFogJarak, uMalam, uT, uEmisi, uKontras, uLampuKuat, uAwan, uHangat;
+uniform vec3 uCakram;
 uniform vec4 uLampuP[16]; uniform vec4 uLampuC[16]; uniform int uNLampu;
 uniform vec4 uLatar;
 ${GL_NOISE}
@@ -199,8 +200,10 @@ ${GL_BAYANG}
 vec3 langit(vec3 d){
   float y = d.y;
   vec3 col = mix(uLangitUfuk, uLangitAtas, smoothstep(-0.02, 0.6, y));
-  float ds = max(dot(d, uSun), 0.0);
+  vec3 sd = dot(uCakram, uCakram) > 0.5 ? uCakram : uSun;
+  float ds = max(dot(d, sd), 0.0);
   col += uSunC*pow(ds, 12.0)*0.16*(1.0 - uMalam*0.6);
+  col += vec3(1.0, 0.55, 0.3)*pow(ds, 3.0)*0.35*uHangat*(1.0 - smoothstep(0.0, 0.5, y));
   vec3 cakram = mix(vec3(1.0, 0.97, 0.88), vec3(0.86, 0.9, 1.0), uMalam);
   col = mix(col, cakram, smoothstep(0.9975, 0.999, ds));
   if (y > 0.0) {
@@ -228,7 +231,8 @@ void main(){
   if (z >= 0.99999) {
     if (uLatar.a > 0.0) { o = vec4(uLatar.rgb, 0.0); return; }
     vec3 s = mix(langit(rd), uFog, smoothstep(0.12, -0.02, rd.y));
-    o = vec4(s, smoothstep(0.996, 0.999, max(dot(rd, uSun), 0.0))*0.5);
+    vec3 sd = dot(uCakram, uCakram) > 0.5 ? uCakram : uSun;
+    o = vec4(s, smoothstep(0.996, 0.999, max(dot(rd, sd), 0.0))*0.5);
     return;
   }
   vec4 g0 = texture(tG0, vUV), g1 = texture(tG1, vUV);
@@ -448,5 +452,72 @@ void main(){
   c = floor(c*lv + bayer4(sel)*0.9)/lv;
   c *= 1.0 - min(lip, 1.0)*0.1;
   c = mix(c, c*0.22 + vec3(0.05, 0.035, 0.07), garis*0.9);
+  o = vec4(c, 1.0);
+}`;
+
+// 5. Hari (game): siang = diorama realis, malam = neon arkana, fajar & senja = hangat keemasan.
+//    Semua efek dicampur mulus lewat uMalam (0 siang, 1 malam) dan uHangat (cahaya fajar/senja).
+const FS_HARI = `#version 300 es
+precision highp float;
+${GL_POST}
+${GL_NOISE}
+uniform float uFokus, uTilt, uAO, uProj, uMalam, uHangat;
+void main(){
+  vec2 uv = vUV, px = 1.0/uRes, q = uv - 0.5;
+  float z0 = linZ(uv);
+  float ao = 0.0;
+  if (uAO > 0.0 && z0 < uFar*0.95) {
+    float rad = clamp(1.4*uProj/z0*uRes.y*0.5, 2.5*uSkala, 30.0*uSkala);
+    float acakA = h21(gl_FragCoord.xy)*6.2832, occ = 0.0;
+    for (int i = 0; i < 8; i++) {
+      float a = float(i)*2.39996 + acakA, r = (float(i) + 0.5)/8.0;
+      float dz = z0 - linZ(uv + vec2(cos(a), sin(a))*rad*r*px);
+      occ += smoothstep(0.04, 0.45, dz/max(1.0, z0*0.01))*(1.0 - smoothstep(1.6, 4.5, dz));
+    }
+    ao = occ/8.0;
+  }
+  float ab = dot(q, q)*0.012*uMalam;
+  vec3 c = vec3(texture(tL, uv + q*ab).r, texture(tL, uv).g, texture(tL, uv - q*ab).b);
+  float b = uTilt*smoothstep(0.3, 0.62, abs(uv.y - 0.5));
+  if (b > 0.02) {
+    vec3 s = c; float R = b*4.0*uSkala;
+    for (int i = 0; i < 8; i++) { float a = float(i)*2.39996, r = sqrt((float(i) + 0.5)/8.0); s += texture(tL, uv + vec2(cos(a), sin(a))*r*R*px).rgb; }
+    c = s/9.0;
+  }
+  c *= 1.0 - ao*0.6*uAO*(1.0 - 0.4*uMalam);
+  vec3 g = vec3(0.0);
+  for (int k = 0; k < 3; k++) {
+    float R = (k == 0 ? 5.0 : (k == 1 ? 12.0 : 26.0))*uSkala;
+    float wk = k == 2 ? 0.75*uMalam + 0.1*uHangat : 1.0;
+    for (int i = 0; i < 8; i++) {
+      float a = float(i)*0.7854 + float(k)*0.39;
+      vec4 t = texture(tL, uv + vec2(cos(a), sin(a))*R*px);
+      float br = max(t.a, smoothstep(0.6, 1.0, dot(t.rgb, vec3(0.333)))*0.6*uMalam);
+      g += t.rgb*br*wk;
+    }
+  }
+  c += g/24.0*mix(0.55, 1.7, uMalam)*(1.0 + uHangat*0.3);
+  float zr = linZ(uv + vec2(px.x, 0)*uSkala), zu = linZ(uv + vec2(0, px.y)*uSkala);
+  float e = smoothstep(0.03, 0.12, (abs(zr - z0) + abs(zu - z0))/z0)*(1.0 - smoothstep(250.0, 500.0, z0));
+  c += mix(vec3(0.25, 0.75, 1.0), vec3(0.85, 0.35, 1.0), uv.x)*e*0.24*uMalam;
+  // grading siang
+  vec3 cs = clamp(c, 0.0, 1.0);
+  float l = dot(cs, vec3(0.299, 0.587, 0.114));
+  cs = mix(vec3(l), cs, 1.12)*vec3(1.035, 1.0, 0.965);
+  cs = clamp(cs, 0.0, 1.0);
+  cs = mix(cs, cs*cs*(3.0 - 2.0*cs), 0.28);
+  // grading malam
+  vec3 cm = c;
+  float lm = dot(cm, vec3(0.299, 0.587, 0.114));
+  cm = mix(cm, cm*vec3(0.92, 0.95, 1.12), 0.6);
+  cm += vec3(0.025, 0.008, 0.06)*(1.0 - clamp(lm, 0.0, 1.0));
+  cm = mix(vec3(lm), cm, 1.22);
+  c = mix(cs, cm, uMalam);
+  // fajar & senja: cahaya keemasan, bayangan sedikit ungu
+  float lh = dot(c, vec3(0.299, 0.587, 0.114));
+  vec3 hangat = c*vec3(1.08, 0.96, 0.84) + vec3(0.03, 0.0, 0.04)*(1.0 - lh);
+  c = mix(c, hangat, uHangat*0.7);
+  c *= 1.0 - dot(q, q)*mix(0.45, 0.85, uMalam);
+  c += (h21(gl_FragCoord.xy + fract(uT*7.0)*100.0) - 0.5)*0.022*uMalam;
   o = vec4(c, 1.0);
 }`;

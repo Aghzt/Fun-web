@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#14121c">
+<title>Benteng Arkana</title>
+<style>
+  :root { --emas:#d9b45a; --ungu:#a07bff; --latar:rgba(16,15,24,.86); --garis:rgba(255,255,255,.12); --teks:#ece8f4; --redup:#a6a1b5; --bahaya:#ff6b5a; --baik:#7be38f; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#0d0b14; color:var(--teks); font:14px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; touch-action:none; user-select:none; -webkit-user-select:none; }
+  #wadah { position:fixed; inset:0; }
+  #wadah canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  #hud2d { pointer-events:none; }
+  button { font:inherit; color:inherit; background:rgba(255,255,255,.07); border:1px solid var(--garis); border-radius:9px; padding:6px 10px; cursor:pointer; }
+  button:hover { background:rgba(255,255,255,.13); }
+  button:disabled { opacity:.42; cursor:default; }
+  button.aktif { background:rgba(217,180,90,.25); border-color:var(--emas); }
+  .pnl { background:var(--latar); border:1px solid var(--garis); border-radius:14px; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+
+  /* bar atas */
+  #atas { position:fixed; left:8px; right:8px; top:max(8px, env(safe-area-inset-top)); display:flex; gap:6px; align-items:center; flex-wrap:wrap; pointer-events:none; }
+  #atas > * { pointer-events:auto; }
+  .sd { display:flex; align-items:center; gap:5px; padding:5px 9px; border-radius:10px; background:var(--latar); border:1px solid var(--garis); min-width:0; }
+  .sd b { font-variant-numeric:tabular-nums; }
+  .sd small { color:var(--redup); font-size:11px; font-variant-numeric:tabular-nums; }
+  .sd small.min { color:var(--bahaya); }
+  #jam { display:flex; align-items:center; gap:6px; padding:5px 10px; border-radius:10px; background:var(--latar); border:1px solid var(--garis); position:relative; overflow:hidden; }
+  #jamBar { position:absolute; left:0; bottom:0; height:3px; background:var(--emas); width:0; }
+  #kecepatan { display:flex; gap:3px; }
+  #kecepatan button { padding:5px 8px; }
+  .isi { flex:1; }
+
+  #mini { position:fixed; right:8px; top:calc(max(8px, env(safe-area-inset-top)) + 46px); width:150px; height:150px; border-radius:12px; border:1px solid var(--garis); background:#111; cursor:pointer; }
+  #pesan { position:fixed; left:50%; transform:translateX(-50%); top:calc(max(8px, env(safe-area-inset-top)) + 50px); display:flex; flex-direction:column; gap:5px; align-items:center; pointer-events:none; width:min(560px, 70vw); }
+  .ps { padding:7px 12px; border-radius:10px; background:var(--latar); border:1px solid var(--garis); text-align:center; animation:muncul .25s ease-out; }
+  .ps.bahaya { border-color:var(--bahaya); color:#ffd3cc; }
+  .ps.baik { border-color:var(--baik); color:#d6ffdc; }
+  .ps.buruk { color:#ffcfa8; }
+  @keyframes muncul { from { opacity:0; transform:translateY(-6px); } }
+
+  /* panel bawah */
+  #panel { position:fixed; left:8px; bottom:max(8px, env(safe-area-inset-bottom)); width:min(560px, calc(100vw - 190px)); max-height:44vh; overflow:auto; padding:10px; }
+  #panel h3 { margin:0 0 4px; font-size:15px; display:flex; align-items:center; gap:8px; }
+  #panel .tutup { margin-left:auto; padding:3px 9px; }
+  .tab { display:flex; gap:4px; margin-bottom:8px; }
+  .tab button { flex:1; padding:6px 4px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(98px, 1fr)); gap:6px; }
+  .item { display:flex; flex-direction:column; align-items:center; gap:2px; padding:7px 4px 6px; text-align:center; position:relative; min-height:84px; }
+  .item .ik { font-size:22px; line-height:1.1; }
+  .item .nm { font-size:12px; line-height:1.15; }
+  .item .by { font-size:10.5px; color:var(--redup); line-height:1.2; }
+  .item .prog { position:absolute; left:0; bottom:0; height:3px; background:var(--emas); border-radius:0 0 9px 9px; }
+  .item .jml { position:absolute; right:5px; top:3px; font-size:11px; color:var(--emas); }
+  .tab .lipat { flex:0 0 38px; }
+  #panel.terlipat { width:auto; padding:6px; }
+  #panel.terlipat .tab { margin:0; }
+  .ket { color:var(--redup); font-size:12.5px; margin:2px 0 8px; }
+  .hp { height:6px; border-radius:4px; background:rgba(255,255,255,.12); overflow:hidden; margin:4px 0 8px; }
+  .hp i { display:block; height:100%; background:var(--baik); }
+  .baris { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:4px 0; }
+  .baris .lbl { color:var(--redup); font-size:12px; min-width:74px; }
+  .seg { display:flex; gap:3px; flex-wrap:wrap; }
+  .seg button { padding:4px 8px; font-size:12px; }
+  .chip { font-size:12px; padding:2px 7px; border-radius:7px; background:rgba(255,255,255,.08); }
+  .daftarUnit { display:flex; flex-wrap:wrap; gap:5px; margin:4px 0 8px; }
+
+  /* aksi kanan bawah */
+  #aksi { position:fixed; right:8px; bottom:max(8px, env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:8px; align-items:flex-end; }
+  #sihirBar { display:flex; gap:7px; flex-wrap:wrap; justify-content:flex-end; max-width:170px; }
+  .sh { width:52px; height:52px; border-radius:50%; font-size:22px; padding:0; position:relative; overflow:hidden; background:rgba(40,30,60,.85); border:1.5px solid rgba(160,123,255,.6); }
+  .sh .cd { position:absolute; left:0; right:0; bottom:0; background:rgba(0,0,0,.6); pointer-events:none; }
+  .sh .w { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; pointer-events:none; }
+  .sh.siap { box-shadow:0 0 10px rgba(160,123,255,.55); }
+  #cepat { display:flex; gap:6px; }
+  #cepat button { width:44px; height:44px; padding:0; font-size:19px; border-radius:12px; background:var(--latar); }
+
+  /* layar penuh */
+  .layar { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(8,7,14,.72); z-index:20; padding:16px; overflow:auto; }
+  .layar[hidden] { display:none; }
+  .kartu { max-width:980px; width:100%; padding:22px; max-height:100%; overflow:auto; }
+  .kartu h1 { margin:0 0 4px; font-size:30px; letter-spacing:.3px; }
+  .kartu h1 span { color:var(--emas); }
+  .kartu h2 { margin:18px 0 8px; font-size:17px; }
+  .sub { color:var(--redup); margin:0 0 14px; }
+  .kamp { display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:10px; }
+  .lv { display:flex; gap:12px; padding:12px; text-align:left; align-items:flex-start; }
+  .lv svg { width:52px; height:52px; flex:none; }
+  .lv .t { font-weight:650; font-size:15px; }
+  .lv .k { color:var(--redup); font-size:12.5px; }
+  .lv .st { font-size:12px; margin-top:4px; }
+  .lv.kunci { opacity:.5; }
+  .tombol { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+  .tombol button { padding:9px 16px; }
+  .utama { background:var(--emas); color:#1d1a12; border-color:var(--emas); font-weight:650; }
+  .utama:hover { background:#e7c46c; }
+  .bantu { color:#cfcadb; font-size:13.5px; }
+  .bantu ul { margin:6px 0; padding-left:18px; }
+  .bantu b { color:#fff; }
+  #galat { position:fixed; left:10px; right:10px; bottom:10px; background:#3a1010; color:#ffd; padding:10px; border-radius:8px; z-index:50; white-space:pre-wrap; font:12px monospace; }
+  #muat { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; z-index:30; background:#0d0b14; font-size:15px; color:var(--redup); }
+  #muat[hidden] { display:none; }
+  .serapan { display:flex; gap:10px; align-items:center; padding:10px; border-radius:12px; background:rgba(160,123,255,.12); border:1px solid rgba(160,123,255,.4); margin-top:10px; }
+  .serapan svg { width:64px; height:64px; flex:none; }
+  .hanyaSentuh { display:none; }
+  @media (pointer: coarse) { .hanyaSentuh { display:inline-flex; } }
+
+  @media (max-width: 720px) {
+    body { font-size:13px; }
+    .sd { padding:4px 6px; gap:3px; }
+    .sd small { display:none; }
+    #jam { padding:4px 7px; }
+    #kecepatan button { padding:4px 6px; }
+    #mini { width:108px; height:108px; top:calc(max(8px, env(safe-area-inset-top)) + 76px); }
+    #pesan { top:calc(max(8px, env(safe-area-inset-top)) + 80px); width:calc(100vw - 140px); left:8px; transform:none; align-items:flex-start; }
+    .ps { font-size:12px; padding:5px 9px; text-align:left; }
+    #panel { width:calc(100vw - 16px); max-height:34vh; bottom:calc(max(8px, env(safe-area-inset-bottom)) + 62px); padding:8px; }
+    .grid { grid-template-columns:repeat(auto-fill, minmax(78px, 1fr)); gap:5px; }
+    .item { min-height:72px; padding:5px 2px; }
+    .item .ik { font-size:19px; }
+    .item .nm { font-size:11px; }
+    .gridGeser { display:flex; overflow-x:auto; scroll-snap-type:x proximity; padding-bottom:4px; }
+    .gridGeser .item { flex:0 0 78px; scroll-snap-align:start; }
+    #aksi { flex-direction:row; align-items:center; left:8px; justify-content:space-between; }
+    #sihirBar { max-width:none; flex-wrap:nowrap; }
+    .sh { width:46px; height:46px; font-size:19px; }
+    #cepat button { width:42px; height:42px; }
+    .kartu { padding:14px; }
+    .kartu h1 { font-size:24px; }
+  }
+  @media (max-height: 480px) and (orientation: landscape) {
+    #panel { max-height:48vh; width:min(520px, calc(100vw - 250px)); bottom:max(8px, env(safe-area-inset-bottom)); }
+    .gridGeser { display:flex; overflow-x:auto; padding-bottom:4px; }
+    .gridGeser .item { flex:0 0 76px; min-height:66px; padding:4px 2px; }
+    .sd small { display:none; }
+    .tab button { padding:4px; }
+    #aksi { flex-direction:column; left:auto; align-items:flex-end; }
+    #mini { width:100px; height:100px; }
+  }
+</style>
+</head>
+<body>
+<div id="wadah"><canvas id="hud2d"></canvas></div>
+
+<header id="atas">
+  <div class="sd" title="Emas"><span>🪙</span><b id="rEmas">0</b><small id="lEmas"></small></div>
+  <div class="sd" title="Besi"><span>🔩</span><b id="rBesi">0</b><small id="lBesi"></small></div>
+  <div class="sd" title="Mana"><span>💠</span><b id="rMana">0</b><small id="lMana"></small></div>
+  <div class="sd" title="Pangan"><span>🌾</span><b id="rPangan">0</b><small id="lPangan"></small></div>
+  <div class="sd" title="Warga / tempat tinggal"><span>👥</span><b id="rWarga">0</b></div>
+  <div class="sd" title="Semangat warga" id="sdSemangat"><span id="iSemangat">🙂</span><b id="rSemangat">0</b></div>
+  <div id="jam" title="Waktu"><span id="jamIkon">☀️</span><span id="jamTeks">Siang</span><i id="jamBar"></i></div>
+  <div class="isi"></div>
+  <div id="kecepatan"><button data-k="0" title="Jeda (Spasi)">⏸</button><button data-k="1" class="aktif">1×</button><button data-k="2">2×</button><button data-k="3">3×</button></div>
+  <button id="tMenu" title="Menu (Esc)">☰</button>
+</header>
+<canvas id="mini" title="Peta: ketuk untuk pindah kamera"></canvas>
+<div id="pesan"></div>
+<section id="panel" class="pnl"></section>
+<div id="aksi">
+  <div id="sihirBar"></div>
+  <div id="cepat">
+    <button id="tKotak" class="hanyaSentuh" title="Pilih area (seret untuk memilih pasukan)">⬚</button>
+    <button id="tSemua" title="Pilih semua pasukan (F)">🪖</button>
+    <button id="tKapten" title="Pilih kapten (K)">🖤</button>
+    <button id="tRumah" title="Ke istanamu (H)">🏰</button>
+  </div>
+</div>
+
+<div id="layarMulai" class="layar">
+  <div class="kartu pnl">
+    <h1>Benteng <span>Arkana</span></h1>
+    <p class="sub">Bangun benteng moderen penuh sihir, jaga warga dari siang sampai malam, lalu taklukkan 6 istana. Tiap kapten yang kalah menyerahkan sihir dan pasukan khasnya lewat Cermin Jiwa.</p>
+    <div class="kamp" id="daftarLevel"></div>
+    <h2>Cara main</h2>
+    <div class="bantu" id="bantuan"></div>
+    <div class="tombol">
+      <button id="tKualitas">Kualitas: Otomatis</button>
+      <button id="tMiniatur">Efek miniatur: Nyala</button>
+      <button id="tSuara">Suara: Nyala</button>
+      <button onclick="location.href='gaya.html'">Lihat semua pasukan & kapten</button>
+    </div>
+  </div>
+</div>
+<div id="layarAkhir" class="layar" hidden><div class="kartu pnl" id="isiAkhir"></div></div>
+<div id="layarMenu" class="layar" hidden>
+  <div class="kartu pnl" style="max-width:560px">
+    <h1>Jeda</h1>
+    <div class="bantu" id="bantuanMenu"></div>
+    <div class="tombol">
+      <button class="utama" id="tLanjut">Lanjut</button>
+      <button id="tUlang">Ulangi istana ini</button>
+      <button id="tKeluar">Peta kampanye</button>
+    </div>
+  </div>
+</div>
+<div id="muat">Menyiapkan medan perang…</div>
+<div id="galat" hidden></div>
+
+<script>
+  window.addEventListener('error', e => { const g = document.getElementById('galat'); g.hidden = false; g.textContent += (e.message || e) + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno + '\n'; window.__galat = g.textContent; });
+</script>
+<script src="js/inti.js?v=2"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/model.js?v=2"></script>
+<script src="js/shader.js?v=2"></script>
+<script src="js/render.js?v=2"></script>
+<script src="js/waktu.js?v=2"></script>
+<script src="js/peta.js?v=2"></script>
+<script src="js/aturan.js?v=2"></script>
+<script src="js/bangunan.js?v=2"></script>
+<script src="js/logika.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
+</body>
+</html>

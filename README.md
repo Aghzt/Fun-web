@@ -60,7 +60,22 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
     Di HP: joystick kiri untuk arah, tombol ▲▼ untuk layar, seret layar untuk putar kamera, cubit untuk zoom.
   - File: `js/inti.js` (matematika, noise, jaring), `js/shader.js` (GLSL), `js/dunia.js` (pulau & isi),
     `js/kapal.js` (kapal & fisika), `js/main.js` (kamera, gambar, HUD).
-- `benteng/gaya.html` — **Benteng Arkana**, konsep game membangun & mempertahankan benteng versi moderen + sihir
+- `benteng/` — **Benteng Arkana**, game membangun & mempertahankan benteng versi moderen + sihir
+  (https://aghzt.github.io/Fun-web/benteng/).
+  - Siklus hari 6 menit: **fajar** dan **senja** dengan cahaya keemasan, **siang** bergaya Diorama Realis,
+    **malam** bergaya Neon Arkana (jendela & rune menyala, garis tepi neon).
+  - Ekonomi: rumah, ladang (hampir berhenti di malam hari), rumah kaca, tambang besi, sumur mana (lebih deras di malam hari),
+    turbin, pasar, taman, lampu rune. Pajak, jatah makan, dan semangat warga.
+  - Pertahanan: seret garis tembok, gerbang energi, menara rune, menara railgun, kubah perisai.
+  - Kampanye 6 istana. Tiap kapten yang kalah menyerahkan sihirnya lewat Cermin Jiwa, dan 3 pasukan khasnya bisa kamu latih.
+    Kemajuan tersimpan di browser.
+  - Kontrol PC: klik pilih, seret kotak, klik kanan perintah, roda zoom, seret kanan putar, WASD/panah geser,
+    Q/E putar, Spasi jeda, F semua pasukan, K kapten, H istana, 1–7 sihir.
+    Di HP: geser satu jari, cubit/putar dua jari, ketuk pasukan lalu ketuk tujuan, tombol ⬚ untuk pilih area.
+  - File game: `index.html`, `js/waktu.js` (siang–malam), `js/peta.js` (peta, grid, A*), `js/aturan.js` (data bangunan,
+    pasukan, sihir, kampanye), `js/bangunan.js` (model bangunan & tembok), `js/logika.js` (simulasi), `js/main.js`
+    (gambar, kamera, kendali, HUD).
+- `benteng/gaya.html` — pratinjau gaya art Benteng Arkana
   (https://aghzt.github.io/Fun-web/benteng/gaya.html).
   - Satu adegan 3D yang sama (istanamu diserang Istana Badai Neon) dilukis dengan 4 gaya: Diorama Realis,
     Cat Air, Neon Arkana (malam), dan Piksel 3D. Keempatnya ikut berputar saat kamera digeser.
