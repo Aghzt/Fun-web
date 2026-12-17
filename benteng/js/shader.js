@@ -58,6 +58,7 @@ float bayangan(vec4 lp4, float ndl, float biasTambah){
 // ---------------------------------------------------------------------------
 const VS_GEO = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor; layout(location=2) in vec3 aCol;
 layout(location=3) in vec2 aUV; layout(location=4) in float aMat;
 uniform mat4 uVP, uM;
@@ -74,6 +75,7 @@ void main(){
 
 const FS_GEO = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 in vec3 vW; in vec3 vN; in vec3 vC; in vec2 vUV; flat in int vMat;
 uniform vec3 uCam, uTint; uniform float uEmis, uT;
 uniform vec4 uHit;          // xyz titik hantam kubah, w umur (detik)
@@ -124,6 +126,7 @@ void main(){
 // ---------------------------------------------------------------------------
 const VS_AIR = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 layout(location=0) in vec2 aXZ;
 uniform mat4 uVP;
 out vec3 vW;
@@ -131,6 +134,7 @@ void main(){ vW = vec3(aXZ.x, 0.0, aXZ.y); gl_Position = uVP*vec4(vW, 1.0); }`;
 
 const FS_AIR = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 in vec3 vW;
 uniform sampler2D uPeta; uniform float uPetaUk, uT;
 layout(location=0) out vec4 o0; layout(location=1) out vec4 o1;
@@ -158,6 +162,7 @@ void main(){
 // ---------------------------------------------------------------------------
 const VS_BAYANG = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 layout(location=0) in vec3 aPos; layout(location=3) in vec2 aUV; layout(location=4) in float aMat;
 uniform mat4 uLuz, uM;
 ${GL_ANIM}
@@ -171,6 +176,7 @@ void main(){
 }`;
 const FS_BAYANG = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 void main(){}`;
 
 // ---------------------------------------------------------------------------
@@ -178,6 +184,7 @@ void main(){}`;
 // ---------------------------------------------------------------------------
 const VS_LAYAR = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 out vec2 vUV;
 void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); vUV = p; gl_Position = vec4(p*2.0 - 1.0, 0.0, 1.0); }`;
 
@@ -186,6 +193,7 @@ void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); vUV = p; gl
 // ---------------------------------------------------------------------------
 const FS_CAHAYA = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 in vec2 vUV;
 out vec4 o;
 uniform sampler2D tG0, tG1, tZ;
@@ -296,6 +304,7 @@ float linZ(vec2 uv){ float z = texture(tZ, uv).r*2.0 - 1.0; return 2.0*uNear*uFa
 // 1. Diorama realis: oklusi ambien, tilt-shift (seperti maket miniatur), bloom lembut, warna hangat
 const FS_REALIS = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 ${GL_POST}
 ${GL_NOISE}
 uniform float uFokus, uTilt, uAO, uProj;
@@ -341,6 +350,7 @@ void main(){
 // 2. Cat air: kertas, pigmen, tepi gelap, rembesan, goyangan tangan (sama keluarga dengan Layar Sihir)
 const FS_CATAIR = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 ${GL_POST}
 ${GL_NOISE}
 uniform float uKuat;
@@ -394,6 +404,7 @@ void main(){
 // 3. Neon arkana: malam, cahaya sihir mekar lebar, tepi siluet bercahaya, warna ungu-biru
 const FS_NEON = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 ${GL_POST}
 ${GL_NOISE}
 void main(){
@@ -426,6 +437,7 @@ void main(){
 // 4. Piksel 3D: dunia 3D dilukis sebagai pixel art (resolusi rendah, garis tepi, warna terbatas + dither)
 const FS_PIKSEL = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 ${GL_POST}
 uniform float uBlok;
 float bayer4(vec2 p){
@@ -459,6 +471,7 @@ void main(){
 //    Semua efek dicampur mulus lewat uMalam (0 siang, 1 malam) dan uHangat (cahaya fajar/senja).
 const FS_HARI = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 ${GL_POST}
 ${GL_NOISE}
 uniform float uFokus, uTilt, uAO, uProj, uMalam, uHangat;

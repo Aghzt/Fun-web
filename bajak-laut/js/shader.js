@@ -56,6 +56,7 @@ float bayangan(vec4 lp4, float ndl, float biasTambah){
 // ---------------------------------------------------------------------------
 const VS_ADEGAN = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor; layout(location=2) in vec3 aCol;
 layout(location=3) in vec2 aUV; layout(location=4) in float aMat;
 uniform mat4 uVP, uM, uLuz; uniform mat4 uV; uniform float uT;
@@ -83,6 +84,7 @@ void main(){
 
 const FS_ADEGAN = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 in vec3 vW; in vec3 vN; in vec3 vC; in vec2 vUV; flat in int vMat; in vec4 vL; in float vVZ;
 ${GL_UMUM}
 ${GL_BAYANG}
@@ -163,6 +165,7 @@ vec3 gerstner(vec2 xz, float t, float att, out vec3 nor){
 
 const VS_LAUT = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 layout(location=0) in vec2 aXZ;
 uniform mat4 uVP, uLuz, uV; uniform vec2 uPusat; uniform float uT;
 ${GL_OMBAK}
@@ -181,6 +184,7 @@ void main(){
 
 const FS_LAUT = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 in vec3 vW; in vec3 vN; in vec4 vL; in float vVZ; in float vTinggi; in vec2 vAsal;
 ${GL_UMUM}
 ${GL_BAYANG}
@@ -246,11 +250,13 @@ void main(){
 // ---------------------------------------------------------------------------
 const VS_LAYAR = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 out vec2 vUV;
 void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); vUV = p; gl_Position = vec4(p*2.0 - 1.0, 0.0, 1.0); }`;
 
 const FS_LANGIT = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 in vec2 vUV;
 uniform mat4 uInvVP; uniform vec3 uCam, uSun, uLangitAtas, uLangitUfuk, uFog; uniform float uT;
 layout(location = 0) out vec4 oC; layout(location = 1) out vec4 oD;
@@ -283,6 +289,7 @@ void main(){
 // ---------------------------------------------------------------------------
 const VS_BAYANG = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 layout(location=0) in vec3 aPos; layout(location=3) in vec2 aUV; layout(location=4) in float aMat;
 uniform mat4 uLuz, uM; uniform float uT;
 void main(){
@@ -293,6 +300,7 @@ void main(){
 }`;
 const FS_BAYANG = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 void main(){}`;
 
 // ---------------------------------------------------------------------------
@@ -300,6 +308,7 @@ void main(){}`;
 // ---------------------------------------------------------------------------
 const FS_CATAIR = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 in vec2 vUV;
 uniform sampler2D tC, tD;
 uniform vec2 uRes, uPx;       // ukuran keluaran (px), 1/ukuran adegan
