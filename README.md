@@ -41,6 +41,7 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
   `js/rpg.js` (pertarungan & cerita), `js/sprite-liar.js` (sprite pulau liar & penjaga), `js/jiwa.js` (Cermin Jiwa & AI penjaga),
   `js/warga.js` (warga, toko, misi sampingan), `js/main.js` (layar, input, gambar).
 - `fonts/` — huruf pixel Pixelify Sans (lisensi OFL, lihat `fonts/OFL-pixelify-sans.txt`).
+  Unbounded dan Atkinson Hyperlegible Next dipakai di `tubuh/` (juga OFL, lihat `fonts/OFL-*.txt`).
 
 - `style-preview.html` — perbandingan 6 gaya art dengan peta kota yang sama:
   1. Isometrik Cozy
@@ -77,6 +78,21 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
   - File game: `index.html`, `js/waktu.js` (siang–malam), `js/peta.js` (peta, grid, A*), `js/aturan.js` (data bangunan,
     pasukan, sihir, kampanye), `js/bangunan.js` (model bangunan & tembok), `js/logika.js` (simulasi), `js/main.js`
     (gambar, kamera, kendali, HUD).
+- `tubuh/` — **Perang di Dalam Tubuh**, game strategi memimpin sel imun
+  (https://aghzt.github.io/Fun-web/tubuh/).
+  - 8 preparat, tiap kuman menyerang sesuai mekanisme aslinya: *S. aureus* membungkus diri dengan fibrin, influenza membajak
+    epitel, pneumokokus berkapsul dan alveolus terisi cairan, TB hidup di dalam makrofag, dengue memakai antibodi lama (ADE),
+    malaria pecah serentak dari eritrosit, sepsis lewat LPS dan tekanan darah, kanker membuang MHC-I dan menekan sel T.
+  - Radang adalah pedang bermata dua: sedang mempercepat bantuan, terlalu tinggi jadi badai sitokin yang merusak jaringan sendiri.
+  - Imunitas adaptif (sel B, CD4, CD8) terbuka setelah sel dendritik membawa 2 contoh antigen ke kelenjar limfe.
+    Mengulang preparat yang sudah menang memakai sel memori, jadi langsung terbuka.
+  - Tiap level diwarnai seperti preparat asli: hematoksilin-eosin, imunofluoresensi, Gram, Ziehl–Neelsen, TEM, Giemsa.
+  - Ada ensiklopedia, peningkatan permanen (Sumsum tulang), mode virulensi tinggi, musik, dan layar penuh.
+  - Kontrol HP: ketuk kartu lalu ketuk jaringan (atau seret kartunya), ketuk jaringan kosong untuk sinyal kemokin, ketuk sel untuk
+    memilih, geser satu jari, cubit untuk zoom. PC: sama dengan mouse, 1–8 sel, Q–Y respons, Spasi jeda, X kecepatan, L layar penuh.
+  - File: `js/data.js` (sel, kuman, terapi), `js/level.js` (bentuk jaringan, gelombang, teks penyakit), `js/simulasi.js` (simulasi
+    tanpa DOM, bisa dites di Node), `js/gambar.js` (WebGL2), `js/suara.js` (musik & efek), `js/main.js` (kamera, kontrol, HUD, menu).
+  - Mekanismenya mengikuti imunologi asli, tapi waktu, ukuran, dan angkanya disederhanakan. Bukan pedoman medis.
 - `benteng/gaya.html` — pratinjau gaya art Benteng Arkana
   (https://aghzt.github.io/Fun-web/benteng/gaya.html).
   - Satu adegan 3D yang sama (istanamu diserang Istana Badai Neon) dilukis dengan 4 gaya: Diorama Realis,
