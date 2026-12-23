@@ -78,7 +78,7 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
   - File game: `index.html`, `js/waktu.js` (siang–malam), `js/peta.js` (peta, grid, A*), `js/aturan.js` (data bangunan,
     pasukan, sihir, kampanye), `js/bangunan.js` (model bangunan & tembok), `js/logika.js` (simulasi), `js/main.js`
     (gambar, kamera, kendali, HUD).
-- `tubuh/` — **Perang di Dalam Tubuh**, game strategi memimpin sel imun
+- `tubuh/` — **Imun War**, game strategi memimpin sel imun
   (https://aghzt.github.io/Fun-web/tubuh/).
   - 8 preparat, tiap kuman menyerang sesuai mekanisme aslinya: *S. aureus* membungkus diri dengan fibrin, influenza membajak
     epitel, pneumokokus berkapsul dan alveolus terisi cairan, TB hidup di dalam makrofag, dengue memakai antibodi lama (ADE),
@@ -90,6 +90,7 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
   - Ada ensiklopedia, peningkatan permanen (Sumsum tulang), mode virulensi tinggi, musik, dan layar penuh.
   - Kontrol HP: ketuk kartu lalu ketuk jaringan (atau seret kartunya), ketuk jaringan kosong untuk sinyal kemokin, ketuk sel untuk
     memilih, geser satu jari, cubit untuk zoom. PC: sama dengan mouse, 1–8 sel, Q–Y respons, Spasi jeda, X kecepatan, L layar penuh.
+  - Logo: `logo.svg` (maskot + tulisan), `maskot.svg` (maskot saja), `bagikan.jpg` (gambar pratinjau tautan).
   - File: `js/data.js` (sel, kuman, terapi), `js/level.js` (bentuk jaringan, gelombang, teks penyakit), `js/simulasi.js` (simulasi
     tanpa DOM, bisa dites di Node), `js/gambar.js` (WebGL2), `js/suara.js` (musik & efek), `js/main.js` (kamera, kontrol, HUD, menu).
   - Mekanismenya mengikuti imunologi asli, tapi waktu, ukuran, dan angkanya disederhanakan. Bukan pedoman medis.

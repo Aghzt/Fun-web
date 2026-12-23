@@ -3,13 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Perang di Dalam Tubuh</title>
+<title>Imun War</title>
 <meta name="description" content="Game strategi: pimpin sel imun melawan 8 penyakit, dari luka terinfeksi sampai kanker.">
+<meta property="og:title" content="Imun War">
+<meta property="og:description" content="Pimpin sel imun melawan 8 penyakit, dari luka terinfeksi sampai kanker.">
+<meta property="og:image" content="https://aghzt.github.io/Fun-web/tubuh/bagikan.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1c1838">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Dalam Tubuh">
+<meta name="apple-mobile-web-app-title" content="Imun War">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikon-192.png">
 <link rel="apple-touch-icon" href="ikon-192.png">
@@ -65,8 +69,8 @@
   /* ---------- layar ---------- */
   .layar { position:fixed; inset:0; display:flex; padding:calc(14px + var(--ka)) calc(18px + var(--kr)) calc(12px + var(--kb)) calc(18px + var(--kl)); overflow:auto; touch-action:pan-y; }
   #awal { flex-direction:column; gap:14px; background:linear-gradient(180deg,rgba(28,24,56,.86),rgba(28,24,56,.45) 45%,rgba(28,24,56,.82)); color:#fff; }
-  #awal header { display:flex; align-items:flex-end; gap:16px 28px; flex-wrap:wrap; } #awal .alat { align-self:flex-start; }
-  #awal h1 { font-size:clamp(25px,4.6vw,56px); font-weight:700; letter-spacing:-.045em; } #awal h1 span { display:block; font-weight:300; }
+  #awal header { display:flex; align-items:center; gap:16px 28px; flex-wrap:wrap; } #awal .alat { align-self:flex-start; }
+  #awal h1 { line-height:0; margin:-4px 0 -6px -6px; } #awal h1 img { height:clamp(84px,12.5vw,158px); width:auto; max-width:100%; display:block; }
   #awal header p { max-width:36ch; color:#dcd9f3; font-size:16px; }
   .alat { display:flex; gap:7px; flex-wrap:wrap; margin-left:auto; }
   .tmb { min-height:40px; padding:8px 15px; border-radius:9px; background:var(--kaca); color:var(--tinta); font-weight:650; display:inline-flex; align-items:center; gap:7px; } .tmb svg { width:17px; height:17px; flex:none; } .tmb:hover { background:#fff; } .tmb.ikon { width:40px; padding:0; justify-content:center; } .tmb.ikon.mati { opacity:.5; } .tmb.utama { background:var(--eosin); color:#fff; } .tmb.utama:hover { background:#b92259; } .tmb:disabled { opacity:.45; cursor:default; } .tmb.sepi { background:transparent; box-shadow:inset 0 0 0 1.5px currentColor; } #awal .tmb.sepi { color:#fff; }
@@ -93,13 +97,16 @@
   .naik { display:flex; flex-direction:column; gap:7px; } .naik > div { display:grid; grid-template-columns:1fr auto auto; gap:12px; align-items:center; background:#fff; border-radius:9px; padding:8px 12px; } .naik b { display:block; line-height:1.2; } .naik small { font-size:14px; color:#454168; } .ttk { display:flex; gap:4px; } .ttk i { width:12px; height:12px; border-radius:50%; box-shadow:inset 0 0 0 2px var(--hema); } .ttk i.isi { background:var(--hema); }
   .catat { font-size:13.5px; color:var(--redup); margin-top:12px; }
   #muat { position:fixed; inset:0; display:grid; place-items:center; background:var(--gelap); color:#fff; font:600 17px Unbounded,sans-serif; z-index:40; text-align:center; padding:20px; }
+  #muat img { display:block; margin:0 auto 14px; max-height:46vh; animation:lompat .55s ease-in-out infinite alternate; } @keyframes lompat { to { transform:translateY(-10px); } }
+  #petunjuk.guru { display:flex; align-items:center; gap:9px; text-align:left; } #petunjuk.guru img { width:44px; height:auto; flex:none; margin:-14px 0 -4px -4px; }
+  .menang { display:flex; align-items:center; gap:12px; } .menang img { width:74px; height:auto; flex:none; margin:-6px 0; }
   #kabar { position:fixed; left:12px; right:12px; bottom:calc(16px + var(--kb)); margin:0 auto; width:fit-content; max-width:470px; padding:10px 15px; border-radius:10px; background:var(--gelap); color:#fff; box-shadow:0 0 0 1.5px #ffb12e,0 8px 30px rgba(0,0,0,.5); text-align:center; z-index:60; pointer-events:none; }
 
   @media (max-width:980px) { #rak { grid-template-columns:repeat(4,minmax(236px,1fr)); overflow-x:auto; padding:4px 2px 8px; touch-action:pan-x pan-y; scrollbar-width:none; } }
   @media (max-height:430px) { /* HP miring, bar alamat masih tampak */
     #hud { padding-top:calc(4px + var(--ka)); padding-bottom:calc(4px + var(--kb)); } #atas > .kaca { height:32px; padding:0 7px; gap:6px; } #atas b { font-size:13px; } #atas small { font-size:10px; } .tb { width:36px; height:32px; } #ekg { width:54px; height:25px; } #radang .skala { width:92px; }
     .krt { width:56px; height:58px; padding-bottom:3px; } .krt img { width:39px; height:39px; margin-left:-19.5px; top:-1px; } .krt span { font-size:10.5px; } .krt em { font-size:10px; } .kem { width:57px; height:52px; } .kem span { font-size:9.6px; } .kem svg { width:22px; height:22px; } #berita { margin-top:4px; font-size:13.5px; padding:4px 11px; } #petunjuk { font-size:13.5px; padding:4px 11px; margin-bottom:4px; }
-    #awal { gap:8px; padding-top:calc(9px + var(--ka)); padding-bottom:calc(6px + var(--kb)); } #awal h1 { font-size:21px; } #awal h1 span { display:inline; } #awal header { align-items:center; gap:6px 16px; flex-wrap:nowrap; } .alat { flex-wrap:nowrap; } .tmb.ikon { width:36px; } #awal header p { display:none; } .tmb { min-height:36px; padding:6px 12px; font-size:14px; } #rak { gap:10px; grid-template-columns:repeat(4,250px); } .kotak { padding:13px 16px; } .kaki { margin:10px -16px -13px; padding:8px 16px 11px; } .dua { margin-top:9px; } .bintang { font-size:32px; }
+    #awal { gap:8px; padding-top:calc(9px + var(--ka)); padding-bottom:calc(6px + var(--kb)); } #awal h1 { margin:-3px 0 -3px -4px; } #awal h1 img { height:56px; } #awal header { align-items:center; gap:6px 16px; flex-wrap:nowrap; } .alat { flex-wrap:nowrap; } .tmb.ikon { width:36px; } #awal header p { display:none; } .tmb { min-height:36px; padding:6px 12px; font-size:14px; } #rak { gap:10px; grid-template-columns:repeat(4,250px); } .kotak { padding:13px 16px; } .kaki { margin:10px -16px -13px; padding:8px 16px 11px; } .dua { margin-top:9px; } .bintang { font-size:32px; }
   }
   @media (max-width:640px) { /* HP tegak */
     #atas { gap:5px; } #atas .regang { display:none; } #atas > .kaca { height:36px; padding:0 7px; } #radang .skala { width:84px; } #ekg { width:50px; } #tJeda { margin-left:auto; } #bawah { flex-direction:column-reverse; align-items:stretch; gap:6px; } #kartuSel { overflow-x:auto; scrollbar-width:none; touch-action:pan-x; padding:3px; margin:-3px; } #kartuSel .krt { flex:0 0 60px; touch-action:pan-x; } #kartuKem { align-self:flex-end; }
@@ -133,7 +140,7 @@
 
 <div id="awal" class="layar" hidden>
   <header>
-    <div><h1>Perang <span>di Dalam Tubuh</span></h1></div>
+    <h1><img src="logo.svg?v=1" alt="Imun War"></h1>
     <p>Delapan preparat, delapan penyakit. Kamu memimpin sel imun, dan tiap kuman menyerang dengan caranya sendiri.</p>
     <div class="alat">
       <button class="tmb utama" id="tLayarAwal"></button>
@@ -146,13 +153,13 @@
   <div id="rak"></div>
 </div>
 <div id="dialog" class="layar gelapkan" hidden><div class="kotak" id="isiDialog"></div></div>
-<div id="muat">Menyiapkan preparat…</div>
+<div id="muat"><div><img src="maskot.svg?v=1" alt="" width="150">Menyiapkan preparat…</div></div>
 
 <script src="js/data.js?v=1"></script>
 <script src="js/level.js?v=1"></script>
 <script src="js/simulasi.js?v=1"></script>
 <script src="js/gambar.js?v=1"></script>
 <script src="js/suara.js?v=1"></script>
-<script src="js/main.js?v=1"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>
