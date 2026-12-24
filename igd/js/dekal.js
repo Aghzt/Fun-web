@@ -1,5 +1,10 @@
 'use strict';
 // Poster, papan, jam, dan nomor ranjang untuk dinding ruangan (atlas 4x4), plus layar monitor pasien.
+// Pembuat game: ganti nama atau foto cukup di sini
+const PEMBUAT = { nama: 'Aghzt', foto: 'pembuat.jpg' };
+function buatPigura(img) { // foto berpigura untuk dinding dekat pintu, dengan pelat nama
+  const c = document.createElement('canvas'), w = c.width = 1024, h = c.height = 800, x = c.getContext('2d'); x.fillStyle = '#e9e4d6'; x.fillRect(0, 0, w, h); const m = 34, pw = w - m * 2, ph = 632, k = Math.max(pw / img.width, ph / img.height); x.save(); x.beginPath(); x.rect(m, m, pw, ph); x.clip(); x.drawImage(img, m + (pw - img.width * k) / 2, m, img.width * k, img.height * k); x.restore(); x.strokeStyle = 'rgba(40,34,24,.45)'; x.lineWidth = 4; x.strokeRect(m, m, pw, ph);
+  const g = x.createLinearGradient(0, 690, 0, 784); g.addColorStop(0, '#e2bd62'); g.addColorStop(1, '#b98a2f'); x.fillStyle = g; x.fillRect(110, 688, w - 220, 92); x.fillStyle = '#2a1d08'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '800 68px Papan,"Arial Narrow",sans-serif'; x.fillText(`Dibuat oleh ${PEMBUAT.nama}`, w / 2, 738, w - 250); x.globalCompositeOperation = 'multiply'; x.fillStyle = '#ded8c8'; x.fillRect(0, 0, w, h); return c; }
 function buatDekal(uk = 1024) {
   const c = document.createElement('canvas'); c.width = c.height = uk; const x = c.getContext('2d'), s = uk / 4; x.scale(s / 256, s / 256); const F = (w, b = 700, f = 'Papan') => { x.font = `${b} ${w}px ${f},"Arial Narrow",sans-serif`; }, sel = (n, f) => { x.save(); x.translate((n % 4) * 256, Math.floor(n / 4) * 256); x.beginPath(); x.rect(0, 0, 256, 256); x.clip(); f(); x.restore(); }, isi = (w, a = 0, b = 0, l = 256, t = 256) => { x.fillStyle = w; x.fillRect(a, b, l, t); }, tek = (t, px, py, w, m) => { x.fillStyle = w; x.fillText(t, px, py, m); }, bul = (a, b, r, w) => { x.fillStyle = w; x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); };
   x.textBaseline = 'alphabetic';
