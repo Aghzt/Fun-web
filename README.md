@@ -134,6 +134,10 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
     yang datang ke cahaya dan suara lari, lalu Bu Lastri.
   - Di balik tiap hantu ada orang yang dilupakan. Pemain mengumpulkan petunjuk, lalu mengisi buku tamu: siapa namanya, tinggal di
     mana, apa yang terjadi, dan apa yang dia tunggu. Nyawa pemain adalah lima ingatan. Ada empat akhir cerita.
+  - Kaget satu layar penuh: di mode Penuh, wajah hantu sesekali menerjang ke layar saat pemain membuka pintu, selesai membaca,
+    menoleh cepat, atau keluar dari lemari, dengan jeda acak supaya tidak bisa ditebak. Ada tiga gayanya (langsung, mengintip dari
+    pinggir, terbalik), lengkap dengan teriakan tiap hantu dan getaran HP. Mode Halus mematikan serangan wajah itu, dan pemain
+    ditanya dulu sebelum mulai. Di sela-selanya ada napas di belakang, bisikan, garukan, dan pintu yang terbuka sendiri.
   - Rumahnya satu bangunan utuh (17 ruang) dengan cahaya yang dipanggang di Blender dalam tiga kelompok lampu, jadi lampu bisa
     berkedip atau padam sendiri-sendiri. Senter berbayang, pantulan sorot, hujan, kilat, dan mata yang menyesuaikan gelap.
   - Semua suara dibuat dengan Web Audio dan punya letak di ruang. Ada teks suara untuk bermain tanpa bunyi, setelan kaget
