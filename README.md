@@ -168,6 +168,10 @@ Tujuh game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HT
   - File: `js/dasar.js` (matematika, medan), `js/terbang.js` (data drone, fisika), `js/dunia.js` (musuh, sinyal, ledakan, tujuan),
     `js/misi.js` (naskah), `js/gambar.js` (mesin WebGL2), `js/pasca.js` (pascaproses, layar FPV), `js/panggung.js` (kamera, asap,
     serpihan), `js/suara.js`, `js/main.js`. Empat file pertama tanpa DOM, jadi bisa dimainkan bot di Node.
+- `kota/` — **Kota Senja**, contoh grafik 3D bergaya mainan vinil (https://aghzt.github.io/Fun-web/kota/). Belum jadi game.
+  - Empat karakter orisinal (Dimas, Laras, Om Bram, Nala) di panggung pelabuhan Nusantara, senja dan malam.
+  - WebGL2 polos: kulit tembus cahaya, emas, kain batik, pantulan lantai dan air, bayangan lembut, latar buram, cahaya lampu yang dipanggang.
+  - File: `kota.js` (shader), `lukis.js` (wajah, batik), `utama.js` (gerakan, kamera, antarmuka), `sumber/` (skrip pembuat model).
 - `benteng/gaya.html` — pratinjau gaya art Benteng Arkana
   (https://aghzt.github.io/Fun-web/benteng/gaya.html).
   - Satu adegan 3D yang sama (istanamu diserang Istana Badai Neon) dilukis dengan 4 gaya: Diorama Realis,
