@@ -99,6 +99,8 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
   - Panggung 3D: ruang IGD dengan cahaya yang dipanggang di Blender, 20 model orang berproporsi asli, dan perawat yang berjalan
     ke ranjang saat mengerjakan terapi. Digambar mesin WebGL2 sendiri, tanpa library. Tampilannya dirancang untuk HP tegak, dan
     tetap bisa dipakai rebah atau di PC.
+  - Dokter jaganya punya sosok sendiri: rambut pirang, jas bertudung, scrub hijau, stetoskop, dan katana. Dia muncul di layar awal,
+    triase, samping ranjang, kode biru, laporan pagi, dan rapor. Desainnya mengacu pada ilustrasi WASABEEMOCHI.
   - 60 kasus. Tanda klinis muncul di badan pasien (pucat, sianosis, kuning, wajah mencong, pupil tidak sama besar, urtikaria,
     petekie, luka bakar, kejang) dan memudar kalau terapinya benar. Alat yang dipasang ikut kelihatan: sungkup, pipa napas,
     infus, kantong darah, WSD, kolar, bidai.

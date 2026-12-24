@@ -53,8 +53,38 @@ def kursiRoda():
         x=s*.27; silinder((x-.012,.30,-.10),(x+.012,.30,-.10),.30,'gelap',36,tutup=False); silinder((x-.010,.30,-.10),(x+.010,.30,-.10),.275,'gelap',36,tutup=False); silinder((x-.02,.30,-.10),(x+.02,.30,-.10),.028,'krom',12); 
         for k in range(10): a=k/10*6.283; pipa([(x,.30,-.10),(x,.30+math.sin(a)*.28,-.10+math.cos(a)*.28)],.0028,'krom',5)
         silinder((x-.012,.08,.34),(x+.012,.08,.34),.08,'gelap',20); pipa([(s*.235,.10,.34),(s*.235,.48,.26),(s*.235,.68,.24),(s*.235,.68,-.20)],.012,'krom'); pipa([(s*.235,.30,-.10),(s*.235,.50,-.18),(s*.235,.98,-.27),(s*.235,1.0,-.38)],.012,'krom'); kotak((s*.235,.70,.05),(.05,.03,.30),'gelap',.012); pipa([(s*.20,.46,.24),(s*.17,.16,.46)],.012,'krom'); kotak((s*.11,.13,.50),(.17,.015,.17),'gelap',.006)
+def katana(): # sumbu y ke arah gagang, titik nol di tsuba; z lokal = arah jatuhnya tali
+    lk=lambda y: -.10*(y+.05)**2 # lengkung bilah
+    def oval(y0,y1,rx,rz,m,n=16,baris=1,puntir=0,sektor=None):
+        for bag in ([(m,None)] if sektor is None else sektor):
+            V=[];F=[]
+            for i in range(baris+1):
+                y=y0+(y1-y0)*i/baris
+                for j in range(n): a=j/n*2*math.pi+i*puntir; V.append((math.cos(a)*rx,y,math.sin(a)*rz+lk(y)))
+            for i in range(baris):
+                for j in range(n):
+                    if bag[1] is not None and j not in bag[1]: continue
+                    k=(j+1)%n; F.append((i*n+j,(i+1)*n+j,(i+1)*n+k,i*n+k))
+            pk=sorted({v for f in F for v in f}); ix={v:i for i,v in enumerate(pk)}; objek('kt',[V[v] for v in pk],[tuple(ix[v] for v in f) for f in F],bag[0],True)
+    def tutup(y,rx,rz,m,arah): n=16; T=[(math.cos(j/n*6.28318)*rx,y,math.sin(j/n*6.28318)*rz+lk(y)) for j in range(n)]; objek('kc',T,[tuple(range(n))[::arah]],m)
+    oval(-.735,-.028,.0195,.0150,None,18,88,.30,[('kbr',set(range(0,8))),('kht',set(range(8,18)))]); oval(-.750,-.735,.0200,.0155,'emas'); tutup(-.750,.0200,.0155,'emas',1); oval(-.030,-.004,.0215,.0168,'emas')
+    for y0,y1,rx,rz in ((-.004,.0015,.043,.040),): oval(y0,y1,rx,rz,'emas',28)
+    for y,ar in ((-.004,1),(.0015,-1)): n=28; objek('ts',[(math.cos(j/n*6.28318)*.043,y,math.sin(j/n*6.28318)*.040+lk(y)) for j in range(n)],[tuple(range(n))[::ar]],'emas')
+    oval(.0015,.024,.0195,.0165,'emas'); oval(.024,.262,.0180,.0148,'kht',16,8); oval(.262,.280,.0188,.0155,'emas'); tutup(.280,.0188,.0155,'emas',-1)
+    for sd in(-1,1):
+        for k in range(5): y=.048+k*.039; z=lk(y)+sd*.0156; T=[(0,y-.0165,z-sd*.0002),(.0088,y,z-sd*.0022),(0,y+.0165,z-sd*.0002),(-.0088,y,z-sd*.0022)]; objek('bl',T,[(0,1,2,3) if sd>0 else (3,2,1,0)],'kbr'); x=sd*.0188; y+=.0195; T=[(x-sd*.0002,y-.0165,lk(y)),(x-sd*.0020,y,lk(y)-.0080),(x-sd*.0002,y+.0165,lk(y)),(x-sd*.0020,y,lk(y)+.0080)]; objek('bl',T,[(0,1,2,3) if sd>0 else (3,2,1,0)],'kbr')
+    y=.034; pipa([(math.cos(a)*.0195,y,math.sin(a)*.0165+lk(y)) for a in [i/14*6.28318 for i in range(15)]],.0034,'tlm',7); g0=(0,-.62,.78); z=lk(y)+.020
+    kn=(0,y,z); silinder((0,y-.007,z),(0,y+.007,z+.003),.0085,'tlm',10,.0085)
+    def helai(T): 
+        from mathutils import geometry; pipa(T,.0030,'tlm',7)
+    for sx in(-1,1):
+        L=[]; 
+        for i in range(13): f=i/12; a=f*2*math.pi; r1=.030*math.sin(a/2)**1.0; L.append((sx*(.004+.024*math.sin(math.pi*f)),y+g0[1]*(.052*math.sin(math.pi*f*1.0)+.004)+.010*math.sin(a),z+g0[2]*(.052*math.sin(math.pi*f)+.004)+.008*math.sin(a)))
+        helai(L); T=[]
+        for i in range(11): f=i/10; l=(.150 if sx>0 else .115)*f; T.append((sx*(.003+.012*f+.006*math.sin(f*7)),y+g0[1]*l+.004*math.sin(f*6),z+g0[2]*l)); 
+        helai(T)
 def troliEKG(): pass
-SEMUA={'rjBawah':rjBawah,'rjKepala':rjKepala,'bantal':bantal,'tiang':tiang,'infus':lambda:kantong('galon'),'darah':lambda:kantong('merah'),'monitor':monitor,'wsd':wsd,'kursiRoda':kursiRoda}
+SEMUA={'rjBawah':rjBawah,'rjKepala':rjKepala,'bantal':bantal,'tiang':tiang,'infus':lambda:kantong('galon'),'darah':lambda:kantong('merah'),'monitor':monitor,'wsd':wsd,'kursiRoda':kursiRoda,'katana':katana}
 def gabung(kol,nm):
     c=bpy.data.collections[kol]; dg=bpy.context.evaluated_depsgraph_get(); V=[];N=[];C=[];U=[];K=[];I=[]
     for o in c.objects:

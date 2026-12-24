@@ -8,7 +8,7 @@ def cangkang(V,gaya,benih=3):
     un=lambda v: v/np.maximum(np.linalg.norm(v,axis=-1,keepdims=True),1e-9)
     a=np.arange(NC)/NC*2*np.pi; M=140; f=np.linspace(0,1,M); hel=np.interp(np.arange(NC),np.arange(0,NC,3),r.rand(len(range(0,NC,3))),period=NC); hal=r.rand(NC)*.55+hel*.45
     panj=gaya in('panjang','bob','anakP')
-    pole={'sanggul':(0,.30,-1.),'samping':(.36,1.,.10),'cepak':(.10,1.,-.42),'ikal':(.05,1.,-.35),'botak':(0,1.,-.30),'anakL':(.08,1.,-.42)}.get(gaya,(0,1.,-.10)); L={'samping':.62,'panjang':.66,'bob':.55,'anakP':.55,'ikal':.12}.get(gaya,0.); p=un(np.array(pole)); z=np.array([0,0,1.]); t1=un(z-p*(z@p)) if gaya!='sanggul' else un(np.array([0,1.,0])-p*p[1]); t2=np.cross(p,t1); fm=np.pi*(.92 if not panj else .52)
+    pole={'serigala':(-.10,.55,-1.),'sanggul':(0,.30,-1.),'samping':(.36,1.,.10),'cepak':(.10,1.,-.42),'ikal':(.05,1.,-.35),'botak':(0,1.,-.30),'anakL':(.08,1.,-.42)}.get(gaya,(0,1.,-.10)); L={'samping':.62,'panjang':.66,'bob':.55,'anakP':.55,'ikal':.12}.get(gaya,0.); p=un(np.array(pole)); z=np.array([0,0,1.]); t1=un(z-p*(z@p)) if gaya not in('sanggul','serigala') else un(np.array([0,1.,0])-p*p[1]); t2=np.cross(p,t1); fm=np.pi*(.92 if not panj else .52)
     ph=f[:,None]*fm; pp=un(p+t1*(L*np.cos(a)[None,:,None]*(1-f[:,None,None])**1.3)); d=un(np.cos(ph)[...,None]*pp+np.sin(ph)[...,None]*(np.cos(a)[None,:,None]*t1+np.sin(a)[None,:,None]*t2)); S=muka(d)
     if panj:
         poni=gaya!='panjang'
@@ -26,8 +26,8 @@ def cangkang(V,gaya,benih=3):
             for k in range(NC):
                 if abs(np.arctan2(d[M-1,k,0],d[M-1,k,2]))<np.radians(44): i=np.argmax(y[:,k]<.024+.004*hal[k]); akhir[k]=jr[i,k]
     else:
-        akhir=np.zeros(NC); lbh={'ikal':.012,'anakL':.016,'cepak':0.,'samping':.002}.get(gaya,0.)
-        for k in range(NC): w=np.where(d0[:,k]<-.001)[0]; w=w[w>4]; i=w[0] if len(w) else n-1; akhir[k]=jr[i,k]+lbh*sc*(.6+.8*hal[k])*(1 if zz[i,k]+.085>.03 else .25)
+        akhir=np.zeros(NC); lbh={'serigala':.030,'ikal':.012,'anakL':.016,'cepak':0.,'samping':.002}.get(gaya,0.)
+        for k in range(NC): w=np.where(d0[:,k]<-.001)[0]; w=w[w>4]; i=w[0] if len(w) else n-1; akhir[k]=jr[i,k]+lbh*sc*(.6+.8*hal[k])*((1 if zz[i,k]+.085>.03 else .25) if gaya!='serigala' else (.06 if zz[i,k]+.085>.0 else 1.))
     akhir=(akhir*2+np.roll(akhir,1)+np.roll(akhir,-1))/4 if gaya in('sanggul','samping','cepak') else akhir
     P=np.zeros((NR,NC,3)); N0=np.zeros((NR,NC,3)); vv=np.linspace(0,1,NR)**.92
     for k in range(NC):
@@ -35,8 +35,8 @@ def cangkang(V,gaya,benih=3):
         for m in range(3): P[:,k,m]=np.interp(s,jr[:,k],S[:,k,m]); N0[:,k,m]=np.interp(s,jr[:,k],d[:,k,m])
     N0=un(N0); d0,az,x,y,zz=garisRambut(P,eye,sc); bawah=(1-vv)[:,None]*akhir[None]/sc; tepi=np.clip(bawah/.011,0,1); at=ss(.035,.085,y); blk=ss(-.03,-.10,zz)
     dl=np.clip(d0/.018,0,1) if not panj else np.ones_like(d0)
-    vol={'sanggul':.0055+0*at,'samping':.0045+.013*at+.004*ss(.0,.06,zz+.085)*at,'cepak':.0022+.0032*at,'ikal':.007+.014*at,'botak':.0024+0*at,'anakL':.005+.008*at,'panjang':.008+.007*at,'bob':.011+.007*at,'anakP':.009+.006*at}[gaya]
-    gu=({'samping':.0022,'ikal':.0050,'panjang':.0016,'bob':.0016,'anakP':.0014,'anakL':.0024,'sanggul':.0009,'cepak':.0004,'botak':.0003}[gaya])*(hal-.5)[None]*2*np.sin(np.pi*np.clip(vv,0,1))[:,None]**.5
+    vol={'serigala':.0028+.0045*at,'sanggul':.0055+0*at,'samping':.0045+.013*at+.004*ss(.0,.06,zz+.085)*at,'cepak':.0022+.0032*at,'ikal':.007+.014*at,'botak':.0024+0*at,'anakL':.005+.008*at,'panjang':.008+.007*at,'bob':.011+.007*at,'anakP':.009+.006*at}[gaya]
+    gu=({'serigala':.0012,'samping':.0022,'ikal':.0050,'panjang':.0016,'bob':.0016,'anakP':.0014,'anakL':.0024,'sanggul':.0009,'cepak':.0004,'botak':.0003}[gaya])*(hal-.5)[None]*2*np.sin(np.pi*np.clip(vv,0,1))[:,None]**.5
     if gaya=='ikal': gu=gu+.0036*np.sin(np.arange(NC)[None]*1.9+vv[:,None]*21+hel[None]*9)*np.sin(np.pi*vv)[:,None]
     bl=np.ones((NR,1)); 
     if L or panj: bl=(.30+.70*ss(0,.16,vv))[:,None]
