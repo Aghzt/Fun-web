@@ -101,19 +101,19 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
     tetap bisa dipakai rebah atau di PC.
   - Dokter jaganya punya sosok sendiri: rambut pirang, jas bertudung, scrub hijau, stetoskop, dan katana. Dia muncul di layar awal,
     triase, samping ranjang, kode biru, laporan pagi, dan rapor. Desainnya mengacu pada ilustrasi WASABEEMOCHI.
-  - 60 kasus. Tanda klinis muncul di badan pasien (pucat, sianosis, kuning, wajah mencong, pupil tidak sama besar, urtikaria,
+  - 100 kasus dalam 6 stase: IGD Umum, Penyakit Dalam, Bedah & Trauma, Anak, Kebidanan, dan Jantung-Paru-Saraf. Tanda klinis muncul di badan pasien (pucat, sianosis, kuning, wajah mencong, pupil tidak sama besar, urtikaria,
     petekie, luka bakar, kejang) dan memudar kalau terapinya benar. Alat yang dipasang ikut kelihatan: sungkup, pipa napas,
     infus, kantong darah, WSD, kolar, bidai.
-  - 31 pemeriksaan penunjang: lab dipecah per panel, EKG 12 sadapan, rontgen, CT, USG, dan ekokardiografi. Gambarnya dihitung dari
+  - 33 pemeriksaan penunjang: lab dipecah per panel, EKG 12 sadapan, rontgen, CT, USG, dan ekokardiografi. Gambarnya dihitung dari
     lapisan kepadatan jaringan, bukan foto.
-  - 71 obat dan tindakan dalam 8 kelompok, bisa dicari, masing-masing dengan cara kerjanya. Beberapa tindakan (dekompresi jarum,
+  - 84 obat dan tindakan dalam 9 kelompok, bisa dicari, masing-masing dengan cara kerjanya. Beberapa tindakan (dekompresi jarum,
     WSD, adrenalin, perikardiosentesis) meminta pemain memilih titik di badan pasien.
   - Alur: triase merah/kuning/hijau, tanya, periksa, penunjang, terapi, diagnosis, lalu tujuan perawatan. Pasien memburuk
     sendiri kalau dibiarkan. Terapi yang salah memperburuk pasien dan dijelaskan alasannya.
   - Kode biru: tekan dada 100–120 kali per menit, lalu pilih kejut atau adrenalin sesuai iramanya.
   - Laporan pagi: konsulen bertanya soal mekanisme penyakit, lalu ada rapor. Buku saku berisi kasus dan daftar obat.
-  - 9 malam bertingkat + Jaga Bebas, tiga kecepatan waktu, tutorial di malam pertama. Kemajuan tersimpan di browser.
-  - File: `js/kasus.js` + `js/kasus2.js` (kasus dan teks medis), `js/logika.js` (simulasi tanpa DOM), `js/citra.js` (EKG dan
+  - 24 malam (IGD Umum 9, stase lain masing-masing 3) + Jaga Bebas, tiga kecepatan waktu, tutorial di malam pertama. Kemajuan tersimpan di browser.
+  - File: `js/kasus.js`, `js/kasus2.js`, `js/kasus3.js` (kasus, stase, teks medis), `js/logika.js` (simulasi tanpa DOM), `js/citra.js` (EKG dan
     pencitraan), `js/tiga.js` (mesin 3D), `js/adegan.js` (siapa di mana, pose, alat, kamera), `js/dekal.js` (poster dinding),
     `js/suara.js`, `js/main.js`. Isinya disederhanakan, tanpa dosis, dan bukan pedoman medis.
   - Nama dan foto pembuat (`pembuat.jpg`) tampil di pigura dekat pintu masuk. Menggantinya cukup di `PEMBUAT`, baris atas

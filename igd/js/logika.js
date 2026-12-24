@@ -17,7 +17,7 @@ function buatJaga(idx, o = {}) { // idx < 0 = jaga bebas tanpa akhir
 function ambilKasus(G) { if (!G.kolam.length) G.kolam = acakUrut(Object.keys(KASUS), G.ac); return G.kolam.pop(); }
 
 function buatPasien(G, kunci) {
-  const K = KASUS[kunci], ac = G.ac, umur = Math.round(lrp(K.umur[0], K.umur[1], ac())), jk = K.jk || (ac() < 0.5 ? 'L' : 'P'), anak = umur < 13; let nama, n = 0;
+  const K = KASUS[kunci], ac = G.ac, M = G.M || {}, umur = Math.min(K.umur[0] <= M.umurMaks ? M.umurMaks : 200, Math.round(lrp(K.umur[0], K.umur[1], ac()))), jk = K.jk || M.jk || (ac() < 0.5 ? 'L' : 'P'), anak = umur < 13; let nama, n = 0;
   do { const d = NAMA[(anak ? 'A' : '') + jk]; nama = d[Math.floor(ac() * d.length)]; } while (G.nama.has(nama) && n++ < 12); G.nama.add(nama);
   const sapa = anak ? 'Dek' : umur < 32 ? (jk === 'L' ? 'Mas' : 'Mbak') : jk === 'L' ? 'Pak' : 'Bu';
   return { id: G.id++, k: kunci, K, nama: `${sapa} ${nama}`, umur, jk, anak, gol: anak ? 'anak' : umur > 58 ? 'lansia' : 'dewasa', benih: Math.floor(ac() * 1e6), S: K.S, S0: K.S, laju: K.laju, triase: null, di: 'pintu', ranjang: -1, tiba: G.t, tMasuk: 0, tanya: {}, periksa: {}, tes: {}, terapi: {}, urutTerapi: [], dx: null, pilihan: acakUrut([K.dx, ...K.ddx], ac), catatan: [], salah: 0, sia: 0, biru: 0, tObat: null, nilai: null, sabar: K.tri === 'hijau' ? 170 : 400 };
