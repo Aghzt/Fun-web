@@ -116,7 +116,7 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
   - File: `js/kasus.js` + `js/kasus2.js` (kasus dan teks medis), `js/logika.js` (simulasi tanpa DOM), `js/citra.js` (EKG dan
     pencitraan), `js/tiga.js` (mesin 3D), `js/adegan.js` (siapa di mana, pose, alat, kamera), `js/dekal.js` (poster dinding),
     `js/suara.js`, `js/main.js`. Isinya disederhanakan, tanpa dosis, dan bukan pedoman medis.
-  - Nama dan foto pembuat (`pembuat.jpg`) tampil di layar awal dan pigura dekat pintu. Menggantinya cukup di `PEMBUAT`, baris atas
+  - Nama dan foto pembuat (`pembuat.jpg`) tampil di pigura dekat pintu masuk. Menggantinya cukup di `PEMBUAT`, baris atas
     `js/dekal.js`.
   - `aset/` dibuat oleh skrip Python di `sumber/`. Bentuk dasar tubuh dan ekspresi wajah memakai data MakeHuman (CC0). Kulit,
     rambut, baju, ruangan, dan alat dibuat sendiri.
