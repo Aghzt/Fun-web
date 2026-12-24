@@ -41,7 +41,7 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
   `js/rpg.js` (pertarungan & cerita), `js/sprite-liar.js` (sprite pulau liar & penjaga), `js/jiwa.js` (Cermin Jiwa & AI penjaga),
   `js/warga.js` (warga, toko, misi sampingan), `js/main.js` (layar, input, gambar).
 - `fonts/` — huruf pixel Pixelify Sans (lisensi OFL, lihat `fonts/OFL-pixelify-sans.txt`).
-  Unbounded dan Atkinson Hyperlegible Next dipakai di `tubuh/`, Big Shoulders, IBM Plex Sans Condensed, dan Kalam di `igd/` (semua OFL, lihat `fonts/OFL-*.txt`).
+  Unbounded dan Atkinson Hyperlegible Next dipakai di `tubuh/`, Big Shoulders, IBM Plex Sans Condensed, dan Kalam di `igd/`, Antonio, Literata, Patrick Hand, dan Special Elite (Apache 2.0) di `kos/` (selebihnya OFL, lihat `fonts/OFL-*.txt`).
 
 - `style-preview.html` — perbandingan 6 gaya art dengan peta kota yang sama:
   1. Isometrik Cozy
@@ -127,6 +127,23 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
     `js/dekal.js`.
   - `aset/` dibuat oleh skrip Python di `sumber/`. Bentuk dasar tubuh dan ekspresi wajah memakai data MakeHuman (CC0). Kulit,
     rambut, baju, ruangan, dan alat dibuat sendiri.
+- `kos/` — **Kos Nomor 36**, horor misteri orang pertama
+  (https://aghzt.github.io/Fun-web/kos/).
+  - Lima malam di kos tua dua lantai, cuma ditemani senter HP. Tiap malam satu hantu dengan aturannya sendiri: tawa kuntilanak yang
+    makin pelan berarti makin dekat, tuyul yang mengajak petak umpet, pocong yang hanya bergerak kalau tidak dilihat, genderuwo
+    yang datang ke cahaya dan suara lari, lalu Bu Lastri.
+  - Di balik tiap hantu ada orang yang dilupakan. Pemain mengumpulkan petunjuk, lalu mengisi buku tamu: siapa namanya, tinggal di
+    mana, apa yang terjadi, dan apa yang dia tunggu. Nyawa pemain adalah lima ingatan. Ada empat akhir cerita.
+  - Rumahnya satu bangunan utuh (17 ruang) dengan cahaya yang dipanggang di Blender dalam tiga kelompok lampu, jadi lampu bisa
+    berkedip atau padam sendiri-sendiri. Senter berbayang, pantulan sorot, hujan, kilat, dan mata yang menyesuaikan gelap.
+  - Semua suara dibuat dengan Web Audio dan punya letak di ruang. Ada teks suara untuk bermain tanpa bunyi, setelan kaget
+    (halus/penuh), dan tiga tingkat hantu.
+  - Kontrol HP: geser kiri untuk jalan (dorong sampai tepi untuk lari), geser kanan untuk melihat, ketuk tombol untuk menyentuh.
+    PC: WASD, mouse, E, F senter, C jongkok, Tab buka HP.
+  - File: `js/cerita.js` (naskah, petunjuk, jawaban), `js/dunia.js` (simulasi tanpa DOM: tabrakan, pintu, perilaku hantu),
+    `js/tubuh.js` dan `js/pasca.js` (diturunkan dari mesin IGD), `js/rumah.js` (rumah, kaca, langit, hujan), `js/panggung.js`
+    (kamera, senter, orang), `js/dekal.js` (papan, poster, foto), `js/suara.js`, `js/main.js`. Model orang diambil dari `igd/aset/`.
+    Semua tokoh dan kejadian rekaan.
 - `benteng/gaya.html` — pratinjau gaya art Benteng Arkana
   (https://aghzt.github.io/Fun-web/benteng/gaya.html).
   - Satu adegan 3D yang sama (istanamu diserang Istana Badai Neon) dilukis dengan 4 gaya: Diorama Realis,
