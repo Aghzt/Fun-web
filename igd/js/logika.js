@@ -9,7 +9,7 @@ const NORMAL_V = { anak: [98, 62, 106, 24, 99, 36.8, 15], dewasa: [120, 78, 80, 
 
 function buatJaga(idx, o = {}) { // idx < 0 = jaga bebas tanpa akhir
   const ac = pengacak(o.benih || Date.now() % 1e9), bebas = idx < 0, M = bebas ? { nama: 'Jaga Bebas', sub: 'Pasien datang terus sampai kepercayaan habis.', jam: 20, ranjang: 4, jeda: 52, isi: [] } : MALAM[idx];
-  const G = { idx, M, ac, bebas, t: 0, status: 'jaga', percaya: 100, pasien: [], ranjang: Array(M.ranjang).fill(null), perawat: [], maksPerawat: M.ranjang > 3 ? 3 : 2, sibuk: null, antre: [], pesan: [], kejadian: [], id: 1, biru: null, selesai: 0, meninggal: 0, tSelesai: 0, nama: new Set(), kolam: [], jedaKini: M.jeda };
+  const G = { idx, M, ac, bebas, t: 0, status: 'jaga', percaya: 100, pasien: [], ranjang: Array(M.ranjang).fill(null), perawat: [], maksPerawat: bebas || idx > 1 ? 3 : 2, sibuk: null, antre: [], pesan: [], kejadian: [], id: 1, biru: null, selesai: 0, meninggal: 0, tSelesai: 0, nama: new Set(), kolam: [], jedaKini: M.jeda };
   if (bebas) G.antre.push({ t: 2, k: ambilKasus(G) });
   else { const u = M.urut ? M.isi.slice() : acakUrut(M.isi, ac); if (!M.urut) { const i = u.findIndex(k => KASUS[k].tri !== 'merah'); if (i > 1) [u[1], u[i]] = [u[i], u[1]]; } let t = 2; for (const k of u) { G.antre.push({ t, k }); t += M.jeda * (0.8 + ac() * 0.4); } }
   G.total = bebas ? Infinity : G.antre.length; return G;
@@ -31,7 +31,7 @@ function vital(p) { // tanda vital sekarang dari keparahan
   const g = Math.sin(G_goyang(p)) * 0.5; return { sis: Math.round(v[0] + g * 3), dia: Math.round(v[1] + g * 2), nadi: Math.max(0, Math.round(v[2] + (p.henti ? 0 : g * 3))), rr: Math.round(v[3]), spo2: Math.round(jp(v[4], 0, 100)), suhu: Math.round(v[5] * 10) / 10, gcs: Math.round(jp(v[6], 3, 15)) };
 }
 const G_goyang = p => p.S * 0.7 + (p.tick || 0) * 0.13;
-function irama(p) { if (p.henti) return p.henti; const K = p.K; if (!K.irama) return 'sinus'; if (K.irama === 'svt' && (selesaiTerapi(p, 'adenosin') || p.S < p.S0 * 0.6)) return 'sinus'; if (K.irama === 'hiperk' && p.S < p.S0 * 0.6) return 'sinus'; if (K.irama === 'brad') return 'sinus'; return K.irama; }
+function irama(p) { if (p.henti) return p.henti; const K = p.K; if (!K.irama) return 'sinus'; if (K.irama === 'svt' && (selesaiTerapi(p, 'adenosin') || p.S < p.S0 * 0.6)) return 'sinus'; if (K.irama === 'hiperk' && p.S < p.S0 * 0.6) return 'sinus'; if (K.irama === 'brad') return 'sinus'; if (K.irama === 'vt' && selesaiTerapi(p, 'kardioversi')) return 'sinus'; if (K.irama === 'avblok' && selesaiTerapi(p, 'pacu')) return 'pacu'; return K.irama; }
 const gawat = p => p.S >= 72 || !!p.henti;
 
 function ujar(G, teks, j = 'info', pid) { G.pesan.push({ id: G.id++, teks, j, pid }); if (G.pesan.length > 60) G.pesan.shift(); }
@@ -53,13 +53,15 @@ function mulaiDokter(G, p, j, a, d) { if (G.sibuk) return 'sibuk'; if (p.henti) 
 const tanyai = (G, p, i) => (p.tanya[i] ? 'sudah' : mulaiDokter(G, p, 'tanya', i, 2)), periksai = (G, p, r) => (p.periksa[r] ? 'sudah' : mulaiDokter(G, p, 'periksa', r, 1.8));
 function mintaTes(G, p, id) { if (p.tes[id]) return 'sudah'; if (p.henti) return 'henti'; p.tes[id] = { t: TES[id].d, d: TES[id].d, ok: false }; jadi(G, 'tes', p.id, id); return true; }
 function beriTerapi(G, p, id) { if (p.terapi[id]) return 'sudah'; if (p.henti) return 'henti'; if (G.perawat.length >= G.maksPerawat) return 'perawat'; p.terapi[id] = { t: TERAPI[id].d, d: TERAPI[id].d, ok: false }; G.perawat.push({ pid: p.id, id }); jadi(G, 'mulaiTerapi', p.id, id); return true; }
+function salahTitik(G, p, id, alasan) { // tindakan di tempat yang keliru: tidak jadi dilakukan, pasien bertambah buruk
+  p.salah += 0.5; p.S = Math.min(99, p.S + 6); percaya(G, -3); catat(p, 'salah', `${TERAPI[id].n}: ${alasan}`); ujar(G, `${p.nama}: ${alasan}`, 'bahaya', p.id); jadi(G, 'salah', p.id, id); }
 function diagnosis(G, p, n) { p.dx = n; catat(p, 'dx', 'Diagnosis: ' + n); jadi(G, 'cap', p.id, n); return true; }
 function catat(p, j, teks, x) { p.catatan.push({ j, teks, ...x }); }
 
 function terapiJadi(G, p, id) {
   const T = TERAPI[id], K = p.K; p.terapi[id].ok = true; p.urutTerapi.push(id); let alasan = null;
-  if (K.syarat && K.syarat[id] && !(p.tes[K.syarat[id][0]] && p.tes[K.syarat[id][0]].ok)) alasan = K.syarat[id][1]; if (K.bahaya[id] && !(K.bahayaSebelum && selesaiTerapi(p, K.bahayaSebelum))) alasan = K.bahaya[id];
-  if (alasan) { p.salah++; p.S = Math.min(99, p.S + (K.tri === 'merah' ? 13 : 9)); p.laju = p.laju * 1.2 + 0.03; percaya(G, -5); catat(p, 'salah', `${T.n}: ${alasan}`); ujar(G, `${p.nama}: ${alasan}`, 'bahaya', p.id); jadi(G, 'salah', p.id, id); if (K.wajib.includes(id) && K.syarat) { /* tetap dihitung diberikan */ } return; }
+  if (K.syarat && K.syarat[id] && !K.syarat[id][0].some(t => p.tes[t] && p.tes[t].ok)) alasan = K.syarat[id][1]; if (K.bahaya[id] && !(K.bahayaSebelum && selesaiTerapi(p, K.bahayaSebelum))) alasan = K.bahaya[id];
+  if (alasan) { p.salah++; p.terapi[id].buruk = true; p.S = Math.min(99, p.S + (K.tri === 'merah' ? 13 : 9)); p.laju = p.laju * 1.2 + 0.03; percaya(G, -5); catat(p, 'salah', `${T.n}: ${alasan}`); ujar(G, `${p.nama}: ${alasan}`, 'bahaya', p.id); jadi(G, 'salah', p.id, id); if (K.wajib.includes(id) && K.syarat) { /* tetap dihitung diberikan */ } return; }
   const w = K.wajib.includes(id), b = K.bantu.includes(id);
   if (w) { p.S = Math.max(4, p.S - (K.utama === id ? 14 : 5)); if (!butuhTerapi(p).length && p.tObat === null) { p.tObat = G.t; jadi(G, 'membaik', p.id); ujar(G, `${p.nama} mulai membaik.`, 'baik', p.id); } catat(p, 'terapi', T.n + ': sudah.'); }
   else if (b) { p.laju *= 0.86; p.S = Math.max(4, p.S - 2); catat(p, 'terapi', T.n + ': sudah, membantu.'); } else { p.sia++; catat(p, 'sia', T.n + ': sudah, tapi tidak ada perubahan berarti.'); }
@@ -77,7 +79,7 @@ function disposisi(G, p, d) {
 function keluar(G, p) { if (p.ranjang >= 0) G.ranjang[p.ranjang] = null; p.ranjang = -1; p.di = 'keluar'; G.selesai++; G.perawat = G.perawat.filter(w => w.pid !== p.id); if (G.sibuk && G.sibuk.pid === p.id) G.sibuk = null; }
 function nilai(G, p) {
   const K = p.K, batas = { merah: 55, kuning: 110, hijau: 170 }[K.tri], lama = (p.tObat === null ? G.t : p.tObat) - p.tiba, n = {}; n.triase = p.triBenar ? 10 : K.tri === 'merah' && p.triase === 'hijau' ? 0 : 4; n.dx = p.dx === K.dx ? 30 : 0; n.terapi = Math.round(30 * majuTerapi(p)); n.disp = p.dispBenar ? 15 : 0; n.waktu = p.tObat === null ? 0 : Math.round(10 * jp(1.6 - lama / batas, 0, 1));
-  const tesSia = Object.keys(p.tes).filter(t => K.tes[t] === undefined).length; n.hemat = Math.max(0, 5 - tesSia - p.sia * 2); n.salah = -12 * p.salah; n.total = jp(n.triase + n.dx + n.terapi + n.disp + n.waktu + n.hemat + n.salah, 0, 100); if (p.akhir === 'mati') n.total = Math.min(20, Math.round(n.total * 0.3)); p.nilai = n; return n;
+  const tesSia = Object.keys(p.tes).filter(t => K.tes[t] === undefined).length; n.hemat = Math.max(0, 5 - Math.max(0, tesSia - 1) - p.sia * 2); n.salah = -12 * p.salah; n.total = jp(n.triase + n.dx + n.terapi + n.disp + n.waktu + n.hemat + n.salah, 0, 100); if (p.akhir === 'mati') n.total = Math.min(20, Math.round(n.total * 0.3)); p.nilai = n; return n;
 }
 
 // Kode biru: hasil RJP ditentukan permainan irama di antarmuka

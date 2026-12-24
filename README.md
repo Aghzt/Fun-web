@@ -96,16 +96,26 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
   - Mekanismenya mengikuti imunologi asli, tapi waktu, ukuran, dan angkanya disederhanakan. Bukan pedoman medis.
 - `igd/` — **IGD Malam Ini**, game simulasi dokter jaga malam
   (https://aghzt.github.io/Fun-web/igd/).
-  - 31 kasus, dari pilek sampai tension pneumotoraks. Tanda klinis digambar di badan pasien (pucat, sianosis, wajah mencong, pupil
-    kecil, urtikaria) dan memudar kalau terapinya benar. Alat yang dipasang ikut kelihatan.
-  - Alur: triase merah/kuning/hijau, tanya, periksa, tes, terapi, diagnosis, lalu tentukan tujuan perawatan. Pasien memburuk
+  - Panggung 3D: ruang IGD dengan cahaya yang dipanggang di Blender, 20 model orang berproporsi asli, dan perawat yang berjalan
+    ke ranjang saat mengerjakan terapi. Digambar mesin WebGL2 sendiri, tanpa library. Tampilannya dirancang untuk HP tegak, dan
+    tetap bisa dipakai rebah atau di PC.
+  - 60 kasus. Tanda klinis muncul di badan pasien (pucat, sianosis, kuning, wajah mencong, pupil tidak sama besar, urtikaria,
+    petekie, luka bakar, kejang) dan memudar kalau terapinya benar. Alat yang dipasang ikut kelihatan: sungkup, pipa napas,
+    infus, kantong darah, WSD, kolar, bidai.
+  - 31 pemeriksaan penunjang: lab dipecah per panel, EKG 12 sadapan, rontgen, CT, USG, dan ekokardiografi. Gambarnya dihitung dari
+    lapisan kepadatan jaringan, bukan foto.
+  - 71 obat dan tindakan dalam 8 kelompok, bisa dicari, masing-masing dengan cara kerjanya. Beberapa tindakan (dekompresi jarum,
+    WSD, adrenalin, perikardiosentesis) meminta pemain memilih titik di badan pasien.
+  - Alur: triase merah/kuning/hijau, tanya, periksa, penunjang, terapi, diagnosis, lalu tujuan perawatan. Pasien memburuk
     sendiri kalau dibiarkan. Terapi yang salah memperburuk pasien dan dijelaskan alasannya.
-  - Suara napas dari stetoskop (wheezing, ronki, hilang, Kussmaul), EKG 6 sadapan, rontgen, CT, dan USG semuanya dibuat dari kode.
   - Kode biru: tekan dada 100–120 kali per menit, lalu pilih kejut atau adrenalin sesuai iramanya.
-  - Laporan pagi: konsulen bertanya soal mekanisme penyakit, lalu ada rapor. Kasus yang pernah ditemui masuk Buku saku.
-  - 5 malam bertingkat + Jaga Bebas, tiga kecepatan waktu, tutorial di malam pertama. Kemajuan tersimpan di browser.
-  - File: `js/kasus.js` (kasus dan teks medis), `js/logika.js` (simulasi tanpa DOM), `js/gambar.js` (pasien, alat, penunjang),
+  - Laporan pagi: konsulen bertanya soal mekanisme penyakit, lalu ada rapor. Buku saku berisi kasus dan daftar obat.
+  - 9 malam bertingkat + Jaga Bebas, tiga kecepatan waktu, tutorial di malam pertama. Kemajuan tersimpan di browser.
+  - File: `js/kasus.js` + `js/kasus2.js` (kasus dan teks medis), `js/logika.js` (simulasi tanpa DOM), `js/citra.js` (EKG dan
+    pencitraan), `js/tiga.js` (mesin 3D), `js/adegan.js` (siapa di mana, pose, alat, kamera), `js/dekal.js` (poster dinding),
     `js/suara.js`, `js/main.js`. Isinya disederhanakan, tanpa dosis, dan bukan pedoman medis.
+  - `aset/` dibuat oleh skrip Python di `sumber/`. Bentuk dasar tubuh dan ekspresi wajah memakai data MakeHuman (CC0). Kulit,
+    rambut, baju, ruangan, dan alat dibuat sendiri.
 - `benteng/gaya.html` — pratinjau gaya art Benteng Arkana
   (https://aghzt.github.io/Fun-web/benteng/gaya.html).
   - Satu adegan 3D yang sama (istanamu diserang Istana Badai Neon) dilukis dengan 4 gaya: Diorama Realis,
