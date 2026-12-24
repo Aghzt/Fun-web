@@ -1,6 +1,6 @@
 # Fun Web
 
-Enam game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTML + JavaScript biasa (tanpa install apa pun).
+Tujuh game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTML + JavaScript biasa (tanpa install apa pun).
 
 ## Isi sekarang
 
@@ -46,7 +46,7 @@ Enam game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTM
   `js/rpg.js` (pertarungan & cerita), `js/sprite-liar.js` (sprite pulau liar & penjaga), `js/jiwa.js` (Cermin Jiwa & AI penjaga),
   `js/warga.js` (warga, toko, misi sampingan), `js/main.js` (layar, input, gambar).
 - `fonts/` — huruf pixel Pixelify Sans (lisensi OFL, lihat `fonts/OFL-pixelify-sans.txt`).
-  Unbounded dan Atkinson Hyperlegible Next dipakai di `tubuh/`, Big Shoulders, IBM Plex Sans Condensed, dan Kalam di `igd/`, Antonio, Literata, Patrick Hand, dan Special Elite (Apache 2.0) di `kos/` (selebihnya OFL, lihat `fonts/OFL-*.txt`).
+  Unbounded dan Atkinson Hyperlegible Next dipakai di `tubuh/`, Big Shoulders, IBM Plex Sans Condensed, dan Kalam di `igd/`, Antonio, Literata, Patrick Hand, dan Special Elite (Apache 2.0) di `kos/`, Bowlby One, Barlow Semi Condensed, dan VT323 di `drone/` (selebihnya OFL, lihat `fonts/OFL-*.txt`).
 
 - `style-preview.html` — perbandingan 6 gaya art dengan peta kota yang sama:
   1. Isometrik Cozy
@@ -153,6 +153,21 @@ Enam game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTM
     `js/tubuh.js` dan `js/pasca.js` (diturunkan dari mesin IGD), `js/rumah.js` (rumah, kaca, langit, hujan), `js/panggung.js`
     (kamera, senter, orang), `js/dekal.js` (papan, poster, foto), `js/suara.js`, `js/main.js`. Model orang diambil dari `igd/aset/`.
     Semua tokoh dan kejadian rekaan.
+- `drone/` — **Drone Nekat**, simulator drone di perang mainan plastik
+  (https://aghzt.github.io/Fun-web/drone/).
+  - Tentara plastik hijau lawan tentara plastik krem, di medan 3D seperti diorama. Semua negara dan tokoh rekaan, sasarannya
+    cuma militer, prajuritnya mental utuh lalu lari. Mengenai rumah warga mengurangi nilai.
+  - 7 drone dengan fisika sendiri: Lalat (FPV kecil), Kumbang (FPV berat), Layangan (FPV kabel optik), Tawon (pencegat udara),
+    Camar (sayap pengintai), Mesin Rumput (sayap jarak jauh), dan Hiu (perahu). Ada gaya angkat, hambatan, jeda motor, tegangan
+    baterai, angin, pusaran saat turun tegak, kehilangan daya angkat, dan ombak.
+  - Layar FPV analog: sinyal dihitung dari jarak dan bukit yang menghalangi, pengacau sinyal, semut saat menabrak, kamera panas,
+    lalu tayang ulang dari drone pengintai.
+  - 14 misi (konvoi, tank berkandang, tank balon, gudang, terowongan jaring, cegat udara, radar, pelabuhan, jembatan, markas),
+    ditambah mode Terbang Bebas dengan medan acak. Tiga cara terbang (Mudah, Sedang, Acro) dan tiga tingkat musuh.
+  - Kontrol HP: tegak jadi remote dengan layar, rebah jadi kacamata FPV. PC: kibor, gamepad, atau remote drone lewat USB.
+  - File: `js/dasar.js` (matematika, medan), `js/terbang.js` (data drone, fisika), `js/dunia.js` (musuh, sinyal, ledakan, tujuan),
+    `js/misi.js` (naskah), `js/gambar.js` (mesin WebGL2), `js/pasca.js` (pascaproses, layar FPV), `js/panggung.js` (kamera, asap,
+    serpihan), `js/suara.js`, `js/main.js`. Empat file pertama tanpa DOM, jadi bisa dimainkan bot di Node.
 - `benteng/gaya.html` — pratinjau gaya art Benteng Arkana
   (https://aghzt.github.io/Fun-web/benteng/gaya.html).
   - Satu adegan 3D yang sama (istanamu diserang Istana Badai Neon) dilukis dengan 4 gaya: Diorama Realis,

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fun Web: enam game dalam satu tautan</title>
-<meta name="description" content="RPG pulau melayang, laut cat air, benteng sihir, perang sel imun, jaga malam di IGD, dan kos berhantu. Gratis, langsung main di browser.">
+<title>Fun Web: tujuh game dalam satu tautan</title>
+<meta name="description" content="RPG pulau melayang, simulator drone, laut cat air, benteng sihir, perang sel imun, jaga malam di IGD, dan kos berhantu. Gratis, langsung main di browser.">
 <meta name="theme-color" content="#6fbdff">
-<meta property="og:title" content="Fun Web: enam game dalam satu tautan">
+<meta property="og:title" content="Fun Web: tujuh game dalam satu tautan">
 <meta property="og:description" content="Gratis, langsung main di browser HP atau laptop. Dari pulau melayang sampai kos berhantu.">
 <meta property="og:image" content="https://aghzt.github.io/Fun-web/seni/bagikan.jpg">
 <meta property="og:url" content="https://aghzt.github.io/Fun-web/">
@@ -23,6 +23,7 @@
   @font-face { font-family:Literata; src:url(fonts/literata.woff2) format('woff2'); font-weight:200 900; font-display:swap; }
   @font-face { font-family:Antonio; src:url(fonts/antonio.woff2) format('woff2'); font-weight:100 700; font-display:swap; }
   @font-face { font-family:Papan; src:url(fonts/big-shoulders.woff2) format('woff2'); font-weight:100 900; font-display:swap; }
+  @font-face { font-family:Bowlby; src:url(fonts/bowlby-one.woff2) format('woff2'); font-display:swap; }
   @font-face { font-family:Kalam; src:url(fonts/kalam-400.woff2) format('woff2'); font-weight:400; font-display:swap; }
   :root { --langit:#6fbdff; --tinta:#1c143a; --malam:#0b0b0f; --kr:env(safe-area-inset-right,0px); --kl:env(safe-area-inset-left,0px); --tepi:clamp(18px,3.4vw,44px); }
   * { box-sizing:border-box; margin:0; }
@@ -54,6 +55,7 @@
   .main { flex:none; min-height:46px; padding:0 22px; border-radius:23px; border:2px solid #fff; font-weight:700; display:inline-flex; align-items:center; transition:background .2s,color .2s; }
 
   #pulau { --d:#2a1d52; --pos:50% 34%; } #pulau h2 { font:700 clamp(40px,10.5vw,58px)/1 Pixelify,monospace; text-shadow:0 3px 0 #120b2b; }
+  #drone { --d:#33230f; --pos:42% 40%; } #drone h2 { align-self:flex-start; font:400 clamp(31px,8.6vw,46px)/.86 Bowlby,sans-serif; background:#f6c12d; color:#1f2a1b; padding:.30em .36em .24em; border-radius:6px; rotate:-2.5deg; box-shadow:0 0 0 4px #fff,0 0 0 6.5px #d8362a; margin:0 0 17px 8px; } #drone h2 span { color:#d8362a; }
   #layar { --d:#123341; --pos:50% 20%; } #layar h2 { font:600 clamp(38px,10vw,56px)/1 Literata,Georgia,serif; letter-spacing:-.025em; }
   #imun { --d:#4c1230; --pos:50% 22%; } #imun h2 { line-height:0; margin:0 0 6px -6px; } #imun h2 img { height:clamp(74px,20vw,104px); width:auto; }
   #benteng { --d:#22130f; --pos:50% 38%; } #benteng h2 { font:700 clamp(42px,11vw,62px)/1 Antonio,sans-serif; letter-spacing:-.02em; } #benteng h2 span { color:#ffc861; }
@@ -70,7 +72,7 @@
   @media (min-width:860px) {
     header { background:linear-gradient(90deg,#6fbdff 48%,#cfd6d3 78%,#c9c7bb); padding-top:34px; padding-bottom:30px; }
     header p { max-width:none; }
-    main { grid-template-columns:1fr 1fr; } .dunia { min-height:clamp(420px,37vw,640px); padding-bottom:28px; } .dunia img.seni { height:92%; }
+    main { grid-template-columns:1fr 1fr; } .dunia:last-child:nth-child(odd) { grid-column:1/-1; } .dunia { min-height:clamp(420px,37vw,640px); padding-bottom:28px; } .dunia img.seni { height:92%; }
   }
   @media (max-height:480px) and (orientation:landscape) { main { grid-template-columns:1fr 1fr; } .dunia { min-height:300px; padding-top:90px; } }
   @media (prefers-reduced-motion:reduce) { .dunia img.seni { transition:none; } #kos::after { animation:none; } }
@@ -80,10 +82,11 @@
 <header>
   <h1>Fun Web</h1>
   <button class="bagi" id="bagi" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg>Bagikan</button>
-  <p>Enam game, langsung main di HP atau laptop. Gratis, tanpa pasang aplikasi.</p>
+  <p>Tujuh game, langsung main di HP atau laptop. Gratis, tanpa pasang aplikasi.</p>
 </header>
 <main>
   <a class="dunia" id="pulau" href="pulau-langit/"><img class="seni" src="seni/pulau.webp" alt="" width="1200" height="900"><h2>Pulau Langit</h2><p>Terlahir lagi sebagai penyihir di pulau melayang. Bangun kotamu, lalu murnikan pulau lain dari kabut.</p><div class="bawah"><small><b class="lanjut"></b>RPG piksel</small><span class="main">Main</span></div></a>
+  <a class="dunia" id="drone" href="drone/"><img class="seni" src="seni/drone.webp" alt="" width="1200" height="900"><h2>Drone <span>Nekat</span></h2><p>Perangnya mainan, terbangnya beneran. Tabrakkan drone FPV ke truk plastik sebelum prajuritnya sempat kabur.</p><div class="bawah"><small><b class="lanjut"></b>Baru. Simulator, 14 misi</small><span class="main">Main</span></div></a>
   <a class="dunia" id="layar" href="bajak-laut/"><img class="seni" src="seni/layar.webp" alt="" width="1200" height="900"><h2>Layar Sihir</h2><p>Naikkan layar di laut cat air dan cari tujuh pulau. Masih purwarupa, enak buat bersantai.</p><div class="bawah"><small><b class="lanjut"></b>Berlayar</small><span class="main">Main</span></div></a>
   <a class="dunia" id="imun" href="tubuh/"><img class="seni" src="seni/imun.webp" alt="" width="1200" height="900" loading="lazy"><h2><img src="tubuh/logo.svg?v=1" alt="Imun War"></h2><p>Pimpin sel imun melawan delapan penyakit, dari luka terinfeksi sampai kanker.</p><div class="bawah"><small><b class="lanjut"></b>Strategi, 8 penyakit</small><span class="main">Main</span></div></a>
   <a class="dunia" id="benteng" href="benteng/"><img class="seni" src="seni/benteng.webp" alt="" width="1200" height="900" loading="lazy"><h2>Benteng <span>Arkana</span></h2><p>Bangun benteng, jaga wargamu dari siang sampai malam, lalu taklukkan enam istana.</p><div class="bawah"><small><b class="lanjut"></b>Strategi, 6 istana</small><span class="main">Main</span></div></a>
@@ -103,6 +106,7 @@
   // Kemajuan dibaca langsung dari simpanan tiap game (satu alamat, satu penyimpanan).
   const MAJU = {
     pulau: () => { const s = baca('pulau-langit-v1'); return s && s.rpg && s.rpg.nama ? `${s.rpg.nama}, level ${s.rpg.lvl || 1}` : ''; },
+    drone: () => { const s = baca('drone.simpan'), n = hitung(s && s.bintang); return n ? `${n} dari 14 misi selesai` : ''; },
     layar: () => { const s = baca('layarSihir.ditemukan'); return s && s.length ? `${s.length} dari 7 pulau ditemukan` : ''; },
     imun: () => { const s = baca('tubuh.simpan'), n = hitung(s && s.bintang); return n ? `${n} dari 8 penyakit sembuh` : ''; },
     benteng: () => { const s = baca('bentengArkana.v1'), n = s && s.menang ? s.menang.length : 0; return n ? `${n} dari 6 istana takluk` : ''; },
@@ -115,7 +119,7 @@
   const kabar = t => { $('kabar').textContent = t; $('kabar').style.opacity = 1; clearTimeout(kabar.t); kabar.t = setTimeout(() => { $('kabar').style.opacity = 0; }, 2200); };
   $('bagi').onclick = async () => {
     const url = location.origin + location.pathname.replace(/index\.html$/, '');
-    try { if (navigator.share) await navigator.share({ title: 'Fun Web', text: 'Enam game, langsung main di browser:', url }); else { await navigator.clipboard.writeText(url); kabar('Tautan disalin'); } } catch (e) { if (e.name !== 'AbortError') kabar(url); }
+    try { if (navigator.share) await navigator.share({ title: 'Fun Web', text: 'Tujuh game, langsung main di browser:', url }); else { await navigator.clipboard.writeText(url); kabar('Tautan disalin'); } } catch (e) { if (e.name !== 'AbortError') kabar(url); }
   };
   let ajakan = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); ajakan = e; $('pasang').hidden = false; }); addEventListener('appinstalled', () => { $('pasang').hidden = true; });
   $('pasang').onclick = async () => { if (!ajakan) return; ajakan.prompt(); await ajakan.userChoice; ajakan = null; $('pasang').hidden = true; };
