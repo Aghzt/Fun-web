@@ -104,6 +104,10 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
   - Gambar HDR dengan pascaproses sendiri: bayangan celah (SSAO), pantulan lantai (SSR), fokus lensa, pendar lampu, dan pewarnaan
     film. Di luar kaca ada kota malam hujan, ambulans, kilat, dan fajar saat laporan pagi. Mutunya turun sendiri di HP yang
     keberatan, dan bisa dipilih manual (Otomatis, Tinggi, Hemat).
+  - Tubuh yang punya berat: baju, kerudung, dan rambut panjang tiap orang disimulasikan jatuh karena gravitasi (versi tegak dan
+    versi berbaring), bantal ambles di bawah kepala, dan kain berayun saat badan bergerak.
+  - Pasien yang hidup: napas sampai ke bahu, nyeri datang bergelombang, batuk, menyeka keringat, menggaruk ruam, menutup mata
+    karena silau, melirik dokter, dan bereaksi saat bagian yang sakit diperiksa. Langkah kaki dokter dan perawat menapak.
   - 100 kasus dalam 6 stase: IGD Umum, Penyakit Dalam, Bedah & Trauma, Anak, Kebidanan, dan Jantung-Paru-Saraf. Tanda klinis muncul di badan pasien (pucat, sianosis, kuning, wajah mencong, pupil tidak sama besar, urtikaria,
     petekie, luka bakar, kejang) dan memudar kalau terapinya benar. Alat yang dipasang ikut kelihatan: sungkup, pipa napas,
     infus, kantong darah, WSD, kolar, bidai.
@@ -117,7 +121,7 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
   - Laporan pagi: konsulen bertanya soal mekanisme penyakit, lalu ada rapor. Buku saku berisi kasus dan daftar obat.
   - 24 malam (IGD Umum 9, stase lain masing-masing 3) + Jaga Bebas, tiga kecepatan waktu, tutorial di malam pertama. Kemajuan tersimpan di browser.
   - File: `js/kasus.js`, `js/kasus2.js`, `js/kasus3.js` (kasus, stase, teks medis), `js/logika.js` (simulasi tanpa DOM), `js/citra.js` (EKG dan
-    pencitraan), `js/tiga.js` (mesin 3D), `js/pasca.js` (pascaproses), `js/adegan.js` (siapa di mana, pose, alat, kamera), `js/dekal.js` (poster dinding),
+    pencitraan), `js/tiga.js` (mesin 3D), `js/pasca.js` (pascaproses), `js/gerak.js` (gerak hidup), `js/adegan.js` (siapa di mana, pose, alat, kamera), `js/dekal.js` (poster dinding),
     `js/suara.js`, `js/main.js`. Isinya disederhanakan, tanpa dosis, dan bukan pedoman medis.
   - Nama dan foto pembuat (`pembuat.jpg`) tampil di pigura dekat pintu masuk. Menggantinya cukup di `PEMBUAT`, baris atas
     `js/dekal.js`.
