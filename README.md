@@ -1,10 +1,15 @@
-# Fun Web — Pulau Langit
+# Fun Web
 
-Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + JavaScript biasa (tanpa install apa pun).
+Enam game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTML + JavaScript biasa (tanpa install apa pun).
 
 ## Isi sekarang
 
-- `index.html` + folder `js/` — game **Pulau Langit**, RPG aksi pixel art (semua gambar dibuat dengan kode):
+- `index.html` — halaman utama berisi semua game, dari dunia yang paling terang sampai yang paling gelap.
+  - Kemajuan tiap game (level, malam, akhir cerita) dibaca langsung dari simpanan game itu di browser.
+  - Menambah game: buat potretnya di `seni/`, salin satu blok `<a class="dunia">`, lalu tambah satu baris di `MAJU`.
+  - `sw.js` menyimpan halaman utama dan Pulau Langit sejak awal. Game lain tersimpan sesudah dibuka, jadi bisa dimainkan tanpa internet.
+- `pulau-langit/` — game **Pulau Langit**, RPG aksi pixel art (semua gambar dibuat dengan kode)
+  (https://aghzt.github.io/Fun-web/pulau-langit/):
   - **Bab 1 (cerita reinkarnasi):** pekerja kantoran terbangun sebagai penyihir di dunia langit,
     dipanggil oleh Nirmala, sang Paus Agung. Pulau-pulau di sekitarnya dikuasai Kabut Kelam.
   - **Pahlawan:** bermantel panjang hitam berdasi merah, memakai payung hitam tertutup sebagai tongkat sihir,
@@ -36,7 +41,7 @@ Website santai untuk membangun kota sihir di atas awan, dibuat dengan HTML + Jav
   - **Musik dan efek suara** dibuat langsung dengan Web Audio (tanpa file lagu): lagu berbeda untuk
     prolog, Pulau Rumah, penjelajahan, pulau berkabut, Cakrawala, dan pertarungan bos.
   - Tombol **layar penuh**, tombol suara, dan menu pengaturan (volume musik/efek, siang/malam, zoom, mulai ulang).
-- `js/gambar.js` (palet & sprite kota), `js/sprite-rpg.js` (sprite RPG), `js/sprite-warga.js` (sprite Cakrawala & warga),
+- File Pulau Langit: `js/gambar.js` (palet & sprite kota), `js/sprite-rpg.js` (sprite RPG), `js/sprite-warga.js` (sprite Cakrawala & warga),
   `js/suara.js` (musik & efek suara), `js/kota.js` (kota), `js/dunia.js` (pulau & jembatan),
   `js/rpg.js` (pertarungan & cerita), `js/sprite-liar.js` (sprite pulau liar & penjaga), `js/jiwa.js` (Cermin Jiwa & AI penjaga),
   `js/warga.js` (warga, toko, misi sampingan), `js/main.js` (layar, input, gambar).

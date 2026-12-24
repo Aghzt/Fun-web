@@ -1,27 +1,12 @@
-// Service worker Pulau Langit: simpan file game supaya bisa dimainkan tanpa internet.
+// Service worker Fun Web: halaman utama dan Pulau Langit disimpan sejak awal, game lain tersimpan sesudah dibuka.
 // Naikkan nomor versi setiap kali daftar file di bawah berubah.
-const CACHE = 'pulau-langit-v6';
+const CACHE = 'fun-web-v7';
 const ASSETS = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
-  './js/gambar.js',
-  './js/sprite-rpg.js',
-  './js/sprite-warga.js',
-  './js/sprite-liar.js',
-  './js/suara.js',
-  './js/kota.js',
-  './js/dunia.js',
-  './js/rpg.js',
-  './js/jiwa.js',
-  './js/warga.js',
-  './js/main.js',
-  './fonts/pixelify-sans-400.woff2',
-  './fonts/pixelify-sans-700.woff2',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-192.png',
-  './icons/icon-maskable-512.png',
+  './', './manifest.webmanifest',
+  ...['pulau', 'layar', 'imun', 'benteng', 'igd', 'kos'].map(n => `./seni/${n}.webp`), './seni/ikon-192.png', './tubuh/logo.svg',
+  ...['unbounded', 'atkinson-next', 'pixelify-sans-400', 'pixelify-sans-700', 'literata', 'antonio', 'big-shoulders', 'kalam-400'].map(n => `./fonts/${n}.woff2`),
+  './pulau-langit/', './pulau-langit/manifest.webmanifest', './pulau-langit/icons/icon-192.png',
+  ...['gambar', 'sprite-rpg', 'sprite-warga', 'sprite-liar', 'suara', 'kota', 'dunia', 'rpg', 'jiwa', 'warga', 'main'].map(n => `./pulau-langit/js/${n}.js`),
 ];
 
 self.addEventListener('install', e => {
@@ -29,36 +14,33 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
+  // Hanya hapus simpanan milik situs ini (nama lama: pulau-langit-v1 sampai v6).
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && /^(pulau-langit|fun-web)-v/.test(k)).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
-// Simpan salinan tanpa ?v=..., supaya satu file hanya punya satu salinan.
-// Hanya halaman utama game yang disimpan sebagai './'; halaman lain (mis. bajak-laut/) pakai alamatnya sendiri.
-const AKAR = new URL('./', self.location).pathname;
-function halamanUtama(u) { return u.pathname === AKAR || u.pathname === AKAR + 'index.html'; }
-function saveCopy(req, res) {
-  if (res && res.ok) {
-    const u = new URL(req.url), key = req.mode === 'navigate' && halamanUtama(u) ? './' : u.origin + u.pathname, copy = res.clone();
-    caches.open(CACHE).then(c => c.put(key, copy));
-  }
-  return res;
+// Satu file hanya punya satu salinan: versi ?v=... yang lama dihapus saat yang baru disimpan.
+function simpan(req, res) {
+  if (!res || res.status !== 200) return;
+  const u = new URL(req.url), kunci = u.origin + u.pathname.replace(/index\.html$/, '') + (req.mode === 'navigate' ? '' : u.search), salin = res.clone();
+  caches.open(CACHE).then(c => c.delete(kunci, { ignoreSearch: true }).then(() => c.put(kunci, salin))).catch(() => { /* penyimpanan penuh */ });
 }
+const ambil = (req, longgar) => { const u = new URL(req.url); return caches.open(CACHE).then(c => c.match(u.origin + u.pathname.replace(/index\.html$/, '') + (req.mode === 'navigate' ? '' : u.search), { ignoreSearch: longgar })); };
 
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-  // Semua file: coba internet dulu (supaya update cepat sampai), pakai simpanan kalau offline/lambat.
-  const fromCache = () => caches.match(req, { ignoreSearch: true }).then(r => r || (req.mode === 'navigate' && halamanUtama(new URL(req.url)) ? caches.match('./') : null));
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin || req.headers.has('range')) return;
+  // Internet dulu supaya pembaruan cepat sampai. Kalau lambat, pakai simpanan dengan versi yang persis sama;
+  // kalau putus sama sekali, versi apa pun yang ada.
   e.respondWith(new Promise(resolve => {
     let done = false;
     const finish = r => { if (!done && r) { done = true; resolve(r); } };
-    const timer = setTimeout(() => fromCache().then(finish), 4000);
-    fetch(req)
-      .then(res => { clearTimeout(timer); saveCopy(req, res); finish(res); })
-      .catch(() => { clearTimeout(timer); fromCache().then(r => { if (!done) { done = true; resolve(r || Response.error()); } }); });
+    const timer = setTimeout(() => ambil(req, false).then(finish), 4000);
+    fetch(req, req.mode === 'navigate' ? { cache: 'no-cache' } : undefined) // halaman selalu diperiksa ulang
+      .then(res => { clearTimeout(timer); simpan(req, res); finish(res); })
+      .catch(() => { clearTimeout(timer); ambil(req, true).then(r => { if (!done) { done = true; resolve(r || Response.error()); } }); });
   }));
 });

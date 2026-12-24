@@ -180,6 +180,7 @@ $('b-mode').onclick = () => { sfx('klik'); setMode(jelajah() ? 'bangun' : 'jelaj
 $('b-status').onclick = () => { if (!paused() && S.rpg.intro) { sfx('buka'); openStatus(false); } };
 $('b-plus').onclick = () => { sfx('klik'); setZoom(1); };
 $('b-minus').onclick = () => { sfx('klik'); setZoom(-1); };
+$('mn-semua').onclick = () => { save(); location.href = '../'; };
 $('b-waktu').onclick = () => { sfx('klik'); skipTo = skyAt(S.tod).dark > 0.4 ? 1.1 : 0.66; tutupMenu(); };
 
 // Layar penuh, suara, dan menu pengaturan
@@ -274,7 +275,7 @@ $('b-pasang').onclick = async () => {
   try { await ev.prompt(); } catch (e) { /* dibatalkan */ }
 };
 try {
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('../sw.js').catch(() => {});
 } catch (e) { /* service worker tidak tersedia */ }
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 
