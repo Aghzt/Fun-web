@@ -1,6 +1,6 @@
 # Fun Web
 
-Tujuh game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTML + JavaScript biasa (tanpa install apa pun).
+Delapan game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTML + JavaScript biasa (tanpa install apa pun).
 
 ## Isi sekarang
 
@@ -46,7 +46,7 @@ Tujuh game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HT
   `js/rpg.js` (pertarungan & cerita), `js/sprite-liar.js` (sprite pulau liar & penjaga), `js/jiwa.js` (Cermin Jiwa & AI penjaga),
   `js/warga.js` (warga, toko, misi sampingan), `js/main.js` (layar, input, gambar).
 - `fonts/` — huruf pixel Pixelify Sans (lisensi OFL, lihat `fonts/OFL-pixelify-sans.txt`).
-  Unbounded dan Atkinson Hyperlegible Next dipakai di `tubuh/`, Big Shoulders, IBM Plex Sans Condensed, dan Kalam di `igd/`, Antonio, Literata, Patrick Hand, dan Special Elite (Apache 2.0) di `kos/`, Bowlby One, Barlow Semi Condensed, dan VT323 di `drone/` (selebihnya OFL, lihat `fonts/OFL-*.txt`).
+  Unbounded dan Atkinson Hyperlegible Next dipakai di `tubuh/`, Big Shoulders, IBM Plex Sans Condensed, dan Kalam di `igd/`, Antonio, Literata, Patrick Hand, dan Special Elite (Apache 2.0) di `kos/`, Bowlby One, Barlow Semi Condensed, dan VT323 di `drone/`, serta Shrikhand di `warung/` (selebihnya OFL, lihat `fonts/OFL-*.txt`).
 
 - `style-preview.html` — perbandingan 6 gaya art dengan peta kota yang sama:
   1. Isometrik Cozy
@@ -168,6 +168,15 @@ Tujuh game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HT
   - File: `js/dasar.js` (matematika, medan), `js/terbang.js` (data drone, fisika), `js/dunia.js` (musuh, sinyal, ledakan, tujuan),
     `js/misi.js` (naskah), `js/gambar.js` (mesin WebGL2), `js/pasca.js` (pascaproses, layar FPV), `js/panggung.js` (kamera, asap,
     serpihan), `js/suara.js`, `js/main.js`. Empat file pertama tanpa DOM, jadi bisa dimainkan bot di Node.
+- `warung/` — **Warung Senja**, game masak dan melayani tamu yang santai (https://aghzt.github.io/Fun-web/warung/).
+  - Tanpa batas waktu dan tanpa kalah: catat pesanan, masak dengan gerakan jari, antar, ngobrol, rapikan meja, belanja.
+  - 8 resep dengan langkah iris, aduk wajan (290 butir berfisika), goreng, bakar sambil mengipas, tuang, tarik teh, dan tata piring.
+    Piring yang diantar sama persis dengan yang ditata pemain.
+  - 8 pelanggan dengan cerita bersambung lima kunjungan dan hadiah masing-masing, dua pelayan, satu kucing, senja sampai malam.
+  - Mesin turunan Kota Senja: latar kota disimpan dan digambar berkala, benda digambar berulang, ikon menu dipotret dari model aslinya.
+  - File: `js/data.js` (resep, cerita), `js/warung.js` (simulasi tamu dan pelayan), `js/masak.js` (langkah memasak), `js/shader.js`,
+    `js/gambar.js`, `js/tokoh.js` (kerangka, pose), `js/lukis.js` (wajah, spanduk), `js/suara.js`, `js/main.js`.
+    `data.js`, `warung.js`, dan logika `masak.js` tanpa DOM, jadi bisa dimainkan bot di Node.
 - `kota/` — **Kota Senja**, contoh grafik 3D bergaya mainan vinil (https://aghzt.github.io/Fun-web/kota/). Belum jadi game.
   - Empat karakter orisinal (Dimas, Laras, Om Bram, Nala) di panggung pelabuhan Nusantara, senja dan malam.
   - WebGL2 polos: kulit tembus cahaya, emas, kain batik, pantulan lantai dan air, bayangan lembut, latar buram, cahaya lampu yang dipanggang.

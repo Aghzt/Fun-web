@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Warung Senja</title>
+<meta name="description" content="Masak pelan-pelan, antar pesanan, dengarkan cerita pelanggan. Warung kecil di tepi laut, tanpa batas waktu.">
+<meta property="og:title" content="Warung Senja">
+<meta property="og:description" content="Masak pelan-pelan, antar pesanan, dengarkan cerita pelanggan. Warung kecil di tepi laut, tanpa batas waktu.">
+<meta property="og:image" content="https://aghzt.github.io/Fun-web/warung/bagikan.jpg">
+<meta name="theme-color" content="#4b2460">
+<link rel="icon" href="aset/ikon.webp">
+<link rel="stylesheet" href="gaya.css?v=1">
+</head>
+<body class="muat">
+<canvas id="kv" aria-label="Warung di tepi laut waktu senja"></canvas>
+<div id="balon" aria-live="polite"></div>
+<header id="atas"><button id="bMenu" class="bulat" aria-label="Menu jeda"><i></i><i></i><i></i></button><p id="papanHari"><span id="tHari"></span><b id="tUang"></b></p></header>
+<section id="pesanan" aria-label="Pesanan yang harus dimasak"></section>
+<p id="petunjuk" role="status"></p>
+<section id="dialog" class="kain" hidden><h2 id="dNama"></h2><p id="dSebut"></p><p id="dTeks"></p><div id="dPesan"></div><button id="dOke">Catat</button></section>
+<section id="dapur" hidden><div id="dkAtas"><button id="dkBalik" class="dua">Ke depan</button><div><h2 id="dkNama"></h2><ol id="dkLangkah"></ol></div></div><div id="dkBawah" class="kain"><p id="dkTeks"></p><div id="dkMaju"><i></i></div><button id="dkLanjut">Lanjut</button></div></section>
+<section id="sajian" hidden><div id="sjBintang"></div><h2 id="sjTeks"></h2></section>
+<main id="judul"><p id="jHari"></p><div id="jPilih" role="radiogroup" aria-label="Pilih pelayan"><button role="radio" data-s="sekar">Sekar</button><button role="radio" data-s="bima">Bima</button></div><button id="jMulai">Buka warung</button><a href="../">Semua game</a></main>
+<div id="lembar" class="lembar" hidden><section class="kain"></section></div>
+<div id="muat" role="status"><h1>Warung Senja</h1><p>Menyalakan kompor</p><div><i></i></div></div>
+<script src="js/shader.js?v=1"></script>
+<script src="js/lukis.js?v=1"></script>
+<script src="js/gambar.js?v=1"></script>
+<script src="js/tokoh.js?v=1"></script>
+<script src="js/data.js?v=1"></script>
+<script src="js/warung.js?v=1"></script>
+<script src="js/masak.js?v=1"></script>
+<script src="js/suara.js?v=1"></script>
+<script src="js/main.js?v=1"></script>
+</body>
+</html>
