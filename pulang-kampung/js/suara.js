@@ -1,7 +1,7 @@
 // Musik menurut jam dan cuaca, suasana alam menurut tempat, dan bunyi pendek. Semua dibuat sendiri dari rumus, lihat sumber/suara/.
 'use strict';
 const Suara = (() => {
-  let C = null, U, gS, gM, gA, I = null, bf = null, off = 0, minta = 'judul', kini = null, tm = 0, dalam = false, paksa = null; const buf = {}, akhir = {}, RG = {}, AL = {}, V_ = 1;
+  let C = null, U, gS, gM, gA, I = null, bf = null, off = 0, minta = 'judul', kini = null, tm = 0, dalam = false, paksa = null; const buf = {}, akhir = {}, RG = {}, AL = {}, V_ = 2;
   // panjang putaran dihitung dari tempo dan jumlah birama
   const LAGU = { judul: [80, 24], pagi: [96, 24], siang: [88, 24], sore: [72, 20], malam: [62, 16], hujan: [70, 16], pesta: [126, 24], lampion: [66, 16] }, pj = n => Math.round(LAGU[n][1] * 16 * (60 / LAGU[n][0] / 4) * 44100) / 44100;
   const TETAP = new Set(['klik', 'koin', 'dapat', 'tugas', 'resep', 'senang', 'sapa', 'cerita', 'pagi', 'tidur', 'tolak', 'gigit', 'hitung', 'peluit', 'gong', 'gitar', 'lonceng', 'radio']);

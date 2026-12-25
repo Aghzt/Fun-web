@@ -1,6 +1,6 @@
 # Fun Web
 
-Dua belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTML + JavaScript biasa (tanpa install apa pun).
+Tiga belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTML + JavaScript biasa (tanpa install apa pun).
 
 ## Isi sekarang
 
@@ -46,7 +46,7 @@ Dua belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat denga
   `js/rpg.js` (pertarungan & cerita), `js/sprite-liar.js` (sprite pulau liar & penjaga), `js/jiwa.js` (Cermin Jiwa & AI penjaga),
   `js/warga.js` (warga, toko, misi sampingan), `js/main.js` (layar, input, gambar).
 - `fonts/` — huruf pixel Pixelify Sans (lisensi OFL, lihat `fonts/OFL-pixelify-sans.txt`).
-  Unbounded dan Atkinson Hyperlegible Next dipakai di `tubuh/`, Big Shoulders, IBM Plex Sans Condensed, dan Kalam di `igd/`, Protest Strike di `tarung/` dan `balap-senja/`, Federo, Alegreya, Alegreya Sans, dan Patrick Hand di `manusia-kaca/`, B612 dan Kalam di `meja-operasi/`, Antonio, Literata, Patrick Hand, dan Special Elite (Apache 2.0) di `kos/`, Bowlby One, Barlow Semi Condensed (juga di `balap-senja/`), dan VT323 di `drone/`, serta Shrikhand di `warung/` (selebihnya OFL, lihat `fonts/OFL-*.txt`).
+  Unbounded dan Atkinson Hyperlegible Next dipakai di `tubuh/`, Big Shoulders, IBM Plex Sans Condensed, dan Kalam di `igd/`, Londrina Solid dan Karla di `pulang-kampung/`, Protest Strike di `tarung/` dan `balap-senja/`, Federo, Alegreya, Alegreya Sans, dan Patrick Hand di `manusia-kaca/`, B612 dan Kalam di `meja-operasi/`, Antonio, Literata, Patrick Hand, dan Special Elite (Apache 2.0) di `kos/`, Bowlby One, Barlow Semi Condensed (juga di `balap-senja/`), dan VT323 di `drone/`, serta Shrikhand di `warung/` (selebihnya OFL, lihat `fonts/OFL-*.txt`).
 
 - `style-preview.html` — perbandingan 6 gaya art dengan peta kota yang sama:
   1. Isometrik Cozy
@@ -191,6 +191,13 @@ Dua belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat denga
   - Jelajah: lapisan bisa dibuat padat, sinar-X, atau disembunyikan, badan bisa dibelah dari tiga arah, dan bagian bisa dicari.
   - Model tubuh dari BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Jepang. Berkas `aset/raga.bin.gz` dibagikan dengan lisensi yang sama, lihat `aset/LISENSI.txt`.
   - File: `js/bagian.js` (isi tiap bagian), `js/soal.js`, `js/bab.js` (kelompok pasang dan kamera), `js/shader.js`, `js/gambar.js` (mesin WebGL2), `js/papan.js` (simulasi, bisa diuji di Node), `js/suara.js`, `js/main.js`. `sumber/` berisi skrip pembuat model dan bot penguji.
+- `pulang-kampung/` — **Pulang Kampung**, game santai hidup di kampung (https://aghzt.github.io/Fun-web/pulang-kampung/).
+  - Nenek Ratih berobat lutut ke kota dan menitipkan rumahnya di Kampung Randu. Cucunya merawat kebun, memperbaiki rumah, dan menghidupkan lagi kampung yang mulai sepi.
+  - Berkebun (15 tanaman, 4 musim, sawah), mancing (20 ikan di sungai, laut, dan kolam), menangkap serangga (12), memasak (14 resep), beternak, mencari barang, dan menghias rumah serta halaman (sekitar 50 perabot).
+  - 16 tetangga dari game Senja lain dengan jadwal harian sendiri, permintaan, kesukaan, dan dua cerita masing-masing. Tujuh proyek gotong royong membuka tempat baru. Empat acara tahunan: lomba layangan, 17-an, malam lampion, dan syukuran panen.
+  - Satu hari sekitar 12 menit. Cahaya, cuaca, musim, musik, dan suara alam ikut jam. Tidak ada kalah, dan tersimpan otomatis tiap tidur.
+  - Sentuh (geser jempol atau ketuk tujuan, satu tombol yang menyesuaikan keadaan) dan kibor (WASD, spasi, I, C, M, Q, R).
+  - File: `js/data.js` (barang, tanaman, harga), `js/warga.js` (cerita, jadwal), `js/aturan.js` (aturan main, tanpa DOM), `js/peta.js` (tanah, jalur), `js/jala.js` (rumah, pohon), `js/shader.js` dan `js/gambar.js` (WebGL2), `js/dunia.js`, `js/laku.js` (tindakan, warga), `js/acara.js`, `js/ui.js`, `js/suara.js`, `js/main.js`. Tokoh dan pose dasar memakai berkas `tarung/`. Cara membuat ulang aset dan uji ada di `sumber/BACA.md`.
 - `tarung/` — **Tarung Senja**, tarung arena 3D satu lawan satu (https://aghzt.github.io/Fun-web/tarung/).
   - 18 petarung karangan sendiri dari Warung Senja dan Balap Senja, masing-masing dengan gaya pukul, dua jurus, dan pamungkas sinematik sekitar 7 detik. Lila si putri duyung melayang dan memukul dengan ekor dan trisula, Belang si kucing mencakar.
   - Combo, lempar ke atas, sapu kaki, tangkis tepat, tukar badan, jurus kedua (tahan Jurus), pukulan berat (tahan Serang), cengkeram (tangkis lalu Serang), bantuan teman, dan bangkit saat nyawa tipis. Barang jatuh ke arena (es kelapa, sate, sambal, es teh, bangku, paket) dan bahaya arena ditandai lingkaran merah.

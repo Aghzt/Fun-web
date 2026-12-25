@@ -112,7 +112,7 @@ class Kampung {
   cekTugas() { if (this.lagiCek) return; this.lagiCek = true; for (; ;) { const t = this.tugasKini(); if (!t || !t.cek(this)) break; this.S.tugas++; if (t.beri) for (const [i, n] of t.beri) this.beri(i, n); if (t.uang) this.S.uang += t.uang; this.kabar('tugas', { t }); } this.lagiCek = false; }
   semuaJadi() { return Object.keys(GOTONG).every(k => this.jadi(k)) && this.S.rumah >= 2; }
   // ---------------------------------------------------------------- simpanan
-  simpan() { try { localStorage.setItem(KUNCI_SIMPAN, JSON.stringify(this.S)); return true; } catch (e) { return false; } } static muat() { try { const S = JSON.parse(localStorage.getItem(KUNCI_SIMPAN) || 'null'); if (!S || !S.v || !S.hari) return null; const D = Kampung.bawaan || {}; return new Kampung({ ...D, ...S }); } catch (e) { return null; } }
+  simpan() { try { localStorage.setItem(KUNCI_SIMPAN, JSON.stringify(this.S)); return true; } catch (e) { return false; } } static muat() { try { const S = JSON.parse(localStorage.getItem(KUNCI_SIMPAN) || 'null'); if (!S || !S.v || !S.hari) return null; for (const k of ['dalam', 'halaman']) if (Array.isArray(S[k])) S[k] = S[k].filter(h => h && PERABOT[h.n]); if (Array.isArray(S.tas)) S.tas = S.tas.filter(t => t && BARANG[t.i] && t.n > 0); const D = Kampung.bawaan || {}; return new Kampung({ ...D, ...S }); } catch (e) { return null; } }
 }
 // ukuran tapak perabot dalam meter, mengikuti putarannya
 const UKURAN = {}, ukuran = (p, h) => { const u = UKURAN[p.id] || [.8, .8], b = Math.round((h || 0) / (Math.PI / 2)) % 2; return b ? [u[1], u[0]] : u; };
