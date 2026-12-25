@@ -397,12 +397,12 @@ if nm=='biru': # dokter pirang bersemburat biru
         for i,(a,l) in enumerate(L_): (HB if (i==1 or (s>0 and i==3)) else H).append(halus([S(6+s*3,30+3*i,.045),S(6+(a-6)*.55,42+3*i,.098-.006*i),S(a,l-10,.082-.008*i),S(a+s*(13 if i<3 else 4),l+(8 if i<2 else 14),.062)],[.052,.074,.062,.008]))
     H.append(halus([S(2,22,.05),(.02,2.04,.10),(-.10,2.14,.12),(-.17,2.10,.20)],[.030,.024,.015,.004])); HB.append(halus([S(-6,24,.05),(-.09,2.00,.16),(-.20,2.06,.20),(-.26,1.99,.28)],[.028,.022,.014,.004])); H.append(halus([S(20,16,.06),(.17,2.03,-.02),(.31,2.07,-.05),(.40,2.00,-.08)],[.030,.024,.015,.004]))
     for a in range(0,360,60): H.append(halus([S(a,3,.055),S(a+6,20,.078),S(a+10,42,.066)],[.070,.088,.050]))
-    gr=([0,.10,.2,.34,.43,.54,.7,1],[1.79,1.78,1.70,1.52,1.33,1.18,1.10,1.08]); ram=lambda p:rambut(p,H,.034,gr,.022); B('rambut',ram,(-.70,.96,-.70),(.70,2.20,.60),'#e9b765',RAM,0,'kepala',178,8600,lambda V,c:c*(.92+.30*np.clip((V[:,1:2]-1.6)/.4,0,1)))
+    gr=([0,.10,.2,.34,.43,.54,.7,1],[1.79,1.78,1.70,1.52,1.33,1.18,1.10,1.08]); ram=lambda p:rambut(p,H,.034,gr,.022); B('rambut',ram,(-.70,.96,-.70),(.70,2.20,.60),'#e39f56',RAM,0,'kepala',178,8600,lambda V,c:c*(.92+.30*np.clip((V[:,1:2]-1.6)/.4,0,1)))
     def rb(p):
         o=None
         for P,R in HB: d=ruas(p,P,[x*.90+.010*(x>.02) for x in R]); o=d if o is None else np.minimum(o,d)
         return o
-    B('semburat',rb,(-.72,.96,-.72),(.72,2.14,.60),'#6f9fe0',RAM,0,'kepala',165,3800); B('anting',lambda p:np.minimum(torus(cer(p),(.468,1.262,.020),.030,.0095,0),torus(cer(p),(.462,1.268,-.040),.028,.0095,0)),(-.52,1.20,-.10),(.52,1.32,.08),'#1d1b26',KILAP,0,'kepala',170,900)
+    B('semburat',rb,(-.72,.96,-.72),(.72,2.14,.60),'#6a9ae2',RAM,0,'kepala',165,3800); B('anting',lambda p:np.minimum(torus(cer(p),(.468,1.262,.020),.030,.0095,0),torus(cer(p),(.462,1.268,-.040),.028,.0095,0)),(-.52,1.20,-.10),(.52,1.32,.08),'#1d1b26',KILAP,0,'kepala',170,900)
     B('alisT',lambda p:p[...,0]*0+1,(0,0,0),(1,1,1),'#000000') if 0 else None
     scrubv('#1f8f74'); B('jas',lambda p:jas(p,.24,.080,gulung=1),(-.60,.18,-.40),(.60,1.12,.40),'#eceaf2',KAIN,1,'badanlengan',185,8200); B('lipat',lambda p:np.maximum(np.abs(ruas(cer(p),[BH,SK,PG],[.128,.116,.106])-.006)-.015,np.abs((cer(p)-np.array(PG,f4))@_UB+.112)-.034)-.004,(-.58,.52,-.10),(.58,.80,.22),'#f7f5fb',KAIN,1,'badanlengan',150,1900); kerahjas('#f4f2f8'); stetoskop('#9aa1ac')
     B('kuku',lambda p:(lambda q:np.minimum.reduce([elip(q,np.array(PG)+(.012+dx*.9+dx*.18+.004,-.090-l*.72-.004,.022+.006*i+.016+.010),(.0105,.013,.009)) for i,(dx,l) in enumerate(((-.030,.058),(-.006,.070),(.018,.066),(.040,.050)))]))(cer(p)),(-.52,.40,.08),(.52,.50,.18),'#1b1822',KILAP,0,'lengan',230,700)
