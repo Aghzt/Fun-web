@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Meja Operasi: simulasi bedah untuk koas dan residen</title>
+<meta name="description" content="Simulasi operasi 3D dari status pasien sampai laporan operasi. Buka dinding perut lapis demi lapis, klem, ligasi, jahit, dengan checklist WHO dan penilaian OSATS.">
+<meta property="og:title" content="Meja Operasi: simulasi bedah untuk koas dan residen">
+<meta property="og:description" content="Buka dinding perut lapis demi lapis, klem, ligasi, jahit, lalu tulis laporan operasinya.">
+<meta property="og:image" content="https://aghzt.github.io/Fun-web/meja-operasi/bagikan.jpg">
+<meta name="theme-color" content="#0a231f">
+<link rel="icon" href="aset/ikon.webp">
+<link rel="stylesheet" href="gaya.css?v=1">
+</head>
+<body>
+<canvas id="k" aria-label="Lapangan operasi"></canvas>
+<div id="label"></div>
+<i id="tuntun" hidden></i>
+<header id="monitor" hidden><button id="bKeluar" aria-label="Keluar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><canvas id="ekg" aria-hidden="true"></canvas><dl><div class="hr"><dt>Nadi</dt><dd id="vHR">--</dd></div><div class="td"><dt>TD</dt><dd id="vTD">--</dd></div><div class="sp"><dt>SpO2</dt><dd id="vSP">--</dd></div><div class="dr"><dt>Darah</dt><dd id="vDR">0</dd></div></dl><button id="bAtur" aria-label="Pengaturan"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5"/></svg></button></header>
+<section id="langkah" hidden aria-live="polite"></section>
+<div id="ucap" role="status"></div>
+<section id="simpul" hidden><button type="button"><svg viewBox="0 0 120 120"><circle class="a" cx="60" cy="60" r="50"/><path class="z" d=""/><circle class="b" cx="60" cy="60" r="50" pathLength="100"/></svg><span>Tahan</span></button><p>Kencangkan simpul. Lepas saat jarum masuk daerah hijau.</p></section>
+<footer id="baki" hidden></footer>
+<main id="layar"></main>
+<div id="lembar" hidden><section></section></div>
+<div id="muat" role="status"><h1>Meja Operasi</h1><p>Menyiapkan alat steril</p><div><i></i></div></div>
+<script src="../layar-penuh.js?v=1"></script>
+<script src="js/jaringan.js?v=1"></script>
+<script src="js/shader.js?v=1"></script>
+<script src="js/gambar.js?v=1"></script>
+<script src="js/alat.js?v=1"></script>
+<script src="js/terbuka.js?v=1"></script>
+<script src="js/apendiks.js?v=1"></script>
+<script src="js/naskah.js?v=1"></script>
+<script src="js/hernia.js?v=1"></script>
+<script src="js/laparo.js?v=1"></script>
+<script src="js/lab.js?v=1"></script>
+<script src="js/suara.js?v=1"></script>
+<script src="js/main.js?v=1"></script>
+</body>
+</html>
