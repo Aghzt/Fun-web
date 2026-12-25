@@ -8,8 +8,8 @@ B('kayugelondong',lambda p:np.minimum.reduce([silinder(p,(-.42,.13,-.09),(.42,.1
 B('rantingan',lambda p:np.minimum.reduce([kapsul(p,a,b,.035,.018) for a,b in(((-.35,.04,-.1),(.35,.07,.12)),((-.25,.05,.22),(.30,.05,-.18)),((.05,.07,.02),(.22,.22,.18)),((-.12,.06,.05),(-.28,.18,-.12)))]),(-.42,-.02,-.3),(.42,.28,.3),'#8a6848',KAYU,72,260)
 B('rumputliar',hl([((x*.04,.0,z*.04),(x*.26,.30+.10*(i%3),z*.26),.034,.009,.03,.3,.4) for i,(x,z) in enumerate([arah(i,10,.2) for i in range(10)])]+[((0,0,0),(.05,.52,.04),.03,.009),((.02,0,.02),(-.08,.46,.06),.03,.009)]),(-.36,-.02,-.36),(.36,.58,.36),'#6a9a3a',DAUN,80,520,naik('#b4d05a',.1,.5))
 # gundukan tanah kebun: kering; versi basah diwarnai saat dipakai
-def bedeng(p): q=np.abs(p); r=smaks(smaks(q[...,0]-.47,q[...,2]-.47,.10),np.abs(Y(p)+.02)-.10-.022*np.cos(X(p)*25)*(q[...,0]<.42),.07); return r*.8
-B('bedeng',bedeng,(-.52,-.14,-.52),(.52,.16,.52),'#8a5a38',KAIN,64,900,lambda V,c:mixw(c,'#6a4128',np.clip(-np.cos(V[:,0:1]*25)*.6+.1,0,.7)*(V[:,1:2]>.03)))
+def bedeng(p): q=np.abs(p); g=.020*np.sin(X(p)*17+np.sin(Z(p)*9)*.8)*np.sin(Z(p)*15+1)+.012*np.sin(X(p)*31+Z(p)*23); r=smaks(smaks(q[...,0]-.485,q[...,2]-.485,.16),np.abs(Y(p)+.03)-.10-.018*np.cos(X(p)*12.6)-g*(q[...,0]<.44),.09); return r*.75
+B('bedeng',bedeng,(-.52,-.14,-.52),(.52,.16,.52),'#8f6c50',KAIN,64,760,lambda V,c:mixw(c,'#6b4c38',np.clip((.075-V[:,1:2])*14,0,.85)))
 B('lumpurpadi',lambda p:elip(p,(0,0,0),(.22,.06,.22)),(-.26,-.08,-.26),(.26,.1,.26),'#5a4030',KAIN,36,160)
 # jamur hutan, rebung, pakis, melati, kerang, keong, bintang laut
 B('i_jamur',lambda p:np.minimum.reduce([gab([smaks(elip(p,(x,h,z),(R,R*.72,R)),h-.03*R-Y(p),.02),kapsul(p,(x*.8,0,z*.8),(x,h,z),R*.32,R*.24)],.02) for x,z,h,R in((0,0,.20,.135),(.13,.08,.12,.08),(-.11,.09,.10,.07))]),(-.24,-.03,-.18),(.26,.34,.22),'#f2e4cc',KAIN,72,700,lambda V,c:mixw(c,'#d8632c',np.clip((V[:,1:2]-.10-np.hypot(V[:,0:1],V[:,2:3])*.0)*0+((V[:,1:2]>.205)|((V[:,1:2]>.122)&(np.abs(V[:,0:1])>.07)))*1.,0,1)))

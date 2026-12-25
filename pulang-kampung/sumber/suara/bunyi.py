@@ -1,0 +1,56 @@
+# bunyi.py efek | s-siang s-malam s-hujan s-laut s-air : bunyi pendek dan suasana alam Pulang Kampung. Alatnya milik Balap Senja.
+import sys,os,json,importlib.util; sys.dont_write_bytecode=True; SB=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../balap-senja/sumber/suara'); sys.path.insert(0,SB)
+from alat import *
+_s=importlib.util.spec_from_file_location('efb',os.path.join(SB,'efek.py')); efb=importlib.util.module_from_spec(_s); _s.loader.exec_module(efb); kan,taruh,sapu,letup,ruang,rapi=efb.kan,efb.taruh,efb.sapu,efb.letup,efb.ruang,efb.rapi
+O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../aset/'); E={}; H=lambda s:hz(nada(s))
+def ef(n,f,k=1):
+    for i in range(k): E[n+(str(i+1) if i else '')]=(lambda i=i:f(i))
+def urut(L,alat,j=.09,d=1.,v=.5): x=kan(j*len(L)+d); [taruh(x,alat(H(q),d),i*j,v) for i,q in enumerate(L)]; return x
+bn=lambda d,a,b,l:bp(desis(int(d*SR)),a,b)*np.exp(-T(d)/l)          # desis pendek
+tk=lambda d,f,l,v=1:np.sin(fase(f*(1+.5*np.exp(-T(d)/.01))))*np.exp(-T(d)/l)*v  # ketukan tumpul
+suling_=lambda f,d:suling(f,.34)
+# antarmuka
+ef('klik',lambda i:tulang(H('a5'),.12,.6)); ef('tolak',lambda i:urut(['e4','c4'],gambang,.09,.25)); ef('taruh',lambda i:tk(.16,190,.04)+bn(.16,300,2400,.012)*.9); ef('taruhP',lambda i:tk(.26,130,.06)+bn(.26,200,1600,.025)*1.1+taruh(kan(.26),tulang(420,.18,.4),.03)); ef('kertas',lambda i:sum(taruh(kan(.5),bn(.12,1800,9000,.03)*(.5+R.rand()),R.rand()*.32) for _ in range(5)))
+ef('koin',lambda i:taruh(lonceng(H('b6'),.5,.5),lonceng(H('e7'),.42,.6),.07)); ef('dapat',lambda i:urut(['c5','e5','g5','c6'],marimba,.07,.5)); ef('tugas',lambda i:ruang(urut(['f5','a5','c6','f6'],kotakm,.10,1.0)+urut(['f4','a4','c5','f5'],marimba,.10,1.0,.4),.6,.14)); ef('resep',lambda i:ruang(urut(['g5','c6','e6'],kotakm,.09,.9),.6,.12)); ef('senang',lambda i:urut(['a5','d6','f#6'],angklung,.08,.22)); ef('sapa',lambda i:urut([['c5','g5'],['d5','a5'],['e5','c6']][i],marimba,.09,.3),3); ef('cerita',lambda i:ruang(urut(['c5','f5','a5','g5'],kotakm,.22,1.6),1.2,.22)); ef('pagi',lambda i:ruang(urut(['c5','f5','a5','c6','a5'],suling_,.20,.5),.9,.16)); ef('tidur',lambda i:ruang(urut(['a5','f5','d5','c5'],kotakm,.26,1.6),1.2,.2)); ef('jepret',lambda i:taruh(bn(.2,1500,9000,.012),bn(.1,1200,8000,.014)*.8,.075))
+# kebun dan alat
+ef('petik',lambda i:tk(.12,420+60*i,.025,.6)+bn(.12,1600,7000,.02)*.8,3); ef('panen',lambda i:taruh(bn(.3,900,6000,.05)*1.0+tk(.3,260,.03,.5),marimba(H(['c5','d5','e5'][i]),.22,.5),.05),3); ef('tanam',lambda i:taruh(bn(.26,300,1800,.03),bn(.18,260,1500,.04)*.7,.09)+tk(.26,140,.03,.5),2)
+ef('cangkul',lambda i:tk(.30,96+8*i,.05,.9)+bn(.30,220,1500,.055)*1.3+taruh(kan(.30),bn(.22,900,4200,.05)*.5,.03),3); ef('siram',lambda i:sum(taruh(kan(.62),letup(.05,700+R.rand()*1700,1100+R.rand()*2200,.25),R.rand()*.5) for _ in range(26))+taruh(kan(.62),sapu(.55,1500,3600,.8,.08)*.55,.02),2); ef('sabit',lambda i:taruh(sapu(.24,1400,5200,1.1,.03)*.8,bn(.2,2200,9000,.03)*1.2,.07),3); ef('batu',lambda i:modal(980-90*i,.34,[(1,1,.05),(1.7,.6,.035),(2.9,.5,.02),(4.4,.3,.012)],.9,(1500,8000))+tk(.34,120,.04,.7),3); ef('kapak',lambda i:tk(.30,150-10*i,.05,.9)+modal(520+40*i,.3,[(1,1,.05),(2.2,.6,.03),(3.7,.3,.02)],.8,(900,5000))*.8,3); ef('ayun',lambda i:sapu(.26,500+120*i,2600,.8,.07),2); ef('daun',lambda i:sum(taruh(kan(.75),bn(.12,1700,8000,.03)*(.3+R.rand()*.5),R.rand()*.6) for _ in range(16)),2); ef('tangkap',lambda i:taruh(sapu(.18,900,3200,.9,.02),marimba(H('g5'),.3,.6),.10)); ef('jatuh',lambda i:tk(.2,170,.03,.8)+bn(.2,300,2000,.03)*.7,2)
+ef('duduk',lambda i:tk(.22,150,.03,.5)+bp(desis(int(.22*SR)),300,1400)*np.exp(-T(.22)/.06)*.6); ef('pintu',lambda i:taruh(taruh(kan(.7),tenggorok(.34,lambda t:150+70*np.sin(9*t),[(lambda t:700+0*t,300,1.),(lambda t:1700+0*t,400,.5)],.03,.1,18)*.4,0),tk(.25,110,.05,1.)+bn(.25,250,1800,.03),.40)); ef('masak',lambda i:hp(desis(int(1.5*SR)),2600)*np.minimum(1,T(1.5)/.1)*np.minimum(1,(1.5-T(1.5))/.4)*.45+sum(taruh(kan(1.5),bn(.03,2000,9000,.005)*1.2,R.rand()*1.3) for _ in range(30))+sum(taruh(kan(1.5),panci(1100,.3,.35),.25+j*.42) for j in range(3))); ef('makan',lambda i:sum(taruh(kan(.7),bn(.08,900,6000,.015)*1.2+tk(.08,300,.012,.4),j*.17) for j in range(3))); ef('kriuk',lambda i:sum(taruh(kan(.26),bn(.05,1800,10000,.006)*(1-.12*j),j*.024+R.rand()*.01) for j in range(7)),3)
+# langkah
+ef('langkah_rumput',lambda i:bn(.12,1200+200*i,5200,.022)*.8,3); ef('langkah_tanah',lambda i:bn(.11,400+80*i,2400,.016)*1.+tk(.11,130,.015,.35),3); ef('langkah_pasir',lambda i:bp(desis(int(.16*SR)),900,3600)*np.sin(PI*T(.16)/.16)**1.5*.8,3); ef('langkah_kayu',lambda i:tk(.14,190+24*i,.022,.9)+modal(480+50*i,.14,[(1,1,.02),(2.3,.4,.012)],.3)*.5,3)
+# memancing
+ef('plung',lambda i:letup(.18,260,820,.9)+taruh(kan(.18),bn(.12,900,5000,.02)*.6,.01)); ef('cuit',lambda i:letup(.09,700,1200,.7)); ef('gigit',lambda i:taruh(taruh(kan(.5),letup(.14,320,900,.9),0),marimba(H('a5'),.3,.7),.06)+taruh(kan(.5),marimba(H('d6'),.3,.7),.15)); ef('gulung',lambda i:sum(taruh(kan(.5),bn(.012,2500,9000,.003),j*.028)*1. for j in range(16))); ef('byur',lambda i:sapu(.8,900,3800,.7,.03)*1.2*np.exp(-T(.8)/.24)+taruh(kan(.8),letup(.24,180,620,.8),.0)+sum(taruh(kan(.8),letup(.06,600+R.rand()*900,1200+R.rand()*900,.35),.15+R.rand()*.45) for _ in range(9))); ef('putus',lambda i:taruh(petik(H('g5'),.35,.8,.8,.98),petik(H('c5'),.4,.7,.6,.985),.10))
+# hewan
+def _meong(i): q=.62-.08*i; g=lambda t:np.interp(t/q,[0,.25,.7,1],[520,720,640,430])*(1+.05*i); return tenggorok(q,g,[(lambda t:np.interp(t/q,[0,.4,1],[700,1300,800]),260,1.),(lambda t:np.interp(t/q,[0,.4,1],[1700,2600,1900]),400,.7)],.05,.14,22,.04)
+ef('meong',_meong,2); ef('ayam',lambda i:sum(taruh(kan(.7),tenggorok(.10+.10*(j==3),lambda t:480+120*np.sin(PI*t/.15)+60*i,[(lambda t:900+0*t,260,1.),(lambda t:2100+0*t,420,.7)],.01,.04,18,.05),j*.14) for j in range(4)),2); ef('bebek',lambda i:sum(taruh(kan(.62),tenggorok(.16,lambda t:260-50*t/.16,[(lambda t:900+0*t,200,1.),(lambda t:1500+0*t,240,.9),(lambda t:2900+0*t,400,.5)],.01,.05,26,.12),j*.21) for j in range(2+i)),2); ef('kambing',lambda i:tenggorok(.75,lambda t:300*(1+.05*np.sin(2*PI*11*t)),[(lambda t:750+0*t,220,1.),(lambda t:1700+0*t,320,.7)],.04,.2,26,.06)*(1+.5*np.sin(2*PI*11*T(.75))),2)
+# benda rumah
+ef('radio',lambda i:lp(hp(ruang(urut(['c5','f5','a5','g5','f5','c5','d5','f5'],suling_,.26,.5),.4,.1),420),2600)*1.); ef('tv',lambda i:bn(.7,1500,7000,.25)*.5+taruh(kan(.7),np.sin(2*PI*1000*T(.3))*.25,.3)); ef('gong',lambda i:gong(66,1,3.6)); ef('gitar',lambda i:sum(taruh(kan(2.4),petik(H(q),2.,.5,.45,.997),j*.045) for j,q in enumerate(['f3','c4','f4','a4','c5']))); ef('lonceng',lambda i:lonceng(H('g6'),1.4,.7))
+# acara
+ef('angin',lambda i:sapu(1.4,300,900,.6,.5)*np.sin(PI*T(1.4)/1.4)); ef('lompat',lambda i:letup(.22,220,620,.8)+bn(.22,500,3000,.03)*.4,2); ef('gedebuk',lambda i:tk(.26,90,.05,1.)+bn(.26,200,1400,.04)*.9); ef('hitung',lambda i:marimba(H('c5'),.3)); ef('peluit',lambda i:np.sin(fase(2650*(1+.03*np.sign(np.sin(2*PI*34*T(.55))))))*amplop(int(.55*SR),.01,0,1,.06)*.6); ef('luput',lambda i:sapu(.18,900,400,.8,.03)); ef('angkot',lambda i:lp(tambah(62,2.6,saw,lambda t:500+260*t,geser=lambda t:1+.22*t,K=20),900)*np.minimum(1,T(2.6)/.15)*np.minimum(1,(2.6-T(2.6))/1.4)*(1+.35*np.sin(2*PI*17*T(2.6)))+taruh(kan(2.6),(tambah(415,.16,saw,lambda t:3000)+tambah(523,.16,saw,lambda t:3000))*.35,.5))
+def _tepuk(d,k): x=kan(d); [taruh(x,bn(.05,900+R.rand()*900,4200,.009)*(.3+R.rand()*.5),R.rand()**.8*(d-.08)) for _ in range(k)]; return x*np.minimum(1,(d-T(d))/.5)
+ef('tepuk',lambda i:_tepuk(1.7,130)); ef('sorak',lambda i:_tepuk(2.2,170)+sum(taruh(kan(2.2),(lambda f,q:tenggorok(q,lambda t:f*np.interp(t/q,[0,.3,1],[1,1.35,1.1]),[(lambda t:800+0*t,200,1.),(lambda t:1500+0*t,300,.7)],.05,.3,18,.05))(200+R.rand()*260,.7+R.rand()*.6)*.22,R.rand()*.7) for _ in range(12)))
+# gumam: suku kata pendek untuk tiap warga, nadanya diatur saat diputar
+def _gm(i): a,b=[(700,1200),(420,1900),(350,900),(560,1700),(480,1050)][i]; q=.085; return tenggorok(q,lambda t:210*np.interp(t/q,[0,.5,1],[1,1.08,.95]),[(lambda t:a+0*t,150,1.),(lambda t:b+0*t,220,.6)],.012,.03,20)
+ef('gumam',_gm,5)
+def suasana(nm):
+    d=14.; p=Pita(d); N=p.n; o=np.zeros((2,N)); st=lambda f:np.stack([efb.bulat(np.concatenate([f(),f()])[:N+int(.4*SR)],N) for _ in(0,1)]); acak=lambda n,f,v:[p.t('o',f(),R.rand()*d,v*(.5+.5*R.rand()),R.rand()*1.8-.9) for _ in range(n)]; ns=lambda lo,hi,m=.5,l=.6:st(lambda:bp(desis(N),lo,hi)*(1+m*np.clip(lp(desis(N),l)*50,-1,1)))
+    kicau=lambda:(lambda f,q:np.sin(fase(f*(1+.16*np.sin(2*PI*(8+R.rand()*8)*T(q)))))*np.sin(PI*T(q)/q)**1.2*.8)(2500+R.rand()*2000,.12+R.rand()*.25); cuit3=lambda:(lambda f:sum(taruh(kan(.6),np.sin(fase(f*(1+.20*np.sin(PI*T(.08)/.08))))*np.sin(PI*T(.08)/.08),j*.13) for j in range(3)))(2300+R.rand()*1500)
+    if nm=='siang': o+=ns(260,1500,.7,.4)*.10; acak(26,kicau,.05); acak(9,cuit3,.055); acak(2,efb.ayam,.045); acak(2,lambda:tenggorok(.5,lambda t:430-60*t,[(lambda t:500+0*t,120,1.)],.05,.2,5),.05)
+    if nm=='malam':
+        o+=ns(200,800,.6,.3)*.07
+        for f,g in((4050,16),(4600,20),(5200,12)): e=np.clip(np.sin(2*PI*round(g*d)/d*np.arange(N)/SR),0,1)*np.clip(np.sin(2*PI*round(.40*d+f/2500)/d*np.arange(N)/SR+f)*1.6,0,1); x=np.sin(2*PI*round(f*d)/d*np.arange(N)/SR)*e*.030; o+=np.stack([x*(f!=4050),x*(f!=5200)])
+        acak(26,lambda:tenggorok(.17,lambda t:240+R.rand()*30+0*t,[(lambda t:560+0*t,120,1.),(lambda t:1400+0*t,200,.6)],.01,.05,16,.02)*np.clip(np.sin(2*PI*34*T(.17)),0,1),.08); acak(2,lambda:np.concatenate([tenggorok(.28,lambda t:330+0*t,[(lambda t:360+0*t,90,1.)],.05,.12,5),kan(.14),tenggorok(.55,lambda t:320-20*t,[(lambda t:360+0*t,90,1.)],.06,.3,5)]),.07)
+    if nm=='hujan': o+=st(lambda:hp(desis(N),1500))*.16; o+=ns(300,2200,.25,.6)*.12; acak(420,lambda:letup(.035,900+R.rand()*2600,1200+R.rand()*3000,.6),.055); acak(1,lambda:lp(desis(int(3.*SR)),170)*np.sin(PI*T(3.)/3.)**.7*6.,.18)
+    if nm=='laut':
+        for i in range(3): e=np.interp((np.arange(N)/SR-i*d/3)%d,[0,1.8,2.9,5.6,d],[0,1,.7,.07,0]); o+=ns(200,3800,.2,.5)*e*np.array([[1.],[.72]] if i%2 else [[.72],[1.]])*.26
+        o+=st(lambda:lp(desis(N),220))*.12; acak(4,lambda:tenggorok(.32,lambda t:np.interp(t/.32,[0,.3,1],[1500,2050,1300]),[(lambda t:2000+0*t,500,1.),(lambda t:3600+0*t,700,.5)],.02,.08,6),.045)
+    if nm=='air': o+=ns(500,2600,.35,.9)*.12; acak(260,lambda:letup(.05+R.rand()*.05,350+R.rand()*900,700+R.rand()*1300,.7),.075)
+    if 'o' in p.B: o=o+p.B['o']+gema(p.B['o'],1.4)*.4
+    return beres(o,-26,.6)
+if __name__=='__main__':
+    for a in sys.argv[1:]:
+        if a=='efek':
+            R.seed(3); pt=[np.zeros(int(.05*SR)),np.ones(8)*.95,np.zeros(int(.10*SR))]; pos=sum(map(len,pt)); I={}
+            for n,f in E.items(): x=rapi(f()); q=int(.012*SR); x[-q:]*=np.linspace(1,0,q); r=np.sqrt((x**2).mean()); I[n]=[round(pos/SR,4),round(len(x)/SR,3),round(float(np.clip(.15/r,.35,1.5)),2)]; pt+=[x,np.zeros(int(.08*SR))]; pos+=len(x)+int(.08*SR)
+            z=simpan(O+'fx.mp3',np.concatenate(pt),80); json.dump(I,open(O+'suara.json','w'),separators=(',',':')); print('efek',len(I),round(pos/SR,1),'dtk',round(z/1e3),'KB',flush=True)
+        else: R.seed(len(a)*7); x=suasana(a[2:]); g=int(.16*SR); z=simpan(O+a+'.mp3',np.concatenate([x[:,-g:],x,x[:,:g]],1),72); print(a,round(z/1e3),'KB',flush=True)
