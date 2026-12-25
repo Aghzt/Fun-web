@@ -1,0 +1,6 @@
+// muat.js : menggabungkan berkas aturan supaya bisa dijalankan di Node
+const fs = require('fs'), vm = require('vm'), J = __dirname + '/../../js/'; const ctx = { console, Math, JSON, Map, Set, Float32Array, Uint8Array, Object, Array, localStorage: { d: {}, getItem(k) { return this.d[k] || null; }, setItem(k, v) { this.d[k] = v; } } }; vm.createContext(ctx);
+const acak = fs.readFileSync(J + 'jala.js', 'utf8').match(/acakBiji = (n => .*?); \n?|acakBiji = ([^;]*;[^;]*;[^;]*;[^;]*; \})/);
+let s = `const PI = Math.PI, jepit = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)); const acakBiji = n => () => { n = n + 0x6D2B79F5 | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };\n`; void acak;
+for (const f of ['peta', 'data', 'warga', 'aturan']) s += fs.readFileSync(J + f + '.js', 'utf8').replace(/^'use strict';/m, '').replace(/^if \(typeof module.*$/m, '') + '\n';
+s += 'globalThis.E = { Peta, Kampung, BARANG, TANAM, IKAN, SERANGGA, RESEP, PERABOT, GOTONG, RUMAH_TAHAP, WARGA, JADWAL, OBROL, CERITA, TUGAS, SURAT, TEMPAT, LAHAN, SAWAH, LETAK, JALAN, MUSIM, tanamAlam, pantaiZ, UKURAN, ACARA };'; vm.runInContext(s, ctx); module.exports = ctx.E;
