@@ -1,6 +1,6 @@
 'use strict';
 // Sesi main: sendirian, jadi tuan rumah, atau jadi tamu. Tuan rumah memegang daftar pemain, pilihan lintasan, jam bersama, dan hasil lomba.
-const POIN = [15, 12, 10, 8, 6, 4, 2, 1], LAWAN = [['Tanpa', 0], ['Santai', .06], ['Seru', .58], ['Ganas', .86]], VERSI = 2, bersih = s => String(s || '').replace(/[\u0000-\u001f\u200b-\u200f\u2028-\u202e<>]/g, '').trim().slice(0, 12);
+const POIN = [15, 12, 10, 8, 6, 4, 2, 1], LAWAN = [['Tanpa', 0], ['Santai', .06], ['Seru', .58], ['Ganas', .86]], VERSI = 3, bersih = s => String(s || '').replace(/[\u0000-\u001f\u200b-\u200f\u2028-\u202e<>]/g, '').trim().slice(0, 12);
 class Sesi {
   constructor(aku, mode, o = {}) { this.mode = mode; this.aku = { ...aku, id: 'tuan' }; this.pemain = [this.aku]; this.set = { lintasan: 'pasar', bot: 2, ...o.set }; this.skor = {}; this.no = 0; this.fase = 'lobi'; this.geser = 0; this.jaring = o.jaring || {}; this.pada = {}; this.siapL = new Set(); }
   kabari(n, ...a) { if (this.pada[n]) this.pada[n](...a); }

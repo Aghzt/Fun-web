@@ -1,4 +1,4 @@
-# kart.py : 14 bentuk kart, roda, dan setir. Depan kart +z, satuan meter, lantai di y=0.
+# kart.py : 16 bentuk kart, roda, dan setir. Depan kart +z, satuan meter, lantai di y=0.
 from pahat import *
 def kokpit(d,c=(0,.92,-.16),r=(.40,.50,.46)): return lambda p:potong(d(p),elip(p,c,r),.05)
 def lampu(n,x,y,z,r=.085): B(n,lambda p:elip(lipat(p),(x,y,z),(r,r,r*.6)),(-x-.12,y-.12,z-.1),(x+.12,y+.12,z+.1),'#fff2c4',NYALA,64,260)
@@ -64,3 +64,58 @@ B('sofa',lambda p:gab([kotak(p,(0,.40,.92),(.34,.15,.24),.08),elip(p,(0,.42,1.14
 def ban(p): r=np.sqrt(Y(p)**2+Z(p)**2); return smaks(np.sqrt(np.maximum(np.abs(X(p))-.05,0)**2+(r-.205)**2)-.095,.13-r,.02)-.004*(np.abs(((np.arctan2(Y(p),Z(p))*14/PI)%1)-.5)<.30)*(r>.26)
 B('roda',ban,(-.17,-.32,-.32),(.17,.32,.32),'#25222e',KARET,60,460); B('roda',lambda p:(lambda r,a:np.minimum(smaks(np.abs(r-.125)-.022,np.abs(X(p))-.105,.01),np.maximum(np.maximum(r-.13,np.abs(X(p))-.075),-(np.abs(((a*5/(2*PI))%1)-.5)*2*r-.045))))(np.sqrt(Y(p)**2+Z(p)**2),np.arctan2(Y(p),Z(p))),(-.13,-.17,-.17),(.13,.17,.17),'#ffffff',WARNA,50,320); B('roda',lambda p:elip(p,(0,0,0),(.12,.042,.042)),(-.14,-.06,-.06),(.14,.06,.06),'#f2bd4a',EMAS,30,50)
 B('setir',lambda p:np.minimum(torus(p,(0,0,0),.165,.024,2),np.minimum(kapsul(p,(-.15,0,0),(.15,0,0),.016),kapsul(p,(0,0,0),(0,-.15,0),.016))),(-.21,-.21,-.05),(.21,.21,.05),'#2b2740',KARET,60,500); B('setir',lambda p:elip(p,(0,0,-.01),(.055,.055,.03)),(-.08,-.08,-.06),(.08,.08,.04),'#ffd24a',CAT,34,120)
+# ---------------------------------------------------------------- bak mandi berkaki singa (Lila)
+def bakluar(p,t=0.): # t: menipis ke dalam
+    y=np.clip((Y(p)-.16)/.60,0,1); q=p*np.array((1,1,.62),f4); r=.40+.17*y**.7; d=np.sqrt(X(q)**2+(np.sign(Z(q))*np.maximum(np.abs(Z(q))-.10,0))**2)-r+t; return smaks(d*.86,(.17+t)-Y(p),.10)
+B('bak',lambda p:smaks(potong(bakluar(p),bakluar(p,.055),.02),Y(p)-.745,.02),(-.64,.10,-1.14),(.64,.80,1.14),'#fdf8f2',CAT,120,1700,lambda V,c:mixw(c,'#e9dcf4',np.clip((.40-V[:,1:2])/.2,0,1)*.8))
+B('bak',lambda p:np.maximum(np.abs(bakluar(p)-.004)-.013,np.abs(Y(p)-.44-.030*np.sin(np.arctan2(X(p),Z(p)*.62)*12))-.060)*.9,(-.66,.30,-1.16),(.66,.58,1.16),'#ffffff',WARNA,130,1500)
+B('bak',lambda p:np.sqrt((bakluar(p)-.012)**2+(Y(p)-.745)**2)-.040,(-.72,.66,-1.20),(.72,.82,1.20),'#f2bd4a',EMAS,130,1300)
+B('bak',lambda p:np.maximum(bakluar(p,.05),np.abs(Y(p)-.60-.010*np.sin(X(p)*17)*np.sin(Z(p)*13))-.02),(-.58,.54,-1.06),(.58,.66,1.06),'#58cfe0',KACA,80,900)
+_bs=np.random.RandomState(12); _BS=[((_bs.uniform(-1,1)*.42*np.sqrt(max(.1,1-(z/1.0)**2)),.665+_bs.uniform(-.01,.05),z),_bs.uniform(.055,.120)) for z in np.r_[np.linspace(.34,.88,12),np.linspace(-.86,-.62,5)]]+[((s*(.44+.03*(k%2)),.70+.02*(k%3),z),.075) for s in(-1,1) for k,z in enumerate(np.linspace(-.45,.30,6)) if not(s>0 and z>.05)]
+B('bak',lambda p:gab([bola(p,c,r) for c,r in _BS],.03),(-.62,.52,-1.06),(.62,.94,1.06),'#ffffff',CAT,120,1900)
+def cangkang(p): # sandaran kerang
+    q=(p-np.array((0,.66,-.70),f4))@Rx(-.22); a=np.arctan2(X(q),Y(q)+.10); rr=np.sqrt(X(q)**2+(Y(q)+.10)**2); al=np.cos(a*11); d=np.maximum(rr-.62-.030*al,np.abs(a)-1.32); z=Z(q)+.55*np.maximum(rr-.10,0)**2; return smaks(d*.8,np.abs(z-.018*al*np.clip(rr*2,0,1))-.030,.03)*.75
+B('bak',cangkang,(-.74,.56,-1.10),(.74,1.26,-.42),'#ff9fc6',CAT,130,1900,lambda V,c:mixw(mixw(c,'#ffd9e8',np.clip((np.cos(np.arctan2(V[:,0:1],V[:,1:2]-.56)*11)-.1)*1.4,0,1)*.75),'#d46aa8',np.clip((.86-V[:,1:2])/.22,0,1)*.6))
+for x,z in((.34,.78),(-.34,.78),(.34,-.78),(-.34,-.78)): B('bak',lambda p,x=x,z=z:gab([elip(p,(x,.17,z),(.085,.10,.10)),elip(p,(x*1.12,.09,z*1.05),(.07,.05,.09))],.04),(x-.16,.02,z-.18),(x+.16,.30,z+.18),'#f2bd4a',EMAS,48,220)
+B('bak',lambda p:gab([kapsul(p,(0,.72,1.06),(0,.98,1.06),.036),ruas(p,*halus([(0,.98,1.06),(0,1.06,1.00),(0,1.04,.88),(0,.97,.84)],[.036,.036,.034,.038],5)),kapsul(p,(-.15,.86,1.06),(.15,.86,1.06),.026),bola(p,(-.17,.86,1.06),.044),bola(p,(.17,.86,1.06),.044)],.02),(-.26,.68,.76),(.26,1.14,1.14),'#f2bd4a',EMAS,96,1100)
+# bebek karet di buritan depan
+B('bak',lambda p:gab([elip(p,(-.30,.80,.70),(.105,.085,.130)),bola(p,(-.30,.925,.755),.078),elip(p,(-.30,.835,.575),(.05,.045,.06))],.035),(-.46,.68,.48),(-.14,1.04,.88),'#ffd23a',CAT,64,700); B('bak',lambda p:elip(p,(-.30,.912,.835),(.036,.018,.036)),(-.36,.87,.78),(-.24,.95,.89),'#ff7a2e',CAT,32,90); B('bak',lambda p:np.minimum(bola(p,(-.335,.945,.812),.013),bola(p,(-.265,.945,.812),.013)),(-.36,.92,.78),(-.24,.97,.84),'#1c1420',CAT,40,90)
+lampu('bak',.30,.40,1.02,.080); sasis('bak')
+# ---------------------------------------------------------------- kardus paket (Belang)
+KTK=lambda p,t=0.:kotak(p,(0,.50,-.02),(.52-t,.32-t*0,.86-t),.03)
+def wkd(V,c): g=.93+.07*np.sin(V[:,1:2]*150)*(np.abs(V[:,0:1])<9); k=np.clip((.30-V[:,1:2])/.2,0,1); return mixw(c*g,'#9c6a3c',k*.45)
+B('kardus',lambda p:smaks(potong(KTK(p),kotak(p,(0,.80,-.02),(.488,.42,.828),.02),.01),Y(p)-.80,.01),(-.58,.14,-.94),(.58,.86,.90),'#d3a067',KAIN,120,1900,wkd)
+def tutup(p): # empat daun kardus terbuka
+    q=lipat(p); a=kotak(q,(.655,.835,-.02),(.150,.014,.80),.010,Rz(-.30)); b=kotak(p,(0,.80,-1.02),(.47,.014,.155),.010,Rx(-.18)); c=kotak(p,(0,.86,.985),(.47,.014,.155),.010,Rx(.35)); return np.minimum(np.minimum(a,b),c)
+B('kardus',tutup,(-.86,.66,-1.24),(.86,1.00,1.20),'#dcae76',KAIN,130,1500,lambda V,c:c*(.94+.06*np.sin(V[:,2:3]*120)))
+B('kardus',lambda p:np.minimum(np.maximum(np.abs(KTK(p)-.004)-.007,np.minimum(np.abs(X(p))-.085,9)+0*Z(p)),np.maximum(np.abs(KTK(p)-.004)-.007,np.abs(Z(p)-.40)-.055))*.9 if 0 else np.maximum(np.maximum(np.abs(KTK(p)-.004)-.007,np.abs(Z(p)+.42)-.075),Y(p)-.80),(-.58,.14,-.56),(.58,.84,-.28),'#ffffff',WARNA,100,900)
+B('kardus',lambda p:np.maximum(np.maximum(np.abs(KTK(p)-.004)-.007,np.abs(X(p))-.080),Y(p)-.80),(-.12,.14,-.94),(.12,.84,.90),'#ffffff',WARNA,120,700)
+# cap di belakang dan samping: jejak kaki kucing, panah ke atas, tulisan PAKET
+HRF={'P':'1110,1001,1110,1000,1000','A':'0110,1001,1111,1001,1001','K':'1001,1010,1100,1010,1001','E':'1111,1000,1110,1000,1111','T':'1111,0110,0110,0110,0110'}
+def tulis_(q,teks,u): # q: (x datar, y, tebal)
+    o=None
+    for i,h in enumerate(teks):
+        for r,b in enumerate(HRF[h].split(',')):
+            k=0
+            while k<4:
+                if b[k]=='1':
+                    e=k
+                    while e<4 and b[e]=='1': e+=1
+                    c=((i*5+(k+e)/2-(len(teks)*5-1)/2)*u,(2-r)*u); d=np.maximum(np.maximum(np.abs(q[...,0]-c[0])-(e-k)*u/2,np.abs(q[...,1]-c[1])-u/2),np.abs(q[...,2])-.006); o=d if o is None else np.minimum(o,d); k=e
+                else: k+=1
+    return o
+def jejak(q,s=1.): return np.maximum(np.minimum.reduce([np.sqrt(((q[...,0]-x*s)/(a*s))**2+((q[...,1]-y*s)/(b*s))**2)*min(a,b)*s-min(a,b)*s for x,y,a,b in((0,-.03,.075,.060),(-.082,.045,.028,.038),(-.030,.080,.028,.040),(.030,.080,.028,.040),(.082,.045,.028,.038))]),np.abs(q[...,2])-.006)
+bkt=lambda p:(lambda q:np.stack([-q[...,0],q[...,2],q[...,1]-.0155],-1))((p-np.array((0,.80,-1.02),f4))@Rx(-.18)) # di atas tutup belakang, terbaca dari kamera balap
+B('kardus',lambda p:(lambda q:np.minimum(tulis_(q-np.array((.085,.0,0),f4),'PAKET',.0275),jejak(q-np.array((-.36,-.01,0),f4),.95)))(bkt(p)),(-.50,.70,-1.22),(.50,.92,-.82),'#6b3d22',KAIN,190,1500)
+smp=lambda p:np.stack([(Z(p)-.16)*np.where(X(p)>0,-1.,1.),Y(p)-.50,np.abs(X(p))-.525],-1).astype(f4)
+B('kardus',lambda p:tulis_(smp(p),'PAKET',.036),(-.55,.38,-.32),(.55,.62,.64),'#6b3d22',KAIN,190,1500)
+def panah(p): q=np.stack([np.abs(np.abs(Z(p)+.68)-.055),Y(p)-.52,np.abs(X(p))-.525],-1); return np.maximum(np.minimum(np.maximum(q[...,0]-.014,np.abs(q[...,1]+.05)-.09),np.maximum(q[...,0]*.8+(q[...,1]-.10)*.6,.035-q[...,1])),np.abs(q[...,2])-.006)
+B('kardus',panah,(-.55,.36,-.80),(.55,.66,-.56),'#6b3d22',KAIN,150,500)
+# bantal, kaleng tuna jadi lampu, gulungan benang, dan mainan bulu di belakang
+B('kardus',lambda p:gab([kotak(p,(0,.40,-.24),(.36,.09,.34),.08),kotak(p,(0,.62,-.70),(.32,.18,.05),.05)],.05),(-.44,.26,-.80),(.44,.86,.16),'#e8584a',KAIN,60,600); sasis('kardus')
+B('kardus',lambda p:(lambda q:np.maximum(np.sqrt((X(q)-.30)**2+(Y(q)-.44)**2)-.115+.008*np.cos(Z(q)*90),np.abs(Z(q)-.90)-.055))(lipat(p)),(-.44,.30,.82),(.44,.58,.98),'#d5dae2',BESI,90,700); lampu('kardus',.30,.44,.955,.085)
+def benang(p): q=p-np.array((-.27,.965,.90),f4); r=ln(q); return r-.128-.010*np.sin(X(q)*70+Y(q)*46)*np.where(Y(q)>X(q),1,.2)-.010*np.sin(Z(q)*64-Y(q)*50)*np.where(Y(q)>X(q),.2,1)
+B('kardus',benang,(-.43,.80,.74),(-.11,1.13,1.06),'#ff7fa8',KAIN,96,1500); B('kardus',lambda p:ruas(p,*halus([(-.20,.88,.98),(-.08,.86,1.14),(-.02,.70,1.12),(-.08,.56,1.02),(.00,.40,1.10)],[.012]*5,6)),(-.26,.34,.90),(.08,.96,1.20),'#ff7fa8',KAIN,96,260)
+B('kardus',lambda p:ruas(p,*halus([(-.44,.70,-.84),(-.50,1.20,-.98),(-.52,1.62,-1.16),(-.44,1.86,-1.34)],[.016,.013,.011,.009],6)),(-.60,.62,-1.42),(-.36,1.94,-.78),'#8a5a34',KAIN,110,260)
+B('kardus',lambda p:gab([kapsul(p,(-.44,1.86,-1.34),(-.41,1.66,-1.42),.007,.050),kapsul(p,(-.44,1.86,-1.34),(-.50,1.66,-1.36),.007,.044),kapsul(p,(-.44,1.86,-1.34),(-.40,1.68,-1.30),.007,.042)],.015),(-.60,1.56,-1.52),(-.30,1.92,-1.20),'#3fb8c8',KAIN,72,360,lambda V,c:mixw(c,'#ffd24a',np.clip((1.72-V[:,1:2])/.06,0,1)))
+bemper('kardus','#c9ced8',1.12,.40,.22)

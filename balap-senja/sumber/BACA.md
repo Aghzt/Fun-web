@@ -7,6 +7,8 @@
 1. `for i in 0 1 2 3; do python kemas.py $i/4 & done; wait` memahat kart (`kart.py`), item lama dan perabot (`perabot.py`), serta item, rintangan, dan isi arena baru (`perabot2.py`). Tambahkan nama di belakang untuk memahat sebagian saja.
 2. `python kemas.py gabung` mengemas semuanya. Versi `_r` adalah model ringan untuk jarak jauh dan bayangan.
 
+3. `python warga.py lila`, `python warga.py lila ringan` (begitu juga `belang`), lalu `python warga.py gabung` memahat dua pembalap yang hanya ada di game ini. Alat pahat tubuhnya dipinjam dari `../../warung/sumber/tokoh.py`, wajahnya digambar di `../../tarung/js/lukis.js`, dan sisik ekornya bahan 15 di `../../tarung/js/shader.js`.
+
 Alat pahat dasarnya `../../warung/sumber/sdf.py`. Jalan, jembatan, gua, dan tanah dibuat langsung di peramban oleh `js/dunia3d.js`, isi tiap arena oleh `js/arena.js`.
 
 ## Suara

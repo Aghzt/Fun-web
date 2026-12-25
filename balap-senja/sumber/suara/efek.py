@@ -190,6 +190,11 @@ MS={ # (putaran rendah, putaran tinggi)
  'motor':(lambda:mesin(23,16,[(118,1,.030),(262,.8,.016),(640,.5,.008),(1450,.3,.005)],.5,(1,.62,.94,.70),.0,2.4),lambda:mesin(74,48,[(150,1,.018),(330,.8,.011),(760,.55,.006),(1800,.32,.003)],.42,(1,.78,.95,.82),.05,2.6,6000)),
  'diesel':(lambda:mesin(13,10,[(82,1,.045),(410,.55,.018),(980,.55,.010),(2150,.35,.006)],.55,(1,.8,.93,.76),.0,2.4),lambda:mesin(34,24,[(96,1,.030),(430,.6,.014),(1020,.55,.008),(2300,.36,.004)],.5,(1,.84,.95,.8),.04,2.6)),
 }
+def dengkur(f,n,naik=1.): # dengkuran kucing: getaran rendah yang tiap denyutnya berdesis, tarik napas lalu buang
+    d=n/f; p=Pita(d)
+    for i in range(n):
+        u=i/n; k=.72+.28*np.sin(2*PI*u); t=T(min(.9/f,.05)); q=np.sin(PI*np.clip(t/t[-1],0,1))**.8; x=(bp(desis(len(t)),130,620)*1.1+bp(desis(len(t)),500,1900)*.55*(1+.5*np.sin(2*PI*u+1))+.7*np.sin(2*PI*(92+18*np.sin(2*PI*u))*naik*t+i))*q; p.t('a',x,i*d/n,k)
+    return np.tanh(p.B['a'].mean(0)*1.4)
 def _nada_lup(d,F): p=Pita(d); t=np.arange(p.n)/SR; return sum(a*np.sin(2*PI*round(f*d)/d*t+f) for f,a in F)
 MS['listrik']=(lambda:_nada_lup(.8,[(110,.8),(220,.7),(440,.35),(880,.22),(1320,.10),(1765,.12)])*.5+bulat(bp(desis(int(1.0*SR)),900,3000),int(.8*SR))*.08,lambda:_nada_lup(.8,[(220,.6),(440,.8),(660,.2),(880,.5),(1760,.35),(2640,.18),(3520,.10)])*.42+bulat(bp(desis(int(1.0*SR)),1500,5000),int(.8*SR))*.10)
 MS['jet']=(lambda:_nada_lup(1.2,[(520,.20),(783,.10),(1040,.07)])+bulat(lp(desis(int(1.5*SR)),420),int(1.2*SR))*2.2+bulat(bp(desis(int(1.5*SR)),500,2500),int(1.2*SR))*.45,lambda:_nada_lup(1.2,[(1180,.22),(1770,.14),(2360,.10),(3540,.05)])+bulat(lp(desis(int(1.5*SR)),620),int(1.2*SR))*1.7+bulat(bp(desis(int(1.5*SR)),700,4800),int(1.2*SR))*.8)
@@ -199,6 +204,7 @@ def _dokar(c):
     for i in range(4): f=(620,520,680,480)[i]; p.t('a',modal(f,.14,[(1,1,.022),(1.9,.6,.014),(3.3,.35,.008)],.8,(500,2600)),i*c+(.018 if i%2 else 0),1.); p.t('a',modal(f*.86,.1,[(1,1,.018),(2.1,.5,.01)],.5,(400,2000)),i*c+.045,.5)
     for i in range(8): p.t('a',modal(3100+R.rand()*900,.3,[(1,1,.07),(1.5,.6,.05),(2.3,.4,.03)],0),i*c/2+R.rand()*.02,.13)
     x=p.B['a'].mean(0); return x+bulat(bp(desis(len(x)+int(.2*SR)),150,900),len(x))*.10
+MS['dengkur']=(lambda:dengkur(24,24),lambda:dengkur(48,48,1.5)*.75+.45*np.resize(mesin(96,48,[(210,1,.014),(480,.7,.008),(1150,.4,.005)],.25,lpf=4200),int(SR)))
 MS['dokar']=(lambda:_dokar(.21),lambda:_dokar(.125))
 # ------------------------------------------------ suasana 12 detik, stereo, berkala
 def suasana(nm):
