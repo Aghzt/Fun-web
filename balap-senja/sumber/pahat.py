@@ -4,7 +4,7 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../..
 from sdf import *
 PI=np.pi; X=lambda p:p[...,0]; Y=lambda p:p[...,1]; Z=lambda p:p[...,2]
 W=lambda h:np.array([int(h[i:i+2],16) for i in(1,3,5)])/255.
-CAT,KAIN,BESI,EMAS,NYALA,WARNA,KARET,KACA,ANYAM=0,1,2,3,4,5,6,7,8 # WARNA: diwarnai saat dipakai
+CAT,KAIN,BESI,EMAS,NYALA,WARNA,KARET,KACA,ANYAM,JALA=0,1,2,3,4,5,6,7,8,9 # WARNA: diwarnai saat dipakai
 BD={}
 def B(n,f,lo,hi,w,m=CAT,res=60,tri=500,wf=None): BD.setdefault(n,[]).append((f,lo,hi,W(w),m,res,tri,wf))
 mixw=lambda c,w,k:c*(1-k)+W(w)*k

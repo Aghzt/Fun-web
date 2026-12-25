@@ -1,6 +1,6 @@
 // Service worker Fun Web: halaman utama dan Pulau Langit disimpan sejak awal, game lain tersimpan sesudah dibuka.
 // Naikkan nomor versi setiap kali daftar file di bawah berubah.
-const CACHE = 'fun-web-v13';
+const CACHE = 'fun-web-v14';
 const ASSETS = [
   './', './manifest.webmanifest',
   ...['pulau', 'balap', 'meja', 'raga', 'tarung', 'warung', 'drone', 'layar', 'imun', 'benteng', 'igd', 'kos'].map(n => `./seni/${n}.webp`), './seni/ikon-192.png', './tubuh/logo.svg',
