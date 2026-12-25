@@ -590,6 +590,7 @@ function pasangInput() {
   el.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') kursorLayar = null; });
   el.addEventListener('wheel', e => { e.preventDefault(); kamera.dist = jepit(kamera.dist * Math.exp(e.deltaY * 0.0011), 32, 260); }, { passive: false });
   el.addEventListener('dblclick', e => {
+    if (!G) return;
     const u = unitDiLayar(e.clientX, e.clientY, 0);
     if (u) pilihU = G.unit.filter(v => v.sisi === 0 && v.jenis === u.jenis && (() => { const q = proyeksi([v.x, v.y, v.z]); return q && q[0] > 0 && q[0] < lebarCss && q[1] > 0 && q[1] < tinggiCss; })());
   });
@@ -644,9 +645,10 @@ function perintahKlikKanan(px, py, p) {
   efek(G, 'tanda', p[0], p[1], p[2], { r: 2.4, warna: [0.5, 1, 0.6], umur: 0.6 });
   Suara.klik();
 }
-function pilihSemua() { pilihU = G.unit.filter(u => u.sisi === 0 && u.hp > 0 && !u.kapten); pilihB = null; if (!pilihU.length) toast('Belum ada pasukan', 'info'); }
-function pilihKapten() { if (G.kapten && G.kapten.hp > 0) { pilihU = [G.kapten]; pilihB = null; fokus(G.kapten.x, G.kapten.z - 8); } else toast('Kaptenmu sedang bangkit kembali', 'buruk'); }
+function pilihSemua() { if (!G) return; pilihU = G.unit.filter(u => u.sisi === 0 && u.hp > 0 && !u.kapten); pilihB = null; if (!pilihU.length) toast('Belum ada pasukan', 'info'); }
+function pilihKapten() { if (!G) return; if (G.kapten && G.kapten.hp > 0) { pilihU = [G.kapten]; pilihB = null; fokus(G.kapten.x, G.kapten.z - 8); } else toast('Kaptenmu sedang bangkit kembali', 'buruk'); }
 function pilihSihir(id) {
+  if (!G) return;
   if (G.sihir[id] > 0) { toast('Sihir belum siap', 'buruk'); return; }
   if (!G.kapten || G.kapten.hp <= 0) { toast('Kaptenmu sedang tumbang', 'buruk'); return; }
   mode = 'sihir'; sihirId = id; bangunTipe = null; susunSihir();
@@ -960,6 +962,9 @@ function infoBangunan(b) {
   return p.join('<br>');
 }
 function aksiPanel(a, v) {
+  if (!G) return;
+  // bangunannya bisa saja runtuh tepat sebelum tombol panelnya ditekan
+  if (['rekrut', 'perbaiki', 'bongkar'].includes(a) && (!pilihB || pilihB.hp <= 0)) { pilihB = null; kunciPanel = ''; perbaruiPanel(true); return; }
   if (a === 'tab') { tabBangun = v; }
   else if (a === 'lipat') panelLipat = !panelLipat;
   else if (a === 'bangun') { mode = 'bangun'; bangunTipe = v; pilihB = null; pilihU = []; garisAwal = null; }
@@ -1045,16 +1050,16 @@ function pasangUI() {
   $('tLayar').onclick = layarPenuh; $('tLayarMulai').onclick = layarPenuh; $('tLayarMenu').onclick = layarPenuh;
   ikonLayar();
   $('tMenu').onclick = () => { Suara.klik(); bukaMenu(); };
-  $('tLanjut').onclick = () => { $('layarMenu').hidden = true; setKecepatan(G.kecepatanTadi || 1); };
-  $('tUlang').onclick = () => mulaiLevel(G.levelIdx);
+  $('tLanjut').onclick = () => { $('layarMenu').hidden = true; if (G) setKecepatan(G.kecepatanTadi || 1); };
+  $('tUlang').onclick = () => { if (G) mulaiLevel(G.levelIdx); };
   $('tKeluar').onclick = () => { $('layarMenu').hidden = true; tampilkanMulai(); };
   $('bantuanMenu').innerHTML = BANTUAN();
   $('tSemua').onclick = () => { Suara.klik(); pilihSemua(); };
   $('tKapten').onclick = () => { Suara.klik(); pilihKapten(); };
-  $('tRumah').onclick = () => { Suara.klik(); fokus(G.istanaKita.x, G.istanaKita.z - 10); };
-  $('tKotak').onclick = () => { Suara.klik(); setModeKotak(!modeKotak); };
+  $('tRumah').onclick = () => { if (!G) return; Suara.klik(); fokus(G.istanaKita.x, G.istanaKita.z - 10); };
+  $('tKotak').onclick = () => { if (!G) return; Suara.klik(); setModeKotak(!modeKotak); };
   $('mini').addEventListener('pointerdown', e => {
-    e.stopPropagation();
+    e.stopPropagation(); if (!G) return;
     const r = $('mini').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * PETA_UK * 2 - PETA_UK, z = (e.clientY - r.top) / r.height * PETA_UK * 2 - PETA_UK;
     if (e.button === 2 && pilihU.length) { perintahGerak(G, pilihU, x, z); return; }
     fokus(x, z);

@@ -23,7 +23,7 @@ class Gulung {
   // yang jalannya lebih dulu melambat sedikit, supaya kedua HP selalu di ketukan yang sama
   laju() { return this.unggul > 3 ? .90 : this.unggul > .8 ? .965 : 1; }
   // sidik jari keadaan dibandingkan tiap setengah detik. Kalau berbeda, tuan rumah mengirim keadaannya
-  dengar(o) { if (o.b !== this.no) return; if (o.j === 'cek') { this.cekL[o.t] = o.s; this.banding(o.t); } else if (o.j === 'samakan') { const h = this.n; this.W.pulih(o.s); this.n = o.t; this.balik = Infinity; for (let k = o.t; k < h; k++) { this.jalan(k, true); this.n = k + 1; } this.n = h; if (this.o.sesudah) this.o.sesudah(1); } }
+  dengar(o) { if (o.b !== this.no) return; if (o.j === 'cek') { this.cekL[o.t] = o.s; this.banding(o.t); } else if (o.j === 'samakan') { const K = this.I[this.aku], h = Math.max(this.n, o.t); for (let k = 0; k < h + this.tunda; k++) if (K[k] === undefined) K[k] = NETRAL; this.W.pulih(o.s); this.n = o.t; this.balik = Infinity; for (let k = o.t; k < h; k++) { this.jalan(k, true); this.n = k + 1; } this.n = h; if (this.o.sesudah) this.o.sesudah(1); } }
   banding(t) { if (this.cekL[t] === undefined || this.lepasE <= t || this.sid[t] === undefined) return; const sama = this.cekL[t] === this.sid[t]; delete this.cekL[t]; if (sama) return; this.beda++; if (this.o.tuan && (this.tSama ?? -999) < t - 90) { const s = (this.simp || []).find(q => q[0] === t); if (s && s[1]) { this.tSama = t; this.o.tulis({ j: 'samakan', b: this.no, t, s: s[1] }); } } }
 }
 if (typeof module !== 'undefined') module.exports = { Gulung, NETRAL };
