@@ -1,0 +1,17 @@
+aset/raga.bin.gz
+
+Model tubuh di berkas ini diolah dari BodyParts3D.
+BodyParts3D, (c) The Database Center for Life Science
+licensed under CC Attribution-Share Alike 2.1 Japan
+https://creativecommons.org/licenses/by-sa/2.1/jp/
+https://lifesciencedb.jp/bp3d/
+
+Perubahan: jumlah segitiga dikurangi, permukaan kulit dihaluskan menjadi manekin polos,
+kolon dan jantung dipecah menjadi beberapa bagian, warna dan bayangan ditambahkan,
+dan beberapa bagian yang tidak ada di data asli dibuat baru (lihat sumber/BACA.md).
+
+Berkas raga.bin.gz ini dibagikan dengan lisensi yang sama, CC BY-SA 2.1 Jepang.
+
+Rujukan: Mitsuhashi N, Fujieda K, Tamura T, Kawamoto S, Takagi T, Okubo K.
+BodyParts3D: 3D structure database for anatomical concepts.
+Nucleic Acids Res. 2009;37(Database issue):D782-5. doi:10.1093/nar/gkn613

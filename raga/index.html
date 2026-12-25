@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rakit Raga</title>
+<meta name="description" content="Pasang organ manusia kaca di lab sekolah, nyalakan fisiologinya di papan kapur, lalu ujian langsung di badannya. Belajar anatomi dan fisiologi dalam 3D.">
+<meta property="og:title" content="Rakit Raga">
+<meta property="og:description" content="Pasang organ manusia kaca, nyalakan fisiologinya, lalu ujian langsung di badannya.">
+<meta property="og:image" content="https://aghzt.github.io/Fun-web/raga/bagikan.jpg">
+<meta name="theme-color" content="#10201b">
+<link rel="icon" href="aset/ikon.webp">
+<link rel="stylesheet" href="gaya.css?v=1">
+</head>
+<body class="muat">
+<canvas id="k" aria-label="Raga, manusia kaca di lab biologi"></canvas>
+<section id="papan" hidden><canvas id="pp" aria-label="Papan kapur"></canvas><div id="ppBawah"></div></section>
+<header id="atas" hidden><button id="bBalik" class="bul" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div id="aJudul"><b></b><span></span></div><button class="bul" data-penuh aria-label="Layar penuh"></button></header>
+<div id="maju" hidden><i></i></div>
+<p id="ucap" role="status" hidden></p>
+<main id="awal" hidden></main>
+<section id="bawah" hidden></section>
+<section id="alat" hidden></section>
+<div id="lembar" hidden><section></section></div>
+<div id="kabar" role="status"></div>
+<div id="muat" role="status"><h1>Rakit Raga</h1><p>Menyalakan lampu lab</p><div><i></i></div></div>
+<script src="../layar-penuh.js?v=1"></script>
+<script src="js/bagian.js?v=1"></script>
+<script src="js/soal.js?v=1"></script>
+<script src="js/bab.js?v=1"></script>
+<script src="js/shader.js?v=1"></script>
+<script src="js/gambar.js?v=1"></script>
+<script src="js/papan.js?v=1"></script>
+<script src="js/suara.js?v=1"></script>
+<script src="js/main.js?v=1"></script>
+</body>
+</html>
