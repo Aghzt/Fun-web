@@ -29,4 +29,5 @@ Butuh `numpy`, `scipy`, dan `ffmpeg`. Alat musiknya di `balap-senja/sumber/suara
 
 - `node uji/bot.js imbang 4` mempertemukan semua petarung dan menghitung persentase menang. `imbang 4 0/4` mengerjakan seperempatnya. `tingkat` membandingkan tingkat lawan. `pasti` memastikan simpan, mundur, dan ulang hasilnya sama persis.
 - `node uji/gulung.js` mempertemukan dua HP buatan lewat jaringan bagus sampai jelek.
+- `node uji/tembus.js 0/4 220` mengukur seberapa dalam senjata dan tangan menembus kepala, badan, dan kaki pemiliknya di semua gerakan. Tambahkan nama petarung di belakang untuk mengecek satu saja. Butuh Playwright dan server statis.
 - `node uji/bareng.js 45 15 .02` membuka dua halaman sungguhan yang bertemu lewat kode ruangan (jeda 45 ms, goyang 15 ms, 2% paket hilang). Butuh Playwright, server statis, dan `balap-senja/sumber/uji/perantara.js`.
