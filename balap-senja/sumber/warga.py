@@ -46,7 +46,7 @@ if nm=='lila':
     B('kerangB',kerangB,(-.12,.74,.16),(.12,.94,.31),'#f2b63c',EMAS,0,'badan',90,900)
     B('gelang',lambda p:(lambda q:np.minimum.reduce([bola(q,tuple(np.array(PG)-_UB*.050+.064*(np.cos(a)*nr(np.cross(_UB,(0,1,0)))+np.sin(a)*np.cross(_UB,nr(np.cross(_UB,(0,1,0)))))),.0155) for a in np.linspace(0,2*PI,12)[:-1]]))(cer(p)),(-.54,.52,-.02),(.54,.72,.20),'#fff6ee',KILAP,0,'lengan',190,2000)
     # ekor: melengkung keluar dari air. Di sini ujungnya tegak; pose duduk di pembalap.js merebahkannya ke luar bak
-    JP=np.array([(0,.66,-.005),(0,.555,.10),(.02,.560,.40),(.08,.720,.70),(.21,.985,.90),(.36,1.225,.93),(.46,1.430,.84)]); JR=[.215,.232,.214,.178,.138,.100,.064]; HP,HR=halus(JP,JR,10); HP=HP.astype(float); pj=np.r_[0,np.cumsum(np.linalg.norm(np.diff(HP,axis=0),axis=1))]; pj/=pj[-1]
+    JP=np.array([(0,.66,-.005),(0,.535,.10),(.02,.500,.42),(.08,.690,.72),(.21,.985,.90),(.36,1.225,.93),(.46,1.430,.84)]); JR=[.215,.222,.182,.166,.136,.100,.064]; HP,HR=halus(JP,JR,10); HP=HP.astype(float); pj=np.r_[0,np.cumsum(np.linalg.norm(np.diff(HP,axis=0),axis=1))]; pj/=pj[-1]
     TG=np.gradient(HP,axis=0); TG/=np.linalg.norm(TG,axis=1,keepdims=True); UP=np.array([nr(np.array((0,1.,.35))-t*np.dot((0,1.,.35),t)) for t in TG]); SD=np.cross(UP,TG)
     def param(V): # letak sepanjang ekor dan sudut keliling
         bd=np.full(len(V),9.); S_=np.zeros(len(V)); A_=np.zeros(len(V))

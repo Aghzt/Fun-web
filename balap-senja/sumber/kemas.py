@@ -1,5 +1,5 @@
 # kemas.py [bagian/dari] | gabung : pahat semua benda (bagian, dijalankan bersamaan) lalu kemas jadi satu berkas
-import sys,os,json,gzip; sys.dont_write_bytecode=True; from pahat import *; import kart; KARTS=[k for k in BD if k not in('setir','tiang')]; import perabot,perabot2
+import sys,os,json,gzip; sys.dont_write_bytecode=True; from pahat import *; import kart; KARTS=[k for k in BD if k not in('setir','tiang','pipa')]; import perabot,perabot2
 # versi ringan kart dan roda untuk jarak jauh dan bayangan
 for k in list(BD):
     if k in KARTS: BD[k+'_r']=[(f,lo,hi,w,m,max(26,int(res*.62)),max(24,int(tri*.24)),wf) for i,(f,lo,hi,w,m,res,tri,wf) in enumerate(BD[k]) if (k,i) not in kart.DEKAT]

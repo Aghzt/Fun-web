@@ -81,6 +81,8 @@ B('roda',ban,(-.17,-.32,-.32),(.17,.32,.32),'#25222e',KARET,60,460); B('roda',la
 B('setir',lambda p:np.minimum(torus(p,(0,0,0),.165,.024,2),np.minimum(kapsul(p,(-.15,0,0),(.15,0,0),.016),kapsul(p,(0,0,0),(0,-.15,0),.016))),(-.21,-.21,-.05),(.21,.21,.05),'#2b2740',KARET,60,500); B('setir',lambda p:elip(p,(0,0,-.01),(.055,.055,.03)),(-.08,-.08,-.06),(.08,.08,.04),'#ffd24a',CAT,34,120)
 # tiang setir: dari pusat lingkar ke lantai, tidak ikut berputar
 B('tiang',lambda p:gab([ruas(p,*halus([(0,-.015,.020),(0,-.105,.148),(0,-.235,.215),(0,-.60,.245)],[.026,.030,.036,.040],5)),elip(p,(0,-.120,.170),(.075,.055,.050))],.03),(-.10,-.64,-.04),(.10,.06,.32),'#2b2740',KARET,84,420)
+# pipa emas dari bibir bak: tiang biasa menembus ekor Lila
+B('pipa',lambda p:gab([ruas(p,*halus([(0,-.010,.015),(0,-.050,.085),(-.15,-.072,.140),(-.34,-.050,.125),(-.505,-.110,.060)],[.024,.027,.027,.027,.030],6)),elip(p,(0,-.030,.050),(.050,.044,.044)),elip(p,(-.505,-.115,.060),(.055,.034,.055))],.02),(-.60,-.18,-.04),(.08,.06,.22),'#f2bd4a',EMAS,110,700)
 # ---------------------------------------------------------------- bak mandi berkaki singa (Lila)
 def bakluar(p,t=0.): # t: menipis ke dalam
     y=np.clip((Y(p)-.16)/.60,0,1); q=p*np.array((1,1,.62),f4); r=.40+.17*y**.7; d=np.sqrt(X(q)**2+(np.sign(Z(q))*np.maximum(np.abs(Z(q))-.10,0))**2)-r+t; return smaks(d*.86,(.17+t)-Y(p),.10)
