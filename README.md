@@ -168,6 +168,7 @@ Delapan game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan 
   - File: `js/dasar.js` (matematika, medan), `js/terbang.js` (data drone, fisika), `js/dunia.js` (musuh, sinyal, ledakan, tujuan),
     `js/misi.js` (naskah), `js/gambar.js` (mesin WebGL2), `js/pasca.js` (pascaproses, layar FPV), `js/panggung.js` (kamera, asap,
     serpihan), `js/suara.js`, `js/main.js`. Empat file pertama tanpa DOM, jadi bisa dimainkan bot di Node.
+- `layar-penuh.js` — tombol layar penuh bersama untuk `warung/`, `kota/`, dan `bajak-laut/` (beri atribut `data-penuh` pada tombol). Game lain punya sendiri.
 - `warung/` — **Warung Senja**, game masak dan melayani tamu yang santai (https://aghzt.github.io/Fun-web/warung/).
   - Tanpa batas waktu dan tanpa kalah: catat pesanan, masak dengan gerakan jari, antar, ngobrol, rapikan meja, belanja.
   - 8 resep dengan langkah iris, aduk wajan (290 butir berfisika), goreng, bakar sambil mengipas, tuang, tarik teh, dan tata piring.

@@ -10,12 +10,13 @@
 <meta property="og:image" content="https://aghzt.github.io/Fun-web/warung/bagikan.jpg">
 <meta name="theme-color" content="#4b2460">
 <link rel="icon" href="aset/ikon.webp">
-<link rel="stylesheet" href="gaya.css?v=4">
+<link rel="stylesheet" href="gaya.css?v=5">
 </head>
 <body class="muat">
 <canvas id="kv" aria-label="Warung di tepi laut waktu senja"></canvas>
 <div id="balon" aria-live="polite"></div>
 <header id="atas"><button id="bMenu" class="bulat" aria-label="Menu jeda"><i></i><i></i><i></i></button><p id="papanHari"><span id="tHari"></span><b id="tUang"></b></p></header>
+<button id="bPenuh" class="bulat" data-penuh aria-label="Layar penuh"></button>
 <section id="pesanan" aria-label="Pesanan yang harus dimasak"></section>
 <p id="petunjuk" role="status"></p>
 <section id="dialog" class="kain" hidden><h2 id="dNama"></h2><p id="dSebut"></p><p id="dTeks"></p><div id="dPesan"></div><button id="dOke">Catat</button></section>
@@ -24,14 +25,15 @@
 <main id="judul"><div id="jPilih"><button id="jKiri" aria-label="Pelayan sebelumnya"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><b id="jNama" aria-live="polite"></b><button id="jKanan" aria-label="Pelayan berikutnya"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><button id="jMulai">Buka warung</button><p id="jHari"></p><a href="../">Semua game</a></main>
 <div id="lembar" class="lembar" hidden><section class="kain"></section></div>
 <div id="muat" role="status"><h1>Warung Senja</h1><p>Menyalakan kompor</p><div><i></i></div></div>
-<script src="js/shader.js?v=4"></script>
-<script src="js/lukis.js?v=4"></script>
-<script src="js/gambar.js?v=4"></script>
-<script src="js/tokoh.js?v=4"></script>
-<script src="js/data.js?v=4"></script>
-<script src="js/warung.js?v=4"></script>
-<script src="js/masak.js?v=4"></script>
-<script src="js/suara.js?v=4"></script>
-<script src="js/main.js?v=4"></script>
+<script src="../layar-penuh.js?v=1"></script>
+<script src="js/shader.js?v=5"></script>
+<script src="js/lukis.js?v=5"></script>
+<script src="js/gambar.js?v=5"></script>
+<script src="js/tokoh.js?v=5"></script>
+<script src="js/data.js?v=5"></script>
+<script src="js/warung.js?v=5"></script>
+<script src="js/masak.js?v=5"></script>
+<script src="js/suara.js?v=5"></script>
+<script src="js/main.js?v=5"></script>
 </body>
 </html>

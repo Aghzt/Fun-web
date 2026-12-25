@@ -43,6 +43,7 @@
   #bantuan { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 9px 16px; font-size: 14px; text-align: center; max-width: min(640px, 56vw); transition: opacity 1.2s 4s; pointer-events: none; }
   #bantuan.pudar { opacity: 0; }
   #kembali { position: fixed; left: 12px; top: calc(max(12px, env(safe-area-inset-top)) + 70px); font-size: 13px; color: var(--tinta); text-decoration: none; padding: 4px 10px; opacity: 0.85; }
+  #penuh { position: fixed; left: 142px; top: calc(max(12px, env(safe-area-inset-top)) + 62px); width: 44px; height: 44px; padding: 0; color: var(--tinta); cursor: pointer; touch-action: manipulation; }
   #muat { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 40%, #f8f1e1, #e4d6b8); transition: opacity .9s; z-index: 10; }
   #muat.selesai { opacity: 0; pointer-events: none; }
   #muat h1 { font-size: clamp(34px, 7vw, 64px); margin: 0; letter-spacing: 1px; color: #2f4f5f; font-weight: normal; font-style: italic; }
@@ -54,8 +55,8 @@
     #lokasi b { font-size: 15px; } #lokasi span { font-size: 12px; }
     #kompas { width: 66px; height: 66px; } #peta { width: 110px; height: 110px; }
     #jumlah { display: none; } #bantuan { max-width: 80vw; font-size: 12px; bottom: 190px; }
-    #toast { top: 128px; } #toast b { font-size: 16px; } #toast span { font-size: 12.5px; }
-    #kembali { top: calc(max(12px, env(safe-area-inset-top)) + 62px); }
+    #toast { top: 140px; } #toast b { font-size: 16px; } #toast span { font-size: 12.5px; }
+    #kembali { top: calc(max(12px, env(safe-area-inset-top)) + 76px); } #penuh { top: calc(max(12px, env(safe-area-inset-top)) + 68px); }
   }
 </style>
 </head>
@@ -66,6 +67,7 @@
 <div id="jumlah" class="panel">Pulau ditemukan 0/7</div>
 <a id="kembali" class="panel" href="../">← Semua game</a>
 
+<button id="penuh" class="panel" data-penuh aria-label="Layar penuh"></button>
 <div id="kanan">
   <div id="kompas" class="panel">
     <div id="mawar"><svg viewBox="-50 -50 100 100">
@@ -93,6 +95,7 @@
 <div id="muat"><h1>Layar Sihir</h1><p id="muatTeks">Menyiapkan kuas…</p><div class="noda"></div></div>
 <div id="galat" hidden><div>Browser ini belum mendukung WebGL2, jadi laut cat airnya tidak bisa digambar.<br>Coba buka di Chrome, Edge, Firefox, atau Safari versi terbaru.</div></div>
 
+<script src="../layar-penuh.js?v=1"></script>
 <script src="js/inti.js?v=1"></script>
 <script src="js/shader.js?v=2"></script>
 <script src="js/dunia.js?v=1"></script>
