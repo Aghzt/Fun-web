@@ -214,7 +214,7 @@ def celemek(w,w2,dada=1): # celemek melilit depan, bertali di belakang
 def kacamata(w='#f2b63c',R=.098,y=1.425): # bingkai bundar tanpa lensa supaya matanya kelihatan
     KM=lambda q:(q-np.array((.150,y,.446),f4))@Ry(-.30)@Rx(.05)
     def f(p): q=cer(p); u=KM(q); d=np.sqrt(u[...,0]**2+u[...,1]**2)-R; a=np.sqrt(d*d+(u[...,2]+.35*(u[...,0]**2+u[...,1]**2))**2)-.0115; return gab([a,ruas(q,[(0,y+.030,.474),(.055,y+.028,.468)],[.010,.010]),ruas(q,[(.245,y+.02,.405),(.395,y+.01,.190),(.455,y,.02)],[.011,.011,.011])],.012)
-    B('bingkai',f,(-.50,y-.16,-.02),(.50,y+.14,.50),w,EMAS,0,'kepala',165,2800)
+    B('bingkai',f,(-.50,y-.16,-.02),(.50,y+.14,.50),w,EMAS if w!='#1d1b20' else KILAP,0,'kepala',165,2800)
 if nm in('sekar','bima'): # dua pelayan: lurik dan celemek
     kulit('#d39c6c' if nm=='sekar' else '#b77a4e',l=.98 if nm=='sekar' else 1.,rh=.032); r=rs(11); H=[]
     if nm=='sekar':
@@ -339,10 +339,150 @@ if nm=='oyen': # kucing oren
     B('badan',lambda p:gab([elip(p,(0,.315,.10),(.165,.150,.20)),elip(p,(0,.315,-.16),(.180,.165,.20))],.12),(-.24,.10,-.42),(.24,.52,.36),'#f2913a',RAM,0,'badanK',110,2600,belang)
     B('kakiD',lambda p:(lambda q:gab([kapsul(q,(.085,.27,.19),(.088,.06,.20),.058,.045),elip(q,(.088,.040,.225),(.050,.038,.062))],.03))(cer(p)),(-.18,.0,.08),(.18,.36,.32),'#f2913a',RAM,0,'kakiD',90,1200,lambda V,c:np.where(V[:,1:2]<.085,W('#fff1de'),c)); B('kakiB',lambda p:(lambda q:gab([elip(q,(.105,.25,-.20),(.075,.115,.105)),kapsul(q,(.105,.16,-.22),(.105,.055,-.21),.052,.044),elip(q,(.105,.040,-.185),(.050,.038,.065))],.04))(cer(p)),(-.22,.0,-.36),(.22,.40,-.06),'#f2913a',RAM,0,'kakiB',90,1300,lambda V,c:np.where(V[:,1:2]<.085,W('#fff1de'),c))
     B('ekor',lambda p:ruas(p,*halus([(0,.40,-.32),(0,.50,-.46),(0,.66,-.50),(0,.80,-.44),(0,.86,-.36)],[.042,.044,.044,.040,.022])),(-.08,.32,-.58),(.08,.92,-.28),'#f2913a',RAM,0,'ekor',90,900,lambda V,c:np.where(np.sin(V[:,1:2]*46)>.3,W('#c9591c'),c)); B('kalung',lambda p:np.minimum(torus((p-np.array((0,.395,.265),f4))@Rx(1.05),(0,0,0),.128,.020,1),bola(p,(0,.315,.395),.030)),(-.18,.24,.10),(.18,.50,.44),'#1f9e8a',KAIN,1,'kepala',90,1000,lambda V,c:np.where((V[:,1:2]<.343)&(V[:,2:3]>.35),W('#f7c548'),c))
+# ============================================================ enam tokoh dari gambar pemilik warung
+def jas(p,bawah=.27,bk0=.075,tebal=.052,gulung=0): # jas dokter terbuka di depan, lengan panjang
+    q=cer(p); T=torso(p,.006); az=np.arctan2(X(p),Z(p)); rok=np.sqrt(X(p)**2+(Z(p)*1.10)**2)-np.interp(Y(p),[.22,.40,.60,.76],[.350,.322,.292,.270]).astype(f4)-.010*np.sin(az*7+1)*np.clip((.6-Y(p))/.3,0,1); rok=smaks(rok,Y(p)-.80,.03); d=smin(T-tebal,rok,.04)
+    akhir=(q-np.array(PG,f4))@_UB+(.085 if gulung else .020); sl=smaks(ruas(q,[BH,SK,PG],[.128,.116,.106]),akhir,.012); d=smin(d,sl,.05); d=smaks(d,-smin(smin(T-.018,rok+.034,.04),ruas(q,[BH,SK,PG],[.09,.082,.080])+np.clip(-((q-np.array(PG,f4))@_UB+.10)*3,0,.3),.02),.012)
+    bk=bk0+.075*np.clip((Y(p)-.74)/.32,0,1)+.055*np.clip((.62-Y(p))/.34,0,1); d=smaks(d,-np.maximum(np.abs(X(p))-bk,-Z(p)),.020); d=smaks(d,bawah+.012*np.cos(az*2)-Y(p),.014); return smaks(d,Y(p)-1.078,.02)
+def kerahjas(w,tinggi=0.): # kelepak dan kerah
+    def f(p):
+        q=cer(p); d=torus((p-np.array((0,1.055,-.012),f4))@Rx(-.42),(0,0,0),.158,.036+tinggi,1,(1,1.0)); d=smaks(d,-np.maximum(np.abs(X(p))-.085,-Z(p)),.02); l1=kotak(q,(.150,.955,.182),(.052,.052,.013),.010,Rx(-.22)@Rz(.62)@Ry(.62)); l2=kotak(q,(.128,.845,.232),(.038,.082,.013),.010,Rx(-.12)@Rz(-.12)@Ry(.46)); return smin(smin(d,l1,.03),l2,.022)
+    B('kerahjas',f,(-.30,.72,-.24),(.30,1.18,.32),w,KAIN,1,'badan',115,2400)
+def scrubv(w,bawah=.42,lengan_='pendek'): 
+    def f(p): d=atasan(p,.026,lengan_,bawah,leher=.0,mekar=.030); return smaks(d,-np.maximum(np.maximum(np.abs(X(p))-.095*np.clip((Y(p)-.865)/.19,0,1),-Z(p)),.865-Y(p)),.012)
+    B('baju',f,(-.58,.36,-.34),(.58,1.12,.34),w,KAIN,1,'badanlengan',150,4200)
+def stetoskop(w,cakram='#dfe4ea',turun=0.):
+    ST=halus([(-.160,1.060,-.10),(-.180,1.050,.07),(-.150,.94,.235),(-.115,.80,.290),(-.095,.70-turun,.302),(-.085,.655-turun,.304)],[.018]*6,5); S2=halus([(-.160,1.060,-.10),(0,1.095,-.175),(.160,1.060,-.10),(.180,1.050,.07),(.155,.94,.235),(.125,.82,.288),(.085,.76,.300),(.060,.80,.292),(.075,.87,.272)],[.018]*7+[.013,.013],5)
+    B('stetoskop',lambda p:np.minimum(ruas(p,*ST),ruas(p,*S2)),(-.24,.56,-.24),(.24,1.14,.36),w,KILAP,0,'badan',130,2400); B('cakram',lambda p:gab([silinder(p,(-.082,.612-turun,.300),(-.080,.608-turun,.332),.044,.010),kapsul(p,(-.085,.67-turun,.304),(-.083,.635-turun,.306),.013)],.01),(-.16,.52-turun,.24),(.0,.70-turun,.37),cakram,EMAS,0,'badan',64,600)
+def katana(A0,B0,sarung,gagang,emas,permata=None,pita=None,wilah=.60): # bersarung, disandang miring di punggung
+    A0,B0=np.array(A0,f4),np.array(B0,f4); L=np.linalg.norm(B0-A0); u=(B0-A0)/L; zz=np.array((0,0,1.),f4); v=np.cross(zz,u); v/=np.linalg.norm(v); R=np.stack([v,u,np.cross(v,u)],1).astype(f4)
+    lok=lambda p:(p-A0)@R # x melintang, y sepanjang, z tebal
+    lo=np.minimum(A0,B0)-.12; hi=np.maximum(A0,B0)+.12; G=L*wilah
+    B('sarung',lambda p:(lambda q:smaks(np.sqrt((q[...,0])**2+(q[...,2]*1.35)**2)-.036,np.abs(q[...,1]-G/2)-G/2,.008))(lok(p)),lo,hi,sarung,KILAP,0,'badan',130,900)
+    B('gagang',lambda p:(lambda q:smaks(np.sqrt((q[...,0])**2+(q[...,2]*1.25)**2)-.032-.0035*np.abs(np.sin(q[...,1]*52)),np.abs(q[...,1]-(G+L)/2-.012)-(L-G)/2+.012,.008))(lok(p)),lo,hi,gagang,KAIN,1,'badan',150,1300)
+    def em(p): q=lok(p); r=np.sqrt(q[...,0]**2+(q[...,2]*1.1)**2); o=smaks(r-.072,np.abs(q[...,1]-G-.004)-.011,.006); o=np.minimum(o,smaks(np.sqrt(q[...,0]**2+(q[...,2]*1.3)**2)-.041,np.abs(q[...,1]-G+.030)-.018,.005)); o=np.minimum(o,smaks(np.sqrt(q[...,0]**2+(q[...,2]*1.3)**2)-.041,np.abs(q[...,1]-.016)-.024,.006)); return np.minimum(o,smaks(np.sqrt(q[...,0]**2+(q[...,2]*1.25)**2)-.037,np.abs(q[...,1]-L+.012)-.020,.006))
+    B('emasK',em,lo,hi,emas,EMAS,0,'badan',150,1500)
+    if permata:
+        def pm(p):
+            q=lok(p); o=None
+            for y in list(np.arange(.10,G-.08,.105))+list(np.arange(G+.075,L-.03,.075)):
+                s=np.stack([np.abs(q[...,0]),q[...,1]-y,q[...,2]],-1); d=np.maximum((np.abs(s[...,0])*1.25+np.abs(s[...,1])*.80)-.030,np.abs(np.abs(q[...,2])-.026)-.007); o=d if o is None else np.minimum(o,d)
+            return o*.7
+        B('permata',pm,lo,hi,permata,KILAP,0,'badan',190,1500)
+    if pita:
+        c=A0+u*(G+.075)
+        B('pita',lambda p:(lambda q:gab([smaks(np.sqrt(q[...,0]**2+q[...,2]**2)-.050,np.abs(q[...,1]-G-.075)-.022,.01),torus(p,(c[0]-.045,c[1]-.075,c[2]-.045),.038,.013,2,(.7,1.25)),torus(p,(c[0]+.045,c[1]-.075,c[2]-.045),.038,.013,2,(.7,1.25)),bola(p,(c[0],c[1]-.030,c[2]-.048),.022),ruas(p,*halus([(c[0]-.008,c[1]-.04,c[2]-.05),(c[0]-.05,c[1]-.19,c[2]-.05),(c[0]-.03,c[1]-.33,c[2]-.045)],[.010,.014,.013])),ruas(p,*halus([(c[0]+.008,c[1]-.04,c[2]-.05),(c[0]+.045,c[1]-.17,c[2]-.05),(c[0]+.06,c[1]-.29,c[2]-.045)],[.010,.014,.013]))],.012))(lok(p)),c-np.array((.16,.40,.14)),c+np.array((.16,.12,.12)),pita,KAIN,1,'badan',100,1500)
+def sayap(w1,w2,besar=1.,abu=0): # dua sayap berlapis bulu; akar di punggung
+    K=[]; tl=halus([(.10,.86,0),(.24,1.08,0),(.44,1.24,0),(.62,1.22,0)],[.050,.052,.046,.030],5)
+    def pt(s): P=tl[0]; i=s*(len(P)-1); a=int(min(i,len(P)-2)); return P[a]*(1-(i-a))+P[a+1]*(i-a)
+    for lap,(n,l0,l1,r_,z,s0,s1) in enumerate(((8,.40,.70,.058,-.010,.10,1.0),(8,.26,.44,.052,.020,.08,.98),(7,.15,.24,.044,.044,.06,.94))):
+        for i in range(n): t_=i/(n-1); a=pt(s0+(s1-s0)*t_); sd=np.interp(t_,[0,.5,1],[-1.62,-1.42,-1.02]); L=(l0+(l1-l0)*np.sin(t_*2.3))*besar; e=a+np.array((np.cos(sd)*L,np.sin(sd)*L,0)); m=(a+e)/2+np.array((.020,0,0)); K.append((lap,z,halus([a,m,e],[r_*.72,r_,.012],3)))
+    def f(p):
+        q=cer(p); zz=q[...,2]+.205+.30*np.clip(q[...,0]-.08,0,2)**1.25; o=ruas(np.stack([q[...,0],q[...,1],zz*1.5-.03],-1),*tl)
+        for lap,z,(P,R) in K: d=ruas(np.stack([q[...,0],q[...,1],(zz-z)*3.4],-1),P,R); o=smin(o,d,.010)
+        return o*.62
+    def wf(V,c): h=np.clip((1.16-V[:,1:2]+.18*(np.abs(V[:,0:1])-.3))/.62,0,1)**1.2; return c*(1-h)+W(w2)*h
+    B('sayap',f,(-1.02,.26,-.66),(1.02,1.34,-.04),w1,RAM if 0 else KAIN,13,'sayap',210,8200,wf)
+def keriting(n,naik,rr,batas,seed=5): # kumpulan ikal merata di kulit kepala
+    g=rs(seed); K=[]
+    for i in range(n):
+        y_=1-2*(i+.5)/n; w_=np.sqrt(1-y_*y_); a=np.degrees(np.arctan2(w_*np.cos(i*2.39996),w_*np.sin(i*2.39996))); th=np.degrees(np.arccos(y_)); lim=np.interp(abs(a)/180,batas[0],batas[1])
+        if th<lim: k=np.clip((lim-th)/34,0,1); K.append((S(a,th,naik*(.35+.65*k)),rr*(.62+.38*k)+g.uniform(-.008,.012)))
+    return K
+if nm=='biru': # dokter pirang bersemburat biru
+    kulit('#f0c9a8',l=.97,rh=.028); r=rs(21); H=[];HB=[]
+    for i in range(15): a=74+212*i/14; L=r.uniform(-5,6); (HB if i in(2,6,11) else H).append(halus([S(a-8,30,.03),S(a-3,62,.070),S(a+2,94,.088),S(a+6,118+L,.080),S(a+(14 if i%2 else -8),136+L,.135)],[.075,.096,.090,.060,.008]))
+    for i in range(9): a=70+220*i/8+r.uniform(-5,5); (HB if i in(1,5) else H).append(halus([S(a-16,10,.05),S(a-7,36,.098),S(a+4,64,.108),S(a+14,88+r.uniform(-6,8),.120)],[.065,.095,.074,.008]))
+    for s,L_ in((-1,((-8,56),(-26,66),(-44,82),(-60,100))),(1,((10,54),(28,64),(46,80),(62,98)))): # poni belah menyapu ke samping
+        for i,(a,l) in enumerate(L_): (HB if (i==1 or (s>0 and i==3)) else H).append(halus([S(6+s*3,30+3*i,.045),S(6+(a-6)*.55,42+3*i,.098-.006*i),S(a,l-10,.082-.008*i),S(a+s*(13 if i<3 else 4),l+(8 if i<2 else 14),.062)],[.052,.074,.062,.008]))
+    H.append(halus([S(2,22,.05),(.02,2.04,.10),(-.10,2.14,.12),(-.17,2.10,.20)],[.030,.024,.015,.004])); HB.append(halus([S(-6,24,.05),(-.09,2.00,.16),(-.20,2.06,.20),(-.26,1.99,.28)],[.028,.022,.014,.004])); H.append(halus([S(20,16,.06),(.17,2.03,-.02),(.31,2.07,-.05),(.40,2.00,-.08)],[.030,.024,.015,.004]))
+    for a in range(0,360,60): H.append(halus([S(a,3,.055),S(a+6,20,.078),S(a+10,42,.066)],[.070,.088,.050]))
+    gr=([0,.10,.2,.34,.43,.54,.7,1],[1.79,1.78,1.70,1.52,1.33,1.18,1.10,1.08]); ram=lambda p:rambut(p,H,.034,gr,.022); B('rambut',ram,(-.70,.96,-.70),(.70,2.20,.60),'#e9b765',RAM,0,'kepala',178,8600,lambda V,c:c*(.92+.30*np.clip((V[:,1:2]-1.6)/.4,0,1)))
+    def rb(p):
+        o=None
+        for P,R in HB: d=ruas(p,P,[x*.90+.010*(x>.02) for x in R]); o=d if o is None else np.minimum(o,d)
+        return o
+    B('semburat',rb,(-.72,.96,-.72),(.72,2.14,.60),'#6f9fe0',RAM,0,'kepala',165,3800); B('anting',lambda p:np.minimum(torus(cer(p),(.468,1.262,.020),.030,.0095,0),torus(cer(p),(.462,1.268,-.040),.028,.0095,0)),(-.52,1.20,-.10),(.52,1.32,.08),'#1d1b26',KILAP,0,'kepala',170,900)
+    B('alisT',lambda p:p[...,0]*0+1,(0,0,0),(1,1,1),'#000000') if 0 else None
+    scrubv('#1f8f74'); B('jas',lambda p:jas(p,.24,.080,gulung=1),(-.60,.18,-.40),(.60,1.12,.40),'#eceaf2',KAIN,1,'badanlengan',185,8200); B('lipat',lambda p:np.maximum(np.abs(ruas(cer(p),[BH,SK,PG],[.128,.116,.106])-.006)-.015,np.abs((cer(p)-np.array(PG,f4))@_UB+.112)-.034)-.004,(-.58,.52,-.10),(.58,.80,.22),'#f7f5fb',KAIN,1,'badanlengan',150,1900); kerahjas('#f4f2f8'); stetoskop('#9aa1ac')
+    B('kuku',lambda p:(lambda q:np.minimum.reduce([elip(q,np.array(PG)+(.012+dx*.9+dx*.18+.004,-.090-l*.72-.004,.022+.006*i+.016+.010),(.0105,.013,.009)) for i,(dx,l) in enumerate(((-.030,.058),(-.006,.070),(.018,.066),(.040,.050)))]))(cer(p)),(-.52,.40,.08),(.52,.50,.18),'#1b1822',KILAP,0,'lengan',230,700)
+    B('celana',lambda p:celanaP(p),(-.30,.08,-.24),(.30,.64,.24),'#34466e',KAIN,1,'kaki',120,2200); sepatuP('#2a2735','#f4f2f8'); katana((-.40,.46,-.42),(.52,1.17,-.40),'#201d2b','#201d2b','#d9aa45','#2f55e0','#d8323c')
+if nm=='doksen': # dokter muda berkacamata bundar
+    kulit('#c08a60',l=1.01,pipi=1.08,rh=.040); K=keriting(170,.115,.088,([0,.16,.30,.40,.50,.7,1],[58,58,60,64,70,92,104]),8); r=rs(4)
+    H=[halus([S(a,52,.05),S(a+8,44,.125),S(a+22,50,.135),S(a+20,60,.085)],[.050,.058,.042,.010]) for a in(-46,-28,-10,8,26,42)]
+    def ram(p):
+        d=smaks(kepala(p,1.01,1.08)-.028,np.interp(np.abs(np.arctan2(X(p),Z(p)))/PI,[0,.18,.32,.43,.52,.66,1.],[1.73,1.72,1.62,1.36,1.26,1.17,1.14]).astype(f4)-Y(p),.03)
+        for c,rr in K: d=smin(d,bola(p,c,rr),.020)
+        for P,R in H: d=smin(d,ruas(p,P,R),.018)
+        return d
+    B('rambut',ram,(-.66,1.02,-.66),(.66,2.16,.64),'#1f1819',RAM,0,'kepala',175,8800,lambda V,c:c*(1+.9*np.clip((V[:,1:2]-1.7)/.35,0,1))); kacamata('#1d1b20',.112,1.420)
+    B('kaus',lambda p:atasan(p,.024,'pendek',.42,leher=.0),(-.58,.38,-.34),(.58,1.12,.34),'#23232c',KAIN,1,'badanlengan',140,3200); B('kerahK',lambda p:smin(smaks(torus((p-np.array((0,1.050,.004),f4))@Rx(-.30),(0,0,0),.124,.030,1,(1,.98)),-np.maximum(np.abs(X(p))-.030,-Z(p)),.012),kotak(cer(p),(.078,.992,.152),(.040,.040,.012),.010,Rx(-.25)@Rz(.5)@Ry(.42)),.02),(-.20,.90,-.18),(.20,1.13,.24),'#1b1b23',KAIN,1,'badan',90,1300); B('kancing',lambda p:np.minimum(bola(p,(0,.86,.215),.012),bola(p,(0,.74,.226),.012)),(-.03,.70,.18),(.03,.90,.25),'#8a8a96',KILAP,0,'badan',50,200)
+    B('jas',lambda p:jas(p,.25,.085),(-.60,.19,-.40),(.60,1.12,.40),'#f6f5fa',KAIN,1,'badanlengan',185,8000); kerahjas('#fdfcff'); B('sakuJ',lambda p:np.maximum(np.abs(torso(p,.006)-.056)-.008,np.maximum(np.abs(X(p)-.185)-.042,np.maximum(np.abs(Y(p)-.80)-.046,-Z(p))))-.004,(.10,.72,.02),(.27,.88,.28),'#e4e2ec',KAIN,1,'badan',60,500); B('pena',lambda p:np.minimum(kapsul(p,(.180,.80,.215),(.180,.885,.205),.010),kapsul(p,(.205,.80,.205),(.205,.875,.195),.010)),(.14,.76,.16),(.24,.92,.25),'#2f6fd8',KILAP,0,'badan',60,300)
+    B('celana',lambda p:celanaP(p),(-.30,.08,-.24),(.30,.64,.24),'#2f3240',KAIN,1,'kaki',120,2200); sepatuP('#3a2c26','#d9c3a5')
+if nm=='bulan': # dokter berambut perak, jas disampirkan
+    kulit('#e6bf9f',l=.96,pipi=.96,rh=.028); r=rs(31); H=[]
+    for i in range(13): a=66+228*i/12; H.append(halus([S(a,34,.03),S(a,64,.058),S(a+2,94,.060),S(180+(a-180)*.72,116,.050),S(180+(a-180)*.36,124,.058)],[.074,.090,.082,.058,.030]))
+    for i,(a,l) in enumerate(((-52,80),(-37,72),(-23,78),(-9,70),(5,77),(19,71),(34,78),(50,81))): H.append(halus([S(a*.82,30,.035),S(a*.94,50,.060),S(a,64,.056),S(a+2,l,.030)],[.066,.072,.050,.007]))
+    for s in(-1,1): H.append(halus([S(s*62,50,.05),(s*.445,1.46,.215),(s*.470,1.22,.250),(s*.445,.98,.290),(s*.405,.80,.315)],[.058,.056,.046,.034,.006])); H.append(halus([S(s*74,54,.05),(s*.480,1.42,.120),(s*.488,1.20,.150),(s*.462,1.02,.190)],[.054,.050,.038,.006]))
+    for a in range(0,360,60): H.append(halus([S(a,3,.055),S(a+6,20,.078),S(a+10,42,.066)],[.070,.088,.050]))
+    ram=lambda p:rambut(p,H,.032,([0,.2,.34,.42,.55,.7,1],[1.70,1.67,1.52,1.38,1.22,1.18,1.16]),.018); B('rambut',ram,(-.66,.74,-.66),(.66,2.14,.62),'#dfe9ea',RAM,0,'kepala',185,8600,lambda V,c:c*(.86+.18*np.clip((V[:,1:2]-1.2)/.6,0,1)))
+    B('ikatan',lambda p:gab([elip(p,(0,1.235,-.455),(.105,.090,.080)),ruas(p,*halus([(0,1.22,-.47),(.03,1.06,-.52),(.0,.90,-.50),(-.03,.76,-.46)],[.060,.066,.050,.006]))],.03)-.006*np.sin(Y(p)*60+X(p)*40),(-.16,.72,-.62),(.16,1.36,-.34),'#dfe9ea',RAM,0,'kepala',90,1700); B('tali',lambda p:torus((p-np.array((.004,1.165,-.488),f4))@Rx(.25),(0,0,0),.060,.018,1),(-.10,1.10,-.60),(.10,1.23,-.38),'#2b3f6b',KAIN,1,'kepala',50,400)
+    scrubv('#2d5488'); B('sakuD',lambda p:np.maximum(np.abs(torso(p,.006)-.034)-.008,np.maximum(np.abs(X(p)-.120)-.046,np.maximum(np.abs(Y(p)-.76)-.046,-Z(p))))-.004,(.05,.69,.10),(.19,.83,.28),'#264a7a',KAIN,1,'badan',60,500); stetoskop('#22242c')
+    def jubah(p):
+        az=np.arctan2(X(p),Z(p)); rr=np.sqrt((X(p)/1.26)**2+(Z(p)+.02)**2); pr=np.interp(Y(p),[.20,.45,.75,.92,1.02,1.09],[.375,.345,.312,.282,.222,.150]).astype(f4)+.014*np.sin(np.abs(az)*11)*np.clip((.95-Y(p))/.6,0,1); d=np.abs(rr-pr)*.80-.015; lim=np.interp(Y(p),[.2,.5,.8,1.0],[1.98,1.86,1.45,.80]).astype(f4); return smaks(smaks(d,(lim-np.abs(az))*.30,.015),np.maximum(.225+.012*np.cos(az*5)-Y(p),Y(p)-1.085),.014)
+    B('jubah',jubah,(-.52,.18,-.46),(.52,1.13,.36),'#e9f0ee',KAIN,1,'badan',165,5600); B('tudung',lambda p:smaks(gab([torus((p-np.array((0,1.045,-.04),f4))@Rx(-.30),(0,0,0),.205,.062,1,(1.08,1.0)),elip(p,(0,.985,-.255),(.190,.115,.085))],.06),-np.maximum(np.abs(X(p))-.13,-Z(p)),.03),(-.32,.82,-.40),(.32,1.16,.26),'#f4f8f6',KAIN,1,'badan',110,2400)
+    B('celana',lambda p:celanaP(p),(-.30,.08,-.24),(.30,.64,.24),'#2d5488',KAIN,1,'kaki',120,2200); sepatuP('#22242c','#dfe9ea'); katana((.44,.40,-.46),(-.56,1.20,-.45),'#2a2320','#3a2e28','#a98f4a',None,None)
+if nm=='asmara': # bersayap putih, kain satu bahu
+    kulit('#f0d9bd',l=.96,rh=.026); r=rs(41); H=[]
+    for i in range(14): a=64+232*i/13; H.append(halus([S(a-4,32,.03),S(a,62,.056),S(a+3,90+r.uniform(-4,4),.052),S(a+(8 if i%2 else -5),110+r.uniform(-5,6),.055)],[.074,.090,.070,.008]))
+    for i,(a,l) in enumerate(((-56,82),(-40,74),(-25,79),(-10,71),(5,77),(20,72),(36,79),(52,83))): H.append(halus([S(a*.7+4,28,.040),S(a*.90+2,48,.070),S(a,62,.062),S(a-3,l,.036)],[.064,.074,.054,.007]))
+    H.append(halus([S(10,14,.05),S(-20,16,.10),S(-46,34,.085)],[.06,.05,.008])); H.append(halus([S(-10,12,.05),S(26,18,.10),S(52,36,.085)],[.06,.05,.008]))
+    ram=lambda p:rambut(p,H,.032,([0,.2,.34,.42,.55,.7,1],[1.70,1.68,1.53,1.36,1.22,1.18,1.16]),.020); B('rambut',ram,(-.64,1.00,-.64),(.64,2.06,.58),'#f4f3f8',RAM,0,'kepala',170,7600,lambda V,c:c*(.88+.14*np.clip((V[:,1:2]-1.2)/.5,0,1)))
+    B('rantai',lambda p:np.minimum(np.maximum(np.abs(elip(p,(0,1.46,-.01),(.510,.500,.505)))-.0075,np.abs(Y(p)-1.700-.055*np.abs(X(p))/.4+.02*(Z(p)<0))-.0085),gab([elip(p,(0,1.690,.470),(.030,.036,.018)),kapsul(p,(0,1.660,.474),(0,1.610,.478),.007),elip(p,(0,1.588,.478),(.013,.024,.011))],.006)),(-.56,1.54,-.56),(.56,1.80,.52),'#eebf55',EMAS,0,'kepala',190,2400)
+    def daunh(p): # daun hijau di sisi kepala
+        c=np.array((.475,1.640,.060),f4); o=None
+        for a,l in((-.95,.13),(-.42,.17),(.10,.19),(.62,.16),(1.15,.12)): d_=np.array((.30*np.sin(a)*.4+.10,np.cos(a),np.sin(a)*-.9),f4); d_/=np.linalg.norm(d_); q=p-c; h=q@d_; s=np.sqrt(np.maximum((q*q).sum(-1)-h*h,0)); w=.040*np.maximum(np.sin(np.clip(h/l,0,1)*PI),0)**.7; d=np.maximum(s-w,np.maximum(-h,h-l)); o=d if o is None else smin(o,d,.012)
+        return np.minimum(o,bola(p,c,.034))*.8
+    B('daun',daunh,(.36,1.54,-.16),(.62,1.88,.26),'#8fcfa0',KILAP,0,'kepala',100,1500,lambda V,c:c*(.80+.5*np.clip((V[:,1:2]-1.64)/.2,0,1)))
+    B('bulu',lambda p:(lambda q:gab([ruas(q,*halus([(.49,1.66,.0),(.55,1.84,.0),(.62,2.02,.0)],[.030,.046,.008])),ruas(q,*halus([(.50,1.65,.12),(.60,1.78,.12),(.70,1.90,.12)],[.028,.040,.008])),ruas(q,*halus([(.49,1.66,-.14),(.51,1.82,-.14),(.54,1.95,-.14)],[.028,.040,.008]))],.012)*.6)(np.stack([X(p),Y(p),(Z(p)-.03)*1.6],-1)),(.42,1.60,-.16),(.74,2.06,.18),'#ffffff',KAIN,1,'kepala',90,1200)
+    B('selempang',lambda p:(lambda q:smaks(np.abs(np.sqrt(((q[...,0]-.470-.045*np.sin((1.62-Y(p))*5)))**2)*1.0)-.013,np.maximum(np.abs(Z(p)-.03+.02*np.sin(Y(p)*16))-np.interp(Y(p),[1.14,1.20,1.55,1.64],[.012,.070,.050,.030]).astype(f4),np.maximum(1.15-Y(p),Y(p)-1.63)),.012))(cer(p)),(-.58,1.12,-.08),(.58,1.66,.15),'#f7f6fa',KAIN,1,'kepala',150,1500)
+    B('antingE',lambda p:gab([kapsul(p,(.436,1.240,.030),(.436,1.05,.034),.0055)]+[elip((p-np.array((.436+s*.016,1.185-.045*i,.032),f4))@Rz(s*.7),(0,0,0),(.022,.0095,.008)) for i in range(3) for s in(-1,1)],.006),(.38,1.02,-.01),(.49,1.27,.07),'#eebf55',EMAS,0,'kepala',90,700)
+    B('dada',lambda p:potongY(torso(p,-.006),p,.62,1.04,.02),(-.40,.58,-.26),(.40,1.08,.28),'#f0d9bd',KUL,0,'badanlengan',110,1500)
+    def toga(p):
+        T=smin(torso(p,.008),kapsul(p,(-.06,.99,0),(-.285,.885,.005),.128,.120),.05); lp=.0075*np.sin((X(p)*.72+Y(p)*.70)*74); d=T-.024-lp; a=np.arctan2(X(p),Z(p)); rk=np.sqrt(X(p)**2+(Z(p)*1.10)**2)-np.interp(Y(p),[.10,.30,.52,.66],[.300,.268,.236,.205]).astype(f4)-.012*np.sin(a*15+Y(p)*2)*np.clip((.62-Y(p))/.25,0,1); d=smin(d,smaks(rk,Y(p)-.70,.03),.04); d=smaks(d,X(p)*.63+Y(p)*.78-.800+.006*np.sin(X(p)*40),.012); d=smaks(d,.105-Y(p),.012); d=smaks(d,-(rk+.030+np.clip((Y(p)-.16)*3,0,.3)),.01); return smaks(d,-(torso(p,-.02)+np.clip((.55-Y(p))*3,0,.3)),.01)
+    B('toga',toga,(-.46,.06,-.36),(.42,1.14,.36),'#f6f5fa',KAIN,1,'badan',165,7200); B('ikatP',lambda p:np.maximum(np.abs(torso(p,.008)-.040)-.010,np.abs(Y(p)-.605-.01*np.sin(X(p)*14))-.018)-.003,(-.32,.55,-.28),(.32,.66,.30),'#eebf55',EMAS,0,'badan',120,1300)
+    B('kalung',lambda p:np.minimum(torus((p-np.array((0,.985,.045),f4))@Rx(-.62),(0,0,0),.158,.0065,1,(1,1.05)),kapsul(p,(.002,.905,.205),(.002,.835,.222),.012)),(-.20,.80,-.16),(.20,1.12,.26),'#eebf55',EMAS,0,'badan',120,1100); B('gelang',lambda p:(lambda q:np.maximum(np.abs(ruas(q,[BH,SK],[.080,.066])-.008)-.009,np.abs((q-np.array(SK,f4))@_UL+.045)-.013)-.003)(cer(p)),(-.46,.70,-.12),(.46,.92,.14),'#eebf55',EMAS,0,'lengan',140,1100)
+    B('sandal',lambda p:smaks(gab([elip(cer(p),(.133,.055,.050),(.080,.050,.128)),elip(cer(p),(.130,.075,-.030),(.070,.062,.070))],.05),.008-Y(p),.01),(-.27,-.02,-.13),(.27,.20,.22),'#f0d9bd',KUL,0,'kaki',110,1500); B('taliS',lambda p:np.maximum(np.abs(gab([elip(cer(p),(.133,.055,.050),(.080,.050,.128)),elip(cer(p),(.130,.075,-.030),(.070,.062,.070))],.05)-.006)-.008,np.minimum(np.abs(Z(p)-.09)-.014,np.abs(Z(p)+.0)-.014))-.002,(-.27,.0,-.05),(.27,.16,.13),'#eebf55',EMAS,0,'kaki',130,900)
+    sayap('#ffffff','#9aa3c4',1.0)
+if nm=='boni': # boneka flanel dokter muda
+    FL='#ecc49c'; kepB=lambda p:gab([elip(p,(0,1.44,-.01),(.485,.420,.390)),elip(cer(p),(.16,1.30,.02),(.300,.235,.300))],.16); tel=lambda p:smaks(elip(cer(p),(.520,1.375,-.01),(.090,.115,.075)),-elip(cer(p),(.560,1.375,.050),(.052,.075,.040)),.03)
+    B('kepala',lambda p:gab([kepB(p),tel(p)],.022),(-.66,1.00,-.46),(.66,1.90,.46),FL,KAIN,11,'kepala',150,5200)
+    K=keriting(130,.095,.108,([0,.16,.30,.40,.50,.7,1],[50,52,58,82,92,104,110]),3)
+    def ram(p):
+        d=smaks(kepB(p)-.045,np.interp(np.abs(np.arctan2(X(p),Z(p)))/PI,[0,.18,.32,.43,.52,.66,1.],[1.76,1.74,1.62,1.46,1.28,1.18,1.15]).astype(f4)-Y(p),.03)
+        for i,(c,rr) in enumerate(K): c=(c[0]*1.10,c[1],c[2]*.96); q=p-np.array(c,f4); d=smin(d,ln(q)-rr-.010*np.sin(np.arctan2(q[...,1],q[...,0]+q[...,2])*1+ln(q)*70+i),.016)
+        return d
+    B('rambut',ram,(-.72,1.02,-.66),(.72,2.14,.60),'#33251f',KAIN,12,'kepala',170,8200); B('leher',lambda p:kapsul(p,(0,.98,0),(0,1.16,0),.110),(-.15,.90,-.15),(.15,1.26,.15),FL,KAIN,12,'leher',40,300)
+    B('lengan',lambda p:gab([ruas(cer(p),[BH,SK,PG],[.112,.108,.100]),elip(cer(p),np.array(PG)+(.022,-.055,.02),(.100,.095,.095))],.05),(-.60,.38,-.14),(.60,1.10,.26),FL,KAIN,12,'lengan',130,2200)
+    B('kemeja',lambda p:atasan(p,.026,'pendek',.44,leher=.0,perut=.02),(-.58,.38,-.36),(.58,1.12,.38),'#fdfcfa',KAIN,12,'badanlengan',140,3400); B('kerahB',lambda p:smin(smaks(torus((p-np.array((0,1.050,.004),f4))@Rx(-.30),(0,0,0),.140,.034,1,(1,.98)),-np.maximum(np.abs(X(p))-.030,-Z(p)),.012),kotak(cer(p),(.092,.980,.172),(.052,.046,.014),.012,Rx(-.25)@Rz(.5)@Ry(.42)),.02),(-.24,.86,-.20),(.24,1.14,.28),'#ffffff',KAIN,12,'badan',90,1400); B('kancing',lambda p:np.minimum.reduce([smaks(np.sqrt(X(p)**2+(Y(p)-y)**2)-.024,np.abs(Z(p)-z)-.008,.005) for y,z in((.885,.236),(.74,.262),(.59,.268))]),(-.04,.54,.20),(.04,.93,.30),'#efeae2',KILAP,0,'badan',90,500)
+    def jasB(p): return jas(p*np.array((.97,1,.93),f4),.36,.105,.060)
+    B('jas',jasB,(-.62,.30,-.44),(.62,1.12,.44),'#f1eef8',KAIN,12,'badanlengan',170,7000); kerahjas('#f8f6fd',.006); bag[-1]['t']=12; B('mansetB',lambda p:np.maximum(np.abs(ruas(cer(p),[BH,SK,PG],[.130,.124,.120])-.006)-.017,np.abs((cer(p)-np.array(PG,f4))@_UB+.040)-.034)-.004,(-.60,.44,-.10),(.60,.76,.26),'#fbfaff',KAIN,12,'badanlengan',150,1900)
+    B('sulam',lambda p:np.maximum(np.abs(jasB(p))-.006,np.maximum(np.maximum(np.abs(X(p)-.195)-.082,np.abs(Y(p)-.735+.05*(X(p)-.195))-.026),-Z(p)))-.002,(.09,.68,.05),(.31,.79,.36),'#ffffff',KAIN,14,'badan',110,700)
+    B('celana',lambda p:celanaP(p,.565,.10,.140,.132),(-.32,.06,-.26),(.32,.64,.26),'#7d7674',KAIN,12,'kaki',120,2200); B('kakiB',lambda p:elip(cer(p),(.140,.085,.055),(.118,.088,.150)),(-.29,-.02,-.12),(.29,.20,.24),FL,KAIN,12,'kaki',100,1400); B('telapak',lambda p:smaks(elip(cer(p),(.140,.085,.058),(.114,.084,.150)),.168-Z(p),.01),(-.28,-.02,.12),(.28,.20,.24),'#f3dcbc',KAIN,12,'kaki',90,600)
+if nm=='silang': # hitam putih, mata silang, senyum lebar
+    kulit('#dedede',l=.95,pipi=.94,rh=.022); r=rs(51); H=[]
+    for i in range(15): a=68+224*i/14; H.append(halus([S(a-4,32,.03),S(a,62,.070),S(a+2,92,.070),S(a+(6 if i%2 else -6),114+r.uniform(-4,5)+(10 if 4<i<10 else 0),.050)],[.076,.096,.076,.008]))
+    for s in(-1,1): H.append(halus([S(s*118,92,.05),S(s*120,116,.050),S(s*122,134,.060)],[.050,.042,.006])); H.append(halus([S(s*140,96,.05),S(s*142,122,.045),S(s*146,140,.050)],[.050,.042,.006]))
+    for i,(a,l) in enumerate(((-58,76),(-46,69),(-34,74),(-22,66),(-10,71),(2,65),(14,71),(26,66),(38,73),(50,69),(60,77))): H.append(halus([S(a*.8,24,.045),S(a*.95,46,.082),S(a,l,.040)],[.066,.070,.008]))
+    for a in range(0,360,60): H.append(halus([S(a,3,.055),S(a+6,20,.078),S(a+10,42,.066)],[.070,.088,.050]))
+    ram=lambda p:rambut(p,H,.045,([0,.2,.34,.42,.55,.7,1],[1.74,1.72,1.60,1.42,1.24,1.16,1.13]),.018); B('rambut',ram,(-.68,.96,-.68),(.68,2.16,.64),'#3c3c3c',RAM,0,'kepala',170,7600)
+    B('kemeja',lambda p:atasan(p,.030,'pendek',.40,leher=.0,mekar=.03,gembung=.010),(-.58,.34,-.36),(.58,1.12,.36),'#d6d6d6',KAIN,1,'badanlengan',150,4600); B('kerahK',lambda p:smin(smaks(torus((p-np.array((0,1.052,.004),f4))@Rx(-.30),(0,0,0),.136,.032,1,(1,.98)),-np.maximum(np.abs(X(p))-.035,-Z(p)),.012),kotak(cer(p),(.095,.970,.170),(.050,.062,.013),.010,Rx(-.25)@Rz(.42)@Ry(.42)),.02),(-.24,.84,-.20),(.24,1.14,.28),'#e2e2e2',KAIN,1,'badan',95,1500)
+    B('lajur',lambda p:np.maximum(np.abs(torso(p,.006)-.036-.03*np.clip((.66-Y(p))/.20,0,1))-.008,np.maximum(np.abs(X(p))-.026,np.maximum(-Z(p),np.maximum(.42-Y(p),Y(p)-.965))))-.003,(-.05,.38,.08),(.05,1.0,.34),'#c4c4c4',KAIN,1,'badan',120,700); B('kancing',lambda p:np.minimum.reduce([bola(p,(0,y,z),.0135) for y,z in((.93,.196),(.82,.232),(.71,.246),(.60,.268),(.49,.268))]),(-.03,.46,.16),(.03,.96,.30),'#5a5a5a',KILAP,0,'badan',90,500); B('sakuS',lambda p:np.maximum(np.abs(torso(p,.006)-.037)-.007,np.maximum(np.abs(X(p)-.130)-.050,np.maximum(np.maximum(.735+.35*np.maximum(np.abs(X(p)-.130)-.01,0)-Y(p),Y(p)-.862),-Z(p))))-.004,(.05,.70,.08),(.21,.89,.28),'#bcbcbc',KAIN,1,'badan',70,600)
+    B('celana',lambda p:celanaP(p),(-.30,.08,-.24),(.30,.64,.24),'#4c4c4c',KAIN,1,'kaki',120,2200); sepatuP('#2a2a2a','#e6e6e6'); sayap('#ececec','#6e6e6e',1.06)
 # ------------------------------------------------------------ jadikan jaring, bobot tulang, bayangan celah
 def ss(a,b,x): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
 def bobot(b,V): # tulang: 0 pinggul 1 dada 2 kepala 3 lenganL 4 siku L 5 lenganR 6 siku R 7 kaki L 8 kaki R (L = x positif)
-    n=len(V); w=np.zeros((n,11)); x,y=V[:,0],V[:,1]; k=ss(.56,.80,y)
+    n=len(V); w=np.zeros((n,13)); x,y=V[:,0],V[:,1]; k=ss(.56,.80,y)
     def lg(w,batas=1.):
         s=x>0; ax=np.abs(x); u=np.array(SK)-np.array(BH); L1=np.linalg.norm(u); u/=L1; q=np.c_[ax,y,V[:,2]]; h=(q-np.array(BH))@u; xl=np.where(y<.86,.235+(.86-y)*dict(bram=.75,laras=.27,nala=.29,ratih=.27,bima=.30,jo=.55).get(nm,.36),.235-(y-.86)*1.6); pis=1. if b=='lengan' else ss(-.018,.018,ax-xl); a=ss(-.055,.075,h)*ss(.115,.215,ax)*batas*pis; u2=np.array(PG)-np.array(SK); u2/=np.linalg.norm(u2); e=ss(-.055,.055,(q-np.array(SK))@(u+u2)/np.linalg.norm(u+u2)); w*=(1-a)[:,None]
         g_=ss(-.020,.030,(q-np.array(PG))@u2)
@@ -355,6 +495,7 @@ def bobot(b,V): # tulang: 0 pinggul 1 dada 2 kepala 3 lenganL 4 siku L 5 lenganR
     elif b=='tanganL': w[:,9]=1
     elif b=='tanganR': w[:,10]=1
     elif b=='kaki': t=ss(.58,.44,y); s=ss(-.03,.03,x); w[:,0]=1-t; w[:,7]=t*s; w[:,8]=t*(1-s)
+    elif b=='sayap': t=ss(.10,.19,np.abs(x)); w[:,1]=1-t; w[:,11]=t*(x>0); w[:,12]=t*(x<=0)
     elif b=='badanK': w[:,0]=1
     elif b=='kakiD': t=ss(.32,.20,y); s=ss(-.02,.02,x); w[:,0]=1-t; w[:,3]=t*s; w[:,5]=t*(1-s)
     elif b=='kakiB': t=ss(.34,.18,y); s=ss(-.02,.02,x); w[:,0]=1-t; w[:,7]=t*s; w[:,8]=t*(1-s)

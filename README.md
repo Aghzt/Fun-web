@@ -172,8 +172,9 @@ Delapan game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan 
   - Tanpa batas waktu dan tanpa kalah: catat pesanan, masak dengan gerakan jari, antar, ngobrol, rapikan meja, belanja.
   - 8 resep dengan langkah iris, aduk wajan (290 butir berfisika), goreng, bakar sambil mengipas, tuang, tarik teh, dan tata piring.
     Piring yang diantar sama persis dengan yang ditata pemain.
-  - 8 pelanggan dengan cerita bersambung lima kunjungan dan hadiah masing-masing, dua pelayan, satu kucing, senja sampai malam.
-  - Mesin turunan Kota Senja: latar kota disimpan dan digambar berkala, benda digambar berulang, ikon menu dipotret dari model aslinya.
+  - 14 pelanggan dengan cerita bersambung lima kunjungan dan hadiah masing-masing, 8 pilihan pelayan, satu kucing, senja sampai malam.
+  - Mesin turunan Kota Senja: latar kota disimpan dan digambar berkala, benda digambar berulang, ikon menu dipotret dari model aslinya,
+    wajah tiap tokoh baru dibuat saat orangnya muncul.
   - File: `js/data.js` (resep, cerita), `js/warung.js` (simulasi tamu dan pelayan), `js/masak.js` (langkah memasak), `js/shader.js`,
     `js/gambar.js`, `js/tokoh.js` (kerangka, pose), `js/lukis.js` (wajah, spanduk), `js/suara.js`, `js/main.js`.
     `data.js`, `warung.js`, dan logika `masak.js` tanpa DOM, jadi bisa dimainkan bot di Node.

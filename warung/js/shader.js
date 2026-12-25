@@ -62,15 +62,15 @@ const V_LAYAR = `#version 300 es
 out vec2 u; void main(){ u=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(u*2.-1.,0.,1.); }`;
 const V_TOKOH = UMUM + `
 layout(location=0) in vec3 aP; layout(location=1) in uvec2 aM; layout(location=2) in vec4 aN; layout(location=3) in vec4 aC; layout(location=4) in uvec4 aB; layout(location=5) in vec4 aW;
-uniform mat4 uVP; uniform mat4 uTul[11]; out vec3 P,N,R0,Rn,C; out float A; flat out int m,t;
+uniform mat4 uVP; uniform mat4 uTul[13]; out vec3 P,N,R0,Rn,C; out float A; flat out int m,t;
 void main(){ R0=aP*1.25+vec3(0,1,0); mat4 T=uTul[aB.x]*aW.x+uTul[aB.y]*aW.y+uTul[aB.z]*aW.z+uTul[aB.w]*aW.w; P=(T*vec4(R0,1.)).xyz; N=mat3(T)*aN.xyz; Rn=aN.xyz; C=aC.rgb; A=float(aM.y)/255.; m=int(aM.x)/16; t=int(aM.x)%16; gl_Position=uVP*vec4(P,1.); }`;
 const F_TOKOH = UMUM + LANGIT + TERANG + `
-in vec3 P,N,R0,Rn,C; in float A; flat in int m,t; out vec4 o; uniform sampler2DArray uPola,uMuka; uniform vec4 uWj,uMk; uniform float uTok,uRingkas;
+in vec3 P,N,R0,Rn,C; in float A; flat in int m,t; out vec4 o; uniform sampler2DArray uPola,uMuka; uniform vec4 uWj,uMk; uniform float uRingkas,uAbu; uniform sampler2D uPapan;
 vec4 tri(float l,float s){ vec3 w=pow(abs(normalize(Rn)),vec3(5.)); w/=w.x+w.y+w.z; vec3 q=R0*s; return texture(uPola,vec3(q.xy*vec2(1.,-1.),l))*w.z+texture(uPola,vec3(q.zy*vec2(1.,-1.),l))*w.x+texture(uPola,vec3(q.xz,l))*w.y; }
 void main(){ if(dot(vec4(P,1.),uKlip)<0.) discard; vec3 n=normalize(N),E=normalize(uMata-P); float J=length(uMata-P); vec3 c=lin(C); float kas=.5,f0=.04,logam=0.,sss=0.,kilau=0.,ao=A*A; vec3 cr=c;
   if(m==0){ kas=.46; sss=1.; }
-  else if(m==1){ kas=.78; f0=.03; kilau=.16; }
-  else if(m==2){ kas=.36; f0=.06; }
+  else if(m==1){ kas=.78; f0=.03; kilau=.16; c=min(c,vec3(.74)); }
+  else if(m==2){ c=min(c,vec3(.80)); kas=.36; f0=.06; }
   else if(m==3){ kas=.26; logam=1.; }
   else if(m==4) kas=.24;
   else { kas=.07; f0=.09; }
@@ -83,7 +83,10 @@ void main(){ if(dot(vec4(P,1.),uKlip)<0.) discard; vec3 n=normalize(N),E=normali
   if(m==2){ float a=atan(R0.x,R0.z+.02); float g=bn(vec2(a*26.,R0.y*2.5)); float dk=smoothstep(8.,3.,J); c*=.82+.36*g; n=tonjol(P,n,g*.0035*dk,1.); }
   if(t==9){ vec4 q=tri(5.,2.1); c=lin(q.rgb); n=tonjol(P,n,q.a*.003,1.); kas=.72; }
   if(t==10){ float ss=smoothstep(.42,.5,abs(fract(R0.y*7.2)-.5)*2.)*smoothstep(1.06,1.0,R0.y); c=mix(lin(vec3(.95,.92,.86)),lin(vec3(.80,.20,.19)),ss); }
-  if((m==0||uMk.w>.1)&&R0.y>uMk.y-uMk.z&&R0.z>uMk.w+.02){ vec2 q=vec2((R0.x-uMk.x)/uMk.z,(uMk.y-R0.y)/uMk.z); if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){ vec4 a=texture(uMuka,vec3(q,uTok*5.+uWj.x)),b=texture(uMuka,vec3(q,uTok*5.+uWj.y)); a=mix(a,b,uWj.z); float k=a.a*smoothstep(uMk.w+.02,uMk.w+.12,R0.z); vec3 w=a.rgb/max(a.a,.004); c=mix(c,lin(w),k); sss*=1.-k; kas=mix(kas,.16,k); } }
+  if(t==11||t==12){ vec3 wf=abs(normalize(Rn)); wf/=wf.x+wf.y+wf.z; vec3 k1=R0*44.,k2=R0*118.; float z=(bn(k1.xy)*wf.z+bn(k1.zy+7.)*wf.x+bn(k1.xz+13.)*wf.y)*.5+(bn(k2.xy)*wf.z+bn(k2.zy+3.)*wf.x+bn(k2.xz+9.)*wf.y)*.5; float dk=smoothstep(7.,2.,J); c*=mix(.97,.84+.27*z,.3+.7*dk); n=tonjol(P,n,z*.0030*dk,1.); kas=.95; f0=.02; kilau=.85; }
+  if(t==13){ float z=bn(vec2(R0.x*60.+R0.y*26.,R0.y*14.-R0.x*9.)); c*=.90+.18*z; n=tonjol(P,n,z*.0025*smoothstep(8.,3.,J),1.); kas=.66; kilau=.35; }
+  if(t==14){ vec2 q=vec2((R0.x-.108)/.178,(.776-R0.y-.05*(R0.x-.195))/.070); vec4 b=texture(uPapan,vec2(.703125+clamp(q.x,0.,1.)*.25,.703125+clamp(q.y,0.,1.)*.0625)); float z=bn(R0.xy*160.); c=mix(c*(.84+.3*z),lin(vec3(.16,.50,.36))*(.8+.5*sin((R0.x+R0.y)*900.)*.3+.2*z),b.r); kas=.95; kilau=.6; }
+  if((m==0||uMk.w>.1||t==11)&&R0.y>uMk.y-uMk.z&&R0.z>uMk.w+.02){ vec2 q=vec2((R0.x-uMk.x)/uMk.z,(uMk.y-R0.y)/uMk.z); if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){ vec4 a=texture(uMuka,vec3(q,uWj.x)),b=texture(uMuka,vec3(q,uWj.y)); a=mix(a,b,uWj.z); float k=a.a*smoothstep(uMk.w+.02,uMk.w+.12,R0.z); vec3 w=a.rgb/max(a.a,.004); c=mix(c,lin(w),k); sss*=1.-k; kas=mix(kas,.16,k); } }
   }
   cr=c; float nv=max(dot(n,E),0.); vec3 F0=mix(vec3(f0),mix(c,vec3(1.,.70,.30),.6),logam);
   float by=byg(uByA,uMA,P,normalize(N),.022,.00075); float nl=dot(n,KUNCI);
@@ -98,6 +101,7 @@ void main(){ if(dot(vec4(P,1.),uKlip)<0.) discard; vec3 n=normalize(N),E=normali
   vec3 R=reflect(-E,n); out_+=pantul(R,kas)*F*mix(ao,1.,.25)*(logam>.5?1.15:1.);
   float rm=pow(1.-nv,2.6); vec3 kr=normalize(cross(vec3(0,1,0),E)); float si=dot(n,kr); out_+=(mix(vec3(1.9,.82,.36),vec3(.85,.45,1.2),uMalam)*smoothstep(.1,.9,si*-1.)+mix(vec3(.60,.42,.95),vec3(.30,.60,1.3),uMalam)*smoothstep(.1,.9,si))*rm*ao*(.12+.80*c)*(m==5?.4:1.)*.8;
   out_+=cr*kilau*pow(1.-nv,2.)*ao*1.4;
+  if(uAbu>.5){ out_=vec3(dot(out_,vec3(.34,.50,.16)))*vec3(1.02,1.,.99); out_*=mix(.05,1.,smoothstep(.10,.30,nv)); }
   o=keluar(out_,J); }`;
 const V_KOTA = UMUM + `
 layout(location=0) in vec3 aP; layout(location=1) in uvec2 aM; layout(location=2) in vec4 aN; layout(location=3) in vec4 aC; layout(location=4) in vec4 aL; layout(location=5) in vec2 aU;
@@ -151,7 +155,7 @@ void main(){ vec3 V_=uMata-P; float J=length(V_); vec3 E=V_/J; float k=clamp(14.
 const F_BG = UMUM + LANGIT + TERANG + `in vec2 u; out vec4 o; uniform mat4 uIV; void main(){ vec4 a=uIV*vec4(u*2.-1.,1.,1.); vec3 d=normalize(a.xyz/a.w-uMata); o=keluar(langit(d,0.),60.); }`;
 const V_CAHAYA = UMUM + `layout(location=0) in vec2 aQ; layout(location=1) in vec4 aL; layout(location=2) in vec3 aC; uniform mat4 uVP; uniform vec3 uKn,uAt; out vec2 q; out vec3 c; void main(){ q=aQ; float s=aL.w*(.62+.02*length(uMata-aL.xyz))*(1.+.05*sin(uW*4.+aL.x*7.+aL.z*3.)); vec3 P=aL.xyz+normalize(uMata-aL.xyz)*.35; P+=(uKn*aQ.x+uAt*aQ.y)*s; c=aC*aC*mix(.15,.40,uMalam)*exp(-max(length(uMata-aL.xyz)-16.,0.)*.012); gl_Position=uVP*vec4(P,1.); if(dot(vec4(aL.xyz,1.),uKlip)<0.) gl_Position=vec4(2.,2.,2.,1.); }`;
 const F_CAHAYA = UMUM + `in vec2 q; in vec3 c; out vec4 o; void main(){ float r=length(q); if(r>1.) discard; float g=pow(1.-r,3.2)*.62+exp(-r*r*90.)*.5; o=vec4(c*g,0.); }`;
-const V_BY = UMUM + `layout(location=0) in vec3 aP; layout(location=4) in uvec4 aB; layout(location=5) in vec4 aW; uniform mat4 uVP; uniform mat4 uTul[11]; void main(){ mat4 T=uTul[aB.x]*aW.x+uTul[aB.y]*aW.y+uTul[aB.z]*aW.z+uTul[aB.w]*aW.w; gl_Position=uVP*T*vec4(aP*1.25+vec3(0,1,0),1.); }`;
+const V_BY = UMUM + `layout(location=0) in vec3 aP; layout(location=4) in uvec4 aB; layout(location=5) in vec4 aW; uniform mat4 uVP; uniform mat4 uTul[13]; void main(){ mat4 T=uTul[aB.x]*aW.x+uTul[aB.y]*aW.y+uTul[aB.z]*aW.z+uTul[aB.w]*aW.w; gl_Position=uVP*T*vec4(aP*1.25+vec3(0,1,0),1.); }`;
 const V_BYK = UMUM + `layout(location=0) in vec3 aP; uniform mat4 uVP; uniform vec4 uLet,uGeser; void main(){ gl_Position=uVP*vec4(aP*uLet.w+uLet.xyz+uGeser.xyz,1.); }`;
 const F_KOSONG = `#version 300 es
 precision mediump float; void main(){}`;
@@ -179,7 +183,7 @@ void main(){ if(dot(vec4(P,1.),uKlip)<0.) discard; vec3 n=normalize(N),E=normali
     if(t==3){ float z=bn(R0.xz*34.+R0.y*21.)*.6+bn(R0.zy*60.)*.4; float a=T.a+(z-.5)*.34; vec3 em_=mix(vec3(.62,.27,.06),vec3(.40,.125,.030),step(T.g,.70)),gs=vec3(.085,.028,.010); c=mix(c*(.86+.28*z),em_*(.75+.5*z),smoothstep(.18,.72,a)); c=mix(c,gs,smoothstep(.86,1.55,a)); n=tonjol(P,n,z*.008,1.); kas=mix(.5,.26,smoothstep(.2,.8,a)); sss*=1.-.7*smoothstep(.2,.9,a); }
     if(t==1){ float z=bn(R0.xz*70.+R0.y*30.); c*=.90+.18*z; kas=.38; } }
   else if(m==1){ kas=.78; f0=.03; kilau=.12;
-    if(t==2||t==9){ vec4 q=tri(t==9?5.:floor(T.a*10.+.5),t==9?2.1:1.35); c=lin(q.rgb); n=tonjol(P,n,q.a*.004,1.); }
+    if(t==9&&T.a>.5){ c=lin(T.rgb)*(.94+.10*bn(R0.xy*30.)); } else if(t==2||t==9){ vec4 q=tri(t==9?5.:floor(T.a*10.+.5),t==9?2.1:1.35); c=lin(q.rgb); n=tonjol(P,n,q.a*.004,1.); }
     if(t==5){ vec2 q=vec2((R0.x+.26)/.52,(.46-R0.y)/.40); c=lin(texture(uPapan,vec2(.375+q.x*.3125,.703+q.y*.244)).rgb); }
     if(t==6){ float g=fb(vec2(R0.x*2.2,R0.z*26.)); float r=sin((R0.z*46.+g*6.))*.5+.5; c*=.72+.40*g+.12*r; float iris=smoothstep(.72,.75,bn(vec2(R0.x*3.+R0.z*60.,R0.z*7.))); c*=1.-.10*iris; kas=.6; }
     if(t==7){ float z=fb(P.xz*9.+P.y*7.); c=mix(vec3(.035,.030,.032),vec3(.16,.15,.15),smoothstep(.45,.8,z)); float pa=smoothstep(.72,.30,z+.25*(1.-A))*T.a; em=vec3(3.4,.62,.07)*pa*(.75+.25*sin(uW*3.+P.x*9.+z*20.)); kas=.95; }

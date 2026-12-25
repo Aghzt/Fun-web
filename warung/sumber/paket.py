@@ -17,7 +17,7 @@ Lb=Lb/(1+Lb)
 for g,k in NG.items():
     J=I[G==k]; u,iv=np.unique(J,return_inverse=True); J=iv.reshape(-1,3); v=V[u]; c0=(v.max(0)+v.min(0))/2; h=(v.max(0)-v.min(0)).max()/2; n=len(u); B=np.zeros(n,dtype=[('p','<i2',3),('m','u1'),('a','u1'),('n','i1',4),('c','u1',4),('l','u1',4),('u','<i2',2)])
     B['p']=np.round((v-c0)/h*32767); B['m']=M[u]; B['a']=u8(A[u]); B['n'][:,:3]=i8(N[u]); B['c'][:,:3]=u8(C[u]); B['l'][:,:3]=u8(Lb[u]); B['u']=np.clip(np.round(U[u]*512),-32768,32767); o=tulis(B.tobytes()); i=idx(J,n); info['statis'][g]=dict(v=o,n=n,i=i[0],b=i[1],ni=J.size,c=[round(float(x),5) for x in c0],h=round(float(h),6))
-for nm in('dimas','laras','bram','nala','sekar','bima','ratih','jo','caca','rani','oyen'):
+for nm in('dimas','laras','bram','nala','sekar','bima','ratih','jo','caca','rani','oyen','biru','doksen','asmara','bulan','boni','silang'):
     for ak in('','_r'):
         f=f'hasil/{nm}{ak}.npz'
         if not os.path.exists(f): print('belum ada',f); continue
