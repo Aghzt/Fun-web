@@ -9,6 +9,8 @@
 
 3. `python warga.py lila`, `python warga.py lila ringan` (begitu juga `belang`), lalu `python warga.py gabung` memahat dua pembalap yang hanya ada di game ini. Alat pahat tubuhnya dipinjam dari `../../warung/sumber/tokoh.py`, wajahnya digambar di `../../tarung/js/lukis.js`, dan sisik ekornya bahan 15 di `../../tarung/js/shader.js`.
 
+Motif cat dibuat sebagai lapisan tersendiri dengan `cat()` di `kart.py`, bukan diwarnai per titik, supaya tepinya bersih. Letak setir dan genggaman tangan dihitung di `js/pembalap.js` (`genggam()`).
+
 Alat pahat dasarnya `../../warung/sumber/sdf.py`. Jalan, jembatan, gua, dan tanah dibuat langsung di peramban oleh `js/dunia3d.js`, isi tiap arena oleh `js/arena.js`.
 
 ## Suara
@@ -26,3 +28,4 @@ Semua suara dihitung dari rumus, tidak ada rekaman. Butuh `numpy`, `scipy`, dan 
 - `node perantara.js` lalu `node bareng.js` membuka tiga HP tiruan di satu ruangan (Playwright, server statis di port 8765) dan mengukur selisih posisi antar HP. `LAMBAT`, `JITTER`, dan `HILANG` meniru sinyal jelek; `SKENARIO` = `tamu-keluar`, `tuan-keluar`, atau `mqtt`; `KOSONG=1` tanpa menggambar; `ARENA` memilih arena.
 - `node silang.js` memakai 22 item satu per satu di antara dua HP dan membandingkan akibatnya di keduanya.
 - `node suara.js [arena] [pembalap]` mengukur keras suara tiap lapisan dan mencari nama bunyi yang belum ada.
+- `node genggam.js` mengukur jarak telapak ke lingkar setir semua pembalap saat lurus dan belok penuh.

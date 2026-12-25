@@ -1,8 +1,8 @@
 # kemas.py [bagian/dari] | gabung : pahat semua benda (bagian, dijalankan bersamaan) lalu kemas jadi satu berkas
-import sys,os,json,gzip; sys.dont_write_bytecode=True; from pahat import *; import kart; KARTS=[k for k in BD if k!='setir']; import perabot,perabot2
+import sys,os,json,gzip; sys.dont_write_bytecode=True; from pahat import *; import kart; KARTS=[k for k in BD if k not in('setir','tiang')]; import perabot,perabot2
 # versi ringan kart dan roda untuk jarak jauh dan bayangan
 for k in list(BD):
-    if k in KARTS: BD[k+'_r']=[(f,lo,hi,w,m,max(26,int(res*.62)),max(24,int(tri*.24)),wf) for f,lo,hi,w,m,res,tri,wf in BD[k]]
+    if k in KARTS: BD[k+'_r']=[(f,lo,hi,w,m,max(26,int(res*.62)),max(24,int(tri*.24)),wf) for i,(f,lo,hi,w,m,res,tri,wf) in enumerate(BD[k]) if (k,i) not in kart.DEKAT]
 KJ=os.environ.get('KERJA','/tmp/balap-kerja'); os.makedirs(KJ,exist_ok=True); O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../aset/')
 if sys.argv[1]!='gabung':
     i,n=map(int,sys.argv[1].split('/')); L=[k for k in BD if len(sys.argv)<3 or k in sys.argv[2:]][i::n]; tot=0
