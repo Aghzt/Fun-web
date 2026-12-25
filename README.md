@@ -1,6 +1,6 @@
 # Fun Web
 
-Sebelas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTML + JavaScript biasa (tanpa install apa pun).
+Dua belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTML + JavaScript biasa (tanpa install apa pun).
 
 ## Isi sekarang
 
@@ -46,7 +46,7 @@ Sebelas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan 
   `js/rpg.js` (pertarungan & cerita), `js/sprite-liar.js` (sprite pulau liar & penjaga), `js/jiwa.js` (Cermin Jiwa & AI penjaga),
   `js/warga.js` (warga, toko, misi sampingan), `js/main.js` (layar, input, gambar).
 - `fonts/` — huruf pixel Pixelify Sans (lisensi OFL, lihat `fonts/OFL-pixelify-sans.txt`).
-  Unbounded dan Atkinson Hyperlegible Next dipakai di `tubuh/`, Big Shoulders, IBM Plex Sans Condensed, dan Kalam di `igd/`, Protest Strike di `tarung/`, Federo, Alegreya, Alegreya Sans, dan Patrick Hand di `manusia-kaca/`, B612 dan Kalam di `meja-operasi/`, Antonio, Literata, Patrick Hand, dan Special Elite (Apache 2.0) di `kos/`, Bowlby One, Barlow Semi Condensed, dan VT323 di `drone/`, serta Shrikhand di `warung/` (selebihnya OFL, lihat `fonts/OFL-*.txt`).
+  Unbounded dan Atkinson Hyperlegible Next dipakai di `tubuh/`, Big Shoulders, IBM Plex Sans Condensed, dan Kalam di `igd/`, Protest Strike di `tarung/` dan `balap-senja/`, Federo, Alegreya, Alegreya Sans, dan Patrick Hand di `manusia-kaca/`, B612 dan Kalam di `meja-operasi/`, Antonio, Literata, Patrick Hand, dan Special Elite (Apache 2.0) di `kos/`, Bowlby One, Barlow Semi Condensed (juga di `balap-senja/`), dan VT323 di `drone/`, serta Shrikhand di `warung/` (selebihnya OFL, lihat `fonts/OFL-*.txt`).
 
 - `style-preview.html` — perbandingan 6 gaya art dengan peta kota yang sama:
   1. Isometrik Cozy
@@ -168,7 +168,13 @@ Sebelas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan 
   - File: `js/dasar.js` (matematika, medan), `js/terbang.js` (data drone, fisika), `js/dunia.js` (musuh, sinyal, ledakan, tujuan),
     `js/misi.js` (naskah), `js/gambar.js` (mesin WebGL2), `js/pasca.js` (pascaproses, layar FPV), `js/panggung.js` (kamera, asap,
     serpihan), `js/suara.js`, `js/main.js`. Empat file pertama tanpa DOM, jadi bisa dimainkan bot di Node.
-- `layar-penuh.js` — tombol layar penuh bersama untuk `meja-operasi/`, `manusia-kaca/`, `tarung/`, `warung/`, `kota/`, dan `bajak-laut/` (beri atribut `data-penuh` pada tombol). Game lain punya sendiri.
+- `layar-penuh.js` — tombol layar penuh bersama untuk `balap-senja/`, `meja-operasi/`, `manusia-kaca/`, `tarung/`, `warung/`, `kota/`, dan `bajak-laut/` (beri atribut `data-penuh` pada tombol). Game lain punya sendiri.
+- `balap-senja/` — **Balap Senja**, balapan kart 3D untuk 1 sampai 8 orang, masing-masing pakai HP sendiri (https://aghzt.github.io/Fun-web/balap-senja/).
+  - Tiga lintasan: Pasar Senja (sore), Pantai Layang (siang), Layang Malam (malam). 16 pembalap dari Kota Senja dengan kendaraan dan sifat mesin sendiri, 8 item, drift tiga tingkat, rintangan bergerak, lawan komputer tiga tingkat.
+  - Main bareng: tuan rumah membuat ruangan, yang lain masuk lewat kode empat huruf, tautan, atau kode QR. Data balapan lewat WebRTC langsung antar HP. Server hanya dipakai untuk saling menemukan (PeerServer umum milik PeerJS, cadangannya papan MQTT umum dengan isi yang diacak), dan relay TURN bawaan PeerJS dipakai kalau dua HP tidak bisa bertemu langsung.
+  - Tiap HP menghitung kart miliknya sendiri dan mengirim posisinya 20 kali per detik; kart lain diperkirakan sampai saat ini dengan jam yang disamakan. Tuan rumah memegang lawan komputer dan hasil. Pemain yang putus digantikan komputer, dan kalau tuan rumah keluar balapan tetap lanjut.
+  - Model tokoh, wajah, dan langit memakai berkas `tarung/`, jadi folder itu harus ikut ada.
+  - File: `js/lintas.js` (lintasan), `js/balap.js` (fisika, item, komputer, paket posisi; tanpa DOM), `js/sambung.js` (WebRTC dan perantara), `js/ruang.js` (ruangan, jam, hasil), `js/qr.js`, `js/dunia3d.js` (membangun dunia), `js/shader.js`, `js/gambar.js` (mesin WebGL2), `js/pembalap.js` (kart, pose, partikel), `js/suara.js`, `js/main.js`. `sumber/` berisi pemahat model dan alat uji.
 - `meja-operasi/` — **Meja Operasi**, simulasi bedah 3D untuk koas dan residen (https://aghzt.github.io/Fun-web/meja-operasi/).
   - Tiga operasi: apendektomi terbuka (31 langkah), hernioplasti Lichtenstein (27 langkah), kolesistektomi laparoskopi (16 langkah), ditambah lab jahit dengan empat teknik.
   - Tiap operasi mulai dari status pasien dan keputusan praoperasi, time out WHO, operasi, hitung kasa, sampai laporan operasi dan nilai OSATS. Tiga cara latihan: dibimbing, mandiri, ujian.

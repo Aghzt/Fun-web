@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fun Web: sebelas game dalam satu tautan</title>
+<title>Fun Web: dua belas game dalam satu tautan</title>
 <meta name="description" content="RPG pulau melayang, simulasi bedah 3D, belajar anatomi lewat manusia kaca, tarung arena 3D, warung tepi laut, simulator drone, laut cat air, benteng sihir, perang sel imun, jaga malam di IGD, dan kos berhantu. Gratis, langsung main di browser.">
 <meta name="theme-color" content="#6fbdff">
-<meta property="og:title" content="Fun Web: sebelas game dalam satu tautan">
+<meta property="og:title" content="Fun Web: dua belas game dalam satu tautan">
 <meta property="og:description" content="Gratis, langsung main di browser HP atau laptop. Dari pulau melayang sampai kos berhantu.">
 <meta property="og:image" content="https://aghzt.github.io/Fun-web/seni/bagikan.jpg">
 <meta property="og:url" content="https://aghzt.github.io/Fun-web/">
@@ -57,6 +57,7 @@
   .main { flex:none; min-height:46px; padding:0 22px; border-radius:23px; border:2px solid #fff; font-weight:700; display:inline-flex; align-items:center; transition:background .2s,color .2s; }
 
   #pulau { --d:#2a1d52; --pos:50% 34%; } #pulau h2 { font:700 clamp(40px,10.5vw,58px)/1 Pixelify,monospace; text-shadow:0 3px 0 #120b2b; }
+  #balap { --d:#2a1030; --pos:42% 46%; } #balap h2 { align-self:flex-start; font:400 clamp(44px,12.4vw,68px)/.96 Protest,Impact,sans-serif; color:#fff; background:#08663a; border-radius:14px; padding:.16em .30em .20em; box-shadow:inset 0 0 0 4px #08663a,inset 0 0 0 7px #fff; }
   #meja { --d:#0a231f; --pos:46% 40%; } #meja h2 { font:700 clamp(46px,12.6vw,68px)/.92 B612,sans-serif; letter-spacing:-.025em; }
   #raga { --d:#0f241d; --pos:50% 22%; } #raga h2 { font:400 clamp(50px,14vw,76px)/.86 Federo,Georgia,serif; }
   #tarung { --d:#3a0f2b; --pos:38% 30%; } #tarung h2 { align-self:flex-start; font:400 clamp(58px,16.5vw,88px)/.80 Protest,Impact,sans-serif; transform:rotate(-5deg) skewX(-9deg); transform-origin:0 100%; color:#fff3da; -webkit-text-stroke:.10em #170a20; paint-order:stroke fill; filter:drop-shadow(0 5px 0 #ef2f2b); margin:0 0 16px 6px; } #tarung h2 span { color:#ffc42e; }
@@ -88,11 +89,12 @@
 <header>
   <h1>Fun Web</h1>
   <button class="bagi" id="bagi" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg>Bagikan</button>
-  <p>Sebelas game, langsung main di HP atau laptop. Gratis, tanpa pasang aplikasi.</p>
+  <p>Dua belas game, langsung main di HP atau laptop. Gratis, tanpa pasang aplikasi.</p>
 </header>
 <main>
   <a class="dunia" id="pulau" href="pulau-langit/"><img class="seni" src="seni/pulau.webp" alt="" width="1200" height="900"><h2>Pulau Langit</h2><p>Terlahir lagi sebagai penyihir di pulau melayang. Bangun kotamu, lalu murnikan pulau lain dari kabut.</p><div class="bawah"><small><b class="lanjut"></b>RPG piksel</small><span class="main">Main</span></div></a>
-  <a class="dunia" id="meja" href="meja-operasi/"><img class="seni" src="seni/meja.webp" alt="" width="1200" height="900"><h2>Meja Operasi</h2><p>Simulasi bedah dari status pasien sampai laporan operasi. Buka dinding perut lapis demi lapis, klem, ligasi, jahit.</p><div class="bawah"><small><b class="lanjut"></b>Baru. 3 operasi dan lab jahit</small><span class="main">Main</span></div></a>
+  <a class="dunia" id="balap" href="balap-senja/"><img class="seni" src="seni/balap.webp" alt="" width="1200" height="900"><h2>Balap Senja</h2><p>Balapan kart bareng teman, masing-masing pakai HP sendiri. Bikin ruangan, kirim kodenya, lalu lempar kulit durian.</p><div class="bawah"><small><b class="lanjut"></b>Baru. 2 sampai 8 pemain</small><span class="main">Main</span></div></a>
+  <a class="dunia" id="meja" href="meja-operasi/"><img class="seni" src="seni/meja.webp" alt="" width="1200" height="900"><h2>Meja Operasi</h2><p>Simulasi bedah dari status pasien sampai laporan operasi. Buka dinding perut lapis demi lapis, klem, ligasi, jahit.</p><div class="bawah"><small><b class="lanjut"></b>3 operasi dan lab jahit</small><span class="main">Main</span></div></a>
   <a class="dunia" id="raga" href="manusia-kaca/"><img class="seni" src="seni/raga.webp" alt="" width="1200" height="900"><h2>Manusia Kaca</h2><p>Belajar anatomi dan fisiologi. Raga, si manusia kaca, kehilangan organnya. Pasang lagi, nyalakan di papan kapur, lalu ujian langsung di badannya.</p><div class="bawah"><small><b class="lanjut"></b>183 bagian tubuh, 8 simulasi</small><span class="main">Main</span></div></a>
   <a class="dunia" id="tarung" href="tarung/"><img class="seni" src="seni/tarung.webp" alt="" width="1200" height="900"><h2>Tarung <span>Senja</span></h2><p>Enam belas warga berebut makan gratis setahun. Combo, jurus, dan pamungkas sinematik. Juara bertahannya seorang nenek dengan sandal.</p><div class="bawah"><small><b class="lanjut"></b>16 petarung, 3 arena</small><span class="main">Main</span></div></a>
   <a class="dunia" id="warung" href="warung/"><img class="seni" src="seni/warung.webp" alt="" width="1200" height="900"><h2>Warung <span>Senja</span></h2><p>Masak pelan-pelan, antar ke meja, lalu dengarkan ceritanya. Tidak ada batas waktu, dan kucingnya boleh dielus.</p><div class="bawah"><small><b class="lanjut"></b>Santai, 14 pelanggan</small><span class="main">Main</span></div></a>
@@ -116,6 +118,7 @@
   // Kemajuan dibaca langsung dari simpanan tiap game (satu alamat, satu penyimpanan).
   const MAJU = {
     pulau: () => { const s = baca('pulau-langit-v1'); return s && s.rpg && s.rpg.nama ? `${s.rpg.nama}, level ${s.rpg.lvl || 1}` : ''; },
+    balap: () => { const s = baca('balap.simpan'), r = s && s.rekor ? Object.values(s.rekor) : [], b = Math.min(...r); return r.length ? `Rekormu ${Math.floor(b / 60)}:${(b % 60).toFixed(1).padStart(4, '0')}` : ''; },
     meja: () => { const s = baca('meja.simpan'), n = s && s.op ? Object.values(s.op).filter(o => o.nilai).length : 0; return n ? `${n} dari 4 sudah dikerjakan` : ''; },
     raga: () => { const s = baca('raga.simpan'); if (!s || !s.bab) return ''; const n = Object.values(s.bab).filter(b => b.sdh).length, p = Object.values(s.bab).filter(b => b.ps && b.ps.some(Boolean)).length; return n ? `${n} dari 8 sakelar menyala` : p ? 'Sudah mulai dirakit' : ''; },
     tarung: () => { const s = baca('tarung.simpan'); return s && s.juara ? 'Juara turnamen' : s && s.turnamen && s.turnamen.ke ? `Turnamen babak ${s.turnamen.ke + 1}` : ''; },
@@ -133,7 +136,7 @@
   const kabar = t => { $('kabar').textContent = t; $('kabar').style.opacity = 1; clearTimeout(kabar.t); kabar.t = setTimeout(() => { $('kabar').style.opacity = 0; }, 2200); };
   $('bagi').onclick = async () => {
     const url = location.origin + location.pathname.replace(/index\.html$/, '');
-    try { if (navigator.share) await navigator.share({ title: 'Fun Web', text: 'Sebelas game, langsung main di browser:', url }); else { await navigator.clipboard.writeText(url); kabar('Tautan disalin'); } } catch (e) { if (e.name !== 'AbortError') kabar(url); }
+    try { if (navigator.share) await navigator.share({ title: 'Fun Web', text: 'Dua belas game, langsung main di browser:', url }); else { await navigator.clipboard.writeText(url); kabar('Tautan disalin'); } } catch (e) { if (e.name !== 'AbortError') kabar(url); }
   };
   let ajakan = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); ajakan = e; $('pasang').hidden = false; }); addEventListener('appinstalled', () => { $('pasang').hidden = true; });
   $('pasang').onclick = async () => { if (!ajakan) return; ajakan.prompt(); await ajakan.userChoice; ajakan = null; $('pasang').hidden = true; };

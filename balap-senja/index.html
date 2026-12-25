@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Balap Senja</title>
+<meta name="description" content="Balapan kart 3D bareng teman, masing-masing pakai HP sendiri. Bikin ruangan, kirim kode, langsung adu cepat di tiga lintasan.">
+<meta property="og:title" content="Balap Senja">
+<meta property="og:description" content="Balapan kart 3D bareng teman, masing-masing pakai HP sendiri. Bikin ruangan, kirim kode, langsung adu cepat di tiga lintasan.">
+<meta property="og:image" content="https://aghzt.github.io/Fun-web/balap-senja/bagikan.jpg">
+<meta name="theme-color" content="#171226">
+<link rel="icon" href="aset/ikon.webp">
+<link rel="stylesheet" href="gaya.css?v=1">
+</head>
+<body data-layar="muat">
+<canvas id="kv" aria-label="Lintasan balap"></canvas>
+<div id="tanda" aria-hidden="true"></div>
+
+<section id="hud" aria-label="Keadaan balapan">
+  <div id="kiri" data-ajar="Geser untuk belok"><i></i><u></u></div>
+  <div id="arah"><button data-a="-1" aria-label="Belok kiri"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button data-a="1" aria-label="Belok kanan"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div>
+  <div id="atasKiri"><p id="posisi"><b>1</b><span>dari 8</span></p><p id="lap">Putaran <b>1</b> dari 3</p><p id="jam">0:00.0</p></div>
+  <div id="atasKanan"><button id="bJeda" class="kotak" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><canvas id="peta" width="220" height="220"></canvas></div>
+  <p id="kabar" role="status"></p>
+  <div id="lampu" hidden><i></i><i></i><i></i></div>
+  <p id="awas" hidden></p>
+  <button id="bRem" class="aksi" aria-label="Rem"><svg viewBox="0 0 100 100"><path d="M30 3h40l27 27v40L70 97H30L3 70V30z" fill="#d8301f" stroke="#fff" stroke-width="5"/><text x="50" y="62">REM</text></svg></button>
+  <button id="bItem" class="aksi" data-ajar="Item" aria-label="Pakai item"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#0d4fa0" stroke="#fff" stroke-width="5"/><text x="50" y="66">?</text></svg><img alt="" hidden></button>
+  <button id="bDrift" class="aksi" data-ajar="Tahan untuk drift" aria-label="Drift"><svg viewBox="0 0 100 100"><rect x="19" y="19" width="62" height="62" rx="9" transform="rotate(45 50 50)" fill="#ffc91f" stroke="#171226" stroke-width="4"/><path class="g" d="M38 74c-9-10 8-14 0-26M60 74c-9-10 8-14 0-26"/><path d="M35 40l4-12h20l4 12v9H35z" fill="#171226"/><circle cx="41" cy="50" r="3.500" fill="#171226"/><circle cx="57" cy="50" r="3.500" fill="#171226"/></svg><span>Drift</span></button>
+</section>
+
+<main id="judul" class="papan"><h1>Balap Senja</h1><nav>
+  <button id="mBareng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M5 11l7-7 7 7"/></svg><b>Main bareng</b><small>2 sampai 8 HP</small></button>
+  <button id="mSendiri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21v-6a5 5 0 0 1 5-5h9M13 4l6 6-6 6"/></svg><b>Main sendiri</b><small>Lawan komputer</small></button></nav>
+  <footer><button id="mSetel">Setelan</button><a href="../">Semua game</a></footer></main>
+
+<section id="pilih" class="lembar"><header><button class="kotak balik" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Pilih pembalap</h2></header><div id="pInfo"><h3></h3><p></p><dl><dt>Laju</dt><dd><i></i></dd><dt>Tarikan</dt><dd><i></i></dd><dt>Belok</dt><dd><i></i></dd><dt>Berat</dt><dd><i></i></dd></dl></div><div id="pKisi"></div><form id="pNama"><label>Nama kamu <input id="iNama" maxlength="12" autocomplete="off" enterkeyhint="done"></label><button class="utama">Siap</button></form></section>
+
+<section id="temu" class="lembar"><header><button class="kotak balik" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Main bareng</h2></header><button id="tBuat" class="utama">Bikin ruangan</button><p>Atau masuk ke ruangan teman:</p><form id="tKode"><input id="iKode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KODE" aria-label="Kode ruangan, empat huruf"><button class="utama">Masuk</button></form><p id="tKet" role="status"></p></section>
+
+<section id="ruang" class="lembar"><header><button class="kotak balik" aria-label="Keluar ruangan"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2></h2></header>
+  <div id="rUndang"><div id="rQr"></div><div><p>Kode ruangan</p><strong id="rKode"></strong><button id="rKirim">Kirim undangan</button></div></div>
+  <ul id="rPemain"></ul>
+  <div id="rAtur"><div id="rLintas"></div><div id="rBot" role="group" aria-label="Lawan komputer"><span>Lawan komputer</span></div></div>
+  <p id="rKet" role="status"></p><div class="aksiB"><button id="rGanti">Ganti pembalap</button><button id="rMulai" class="utama">Mulai balapan</button></div></section>
+
+<section id="hasil" class="lembar" hidden><h2></h2><ol></ol><p id="hKet" role="status"></p><div class="aksiB"><button id="hLobi">Ruang tunggu</button><button id="hLagi" class="utama">Lintasan berikutnya</button></div></section>
+
+<div id="tutup" hidden><section class="lembar" role="dialog" aria-modal="true"></section></div>
+<div id="muat" role="status"><div class="papan"><h1>Balap Senja</h1><p>Memanaskan mesin</p><div><i></i></div></div></div>
+<button id="bPenuh" class="kotak" data-penuh aria-label="Layar penuh"></button>
+
+<script src="../layar-penuh.js?v=1"></script>
+<script src="../tarung/js/shader.js?v=1"></script>
+<script src="../tarung/js/lukis.js?v=1"></script>
+<script src="../tarung/js/data.js?v=1"></script>
+<script src="../tarung/js/gerak.js?v=1"></script>
+<script src="js/lintas.js?v=1"></script>
+<script src="js/balap.js?v=1"></script>
+<script src="js/shader.js?v=1"></script>
+<script src="js/dunia3d.js?v=1"></script>
+<script src="js/gambar.js?v=1"></script>
+<script src="js/pembalap.js?v=1"></script>
+<script src="js/qr.js?v=1"></script>
+<script src="js/sambung.js?v=1"></script>
+<script src="js/ruang.js?v=1"></script>
+<script src="js/suara.js?v=1"></script>
+<script src="js/main.js?v=1"></script>
+</body>
+</html>
