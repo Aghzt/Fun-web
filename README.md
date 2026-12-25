@@ -192,15 +192,16 @@ Dua belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat denga
   - Model tubuh dari BodyParts3D, (c) The Database Center for Life Science, CC BY-SA 2.1 Jepang. Berkas `aset/raga.bin.gz` dibagikan dengan lisensi yang sama, lihat `aset/LISENSI.txt`.
   - File: `js/bagian.js` (isi tiap bagian), `js/soal.js`, `js/bab.js` (kelompok pasang dan kamera), `js/shader.js`, `js/gambar.js` (mesin WebGL2), `js/papan.js` (simulasi, bisa diuji di Node), `js/suara.js`, `js/main.js`. `sumber/` berisi skrip pembuat model dan bot penguji.
 - `tarung/` — **Tarung Senja**, tarung arena 3D satu lawan satu (https://aghzt.github.io/Fun-web/tarung/).
-  - 16 petarung karangan sendiri dari Warung Senja dan Kota Senja, masing-masing dengan gaya pukul, jurus, dan pamungkas sinematik 6,5 detik.
-  - Combo darat dan udara, lempar ke atas lalu kejar, tangkis tepat waktu, menghilang saat kena pukul, teman bantuan, dan bangkit.
-  - Mode turnamen 7 babak (bosnya Nenek Ratih, terbuka kalau juara), duel bebas 4 tingkat, dan latihan bertahap.
-  - 3 arena: panggung dermaga saat senja, atap rumah sakit malam hari, dan pelataran candi siang hari. Pemandangan sekeliling digambar sekali
-    ke kubus 360 derajat, jadi bingkai pertarungannya ringan.
-  - Sentuh, kibor (WASD, J, K, spasi, Shift, I, U, O), dan gamepad. Kilatan layar dibatasi dan bisa dilembutkan di setelan.
-  - File: `js/data.js` (petarung, gerakan dasar), `js/tarung.js` (aturan dan lawan komputer, tanpa DOM), `js/gerak.js` (kerangka, pose),
-    `js/sinema.js` (naskah pamungkas), `js/efek.js`, `js/shader.js`, `js/gambar.js`, `js/lukis.js`, `js/suara.js`, `js/main.js`.
-    Aset dunia satu berkas, tiap petarung berkas sendiri yang diunduh saat dipilih. `sumber/` berisi skrip pembuat aset dan bot penguji.
+  - 18 petarung karangan sendiri dari Warung Senja dan Balap Senja, masing-masing dengan gaya pukul, dua jurus, dan pamungkas sinematik sekitar 7 detik. Lila si putri duyung melayang dan memukul dengan ekor dan trisula, Belang si kucing mencakar.
+  - Combo, lempar ke atas, sapu kaki, tangkis tepat, tukar badan, jurus kedua (tahan Jurus), pukulan berat (tahan Serang), cengkeram (tangkis lalu Serang), bantuan teman, dan bangkit saat nyawa tipis. Barang jatuh ke arena (es kelapa, sate, sambal, es teh, bangku, paket) dan bahaya arena ditandai lingkaran merah.
+  - Mode: turnamen 7 babak, lawan teman, duel bebas, bertahan, dan latihan 12 langkah. Tujuh arena: Panggung Dermaga, Atap Rumah Sakit, Pelataran Candi, Istana Karang (bawah laut), Dermaga Badai, Candi Purnama, dan Atap Pagi.
+  - Lawan teman: dua HP lewat kode empat huruf, tautan, atau QR, memakai penyambung `balap-senja/js/sambung.js`. Tiap HP menjalankan seluruh pertarungan dan hanya mengirim tombol. Tombol lawan yang belum sampai ditebak, dan kalau meleset waktunya digulung balik beberapa ketukan (`js/gulung.js`). Hitungannya hanya memakai tambah, kali, bagi, dan akar supaya hasilnya sama persis di semua HP. Bisa juga berdua di satu komputer dengan satu kibor atau stik.
+  - Sentuh, kibor (WASD, J, K, spasi, Shift, I, U, O), dan stik. Kilatan layar dibatasi dan bisa dilembutkan, teriakan petarung bisa dimatikan di setelan.
+  - Kota, langit, dan air digambar sekali ke kubus 360 derajat, jadi bingkai pertarungannya ringan. Istana Karang memakai langit laut buatan shader dan diunduh saat arenanya dipilih.
+  - Suara dibuat dari rumus dengan alat milik Balap Senja: pukulan berlapis dengan beberapa ragam, teriakan tiap petarung, sorak penonton, suasana tiap arena, dan enam lagu.
+  - File: `js/data.js` (petarung, gerakan dasar), `js/tarung.js` (aturan dan lawan komputer, tanpa DOM), `js/gulung.js` dan `js/bareng.js` (lawan teman), `js/gerak.js` dan `js/gerak2.js` (kerangka, pose, ekor),
+    `js/gambar.js` dan `js/shader.js` (WebGL2), `js/efek.js`, `js/arena2.js` (barang, jebakan, bahaya, suasana), `js/sinema.js` dan `js/sinema2.js` (pamungkas), `js/suara.js`, `js/lukis.js`, `js/main.js`.
+    Aset dunia satu berkas, tiap petarung berkas sendiri yang diunduh saat dipilih. `sumber/` berisi skrip pembuat aset, suara, dan uji.
 - `warung/` — **Warung Senja**, game masak dan melayani tamu yang santai (https://aghzt.github.io/Fun-web/warung/).
   - Tanpa batas waktu dan tanpa kalah: catat pesanan, masak dengan gerakan jari, antar, ngobrol, rapikan meja, belanja.
   - 8 resep dengan langkah iris, aduk wajan (290 butir berfisika), goreng, bakar sambil mengipas, tuang, tarik teh, dan tata piring.

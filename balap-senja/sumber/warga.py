@@ -1,10 +1,10 @@
-# warga.py lila|belang|gabung : dua pembalap yang hanya ada di Balap Senja. Alat pahatnya dipinjam dari tokoh.py milik Warung Senja, tanpa Blender.
+# warga.py lila|belang [ringan] [tegak] | gabung | gabung tarung : Lila dan Belang untuk Balap Senja dan Tarung Senja. 'tegak' membuat Lila berekor lurus ke bawah untuk Tarung. Alat pahatnya dipinjam dari tokoh.py milik Warung Senja, tanpa Blender.
 import sys,os,types,json,gzip,time; sys.dont_write_bytecode=True
 SW=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../warung/sumber/'); sys.path.insert(0,SW); nm=sys.argv[1]
 for q in('bpy','mathutils','mathutils.bvhtree'): sys.modules[q]=types.ModuleType(q)
 sys.modules['mathutils.bvhtree'].BVHTree=sys.modules['mathutils'].Vector=None
 exec(compile(open(SW+'tokoh.py').read().split('t0=time.time(); G=[]')[0],'tokoh.py','exec'),globals())
-KJ=os.environ.get('KERJA','/tmp/balap-kerja'); O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../aset/'); LB=[]; KASAR='_r' if len(sys.argv)>2 and sys.argv[2]=='ringan' else ''
+KJ=os.environ.get('KERJA','/tmp/balap-kerja'); O=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../aset/'); LB=[]; KASAR='_r' if 'ringan' in sys.argv else ''; TEGAK='T' if 'tegak' in sys.argv else ''
 mx=lambda c,w,k:c*(1-k)+(W(w) if isinstance(w,str) else w)*k; kol=lambda a:a[:,None]
 def lembar(f,nu,nv,w,m,t,b,tebal=.007): LB.append((f,nu,nv,w,m,t,b,tebal)) # sirip tipis: f(u,v) -> titik, w(u,v) -> warna
 def nr(a): a=np.array(a,float); return a/np.linalg.norm(a)
@@ -46,8 +46,10 @@ if nm=='lila':
     B('kerangB',kerangB,(-.12,.74,.16),(.12,.94,.31),'#f2b63c',EMAS,0,'badan',90,900)
     B('gelang',lambda p:(lambda q:np.minimum.reduce([bola(q,tuple(np.array(PG)-_UB*.050+.064*(np.cos(a)*nr(np.cross(_UB,(0,1,0)))+np.sin(a)*np.cross(_UB,nr(np.cross(_UB,(0,1,0)))))),.0155) for a in np.linspace(0,2*PI,12)[:-1]]))(cer(p)),(-.54,.52,-.02),(.54,.72,.20),'#fff6ee',KILAP,0,'lengan',190,2000)
     # ekor: melengkung keluar dari air. Di sini ujungnya tegak; pose duduk di pembalap.js merebahkannya ke luar bak
-    JP=np.array([(0,.66,-.005),(0,.535,.10),(.02,.500,.42),(.08,.690,.72),(.21,.985,.90),(.36,1.225,.93),(.46,1.430,.84)]); JR=[.215,.222,.182,.166,.136,.100,.064]; HP,HR=halus(JP,JR,10); HP=HP.astype(float); pj=np.r_[0,np.cumsum(np.linalg.norm(np.diff(HP,axis=0),axis=1))]; pj/=pj[-1]
-    TG=np.gradient(HP,axis=0); TG/=np.linalg.norm(TG,axis=1,keepdims=True); UP=np.array([nr(np.array((0,1.,.35))-t*np.dot((0,1.,.35),t)) for t in TG]); SD=np.cross(UP,TG)
+    JP=np.array([(0,.66,-.005),(0,.535,.10),(.02,.500,.42),(.08,.690,.72),(.21,.985,.90),(.36,1.225,.93),(.46,1.430,.84)]); JR=[.215,.222,.182,.166,.136,.100,.064]
+    if TEGAK: JP=np.array([(0,.66,-.005),(0,.50,.055),(0,.31,.075),(0,.13,.0),(0,.035,-.14)]); JR=[.215,.222,.182,.130,.078]
+    HP,HR=halus(JP,JR,10); HP=HP.astype(float); pj=np.r_[0,np.cumsum(np.linalg.norm(np.diff(HP,axis=0),axis=1))]; pj/=pj[-1]
+    TG=np.gradient(HP,axis=0); TG/=np.linalg.norm(TG,axis=1,keepdims=True); ACU=np.array((0,-.15,1.) if TEGAK else (0,1.,.35)); UP=np.array([nr(ACU-t*np.dot(ACU,t)) for t in TG]); SD=np.cross(UP,TG)
     def param(V): # letak sepanjang ekor dan sudut keliling
         bd=np.full(len(V),9.); S_=np.zeros(len(V)); A_=np.zeros(len(V))
         for i in range(len(HP)-1):
@@ -56,13 +58,13 @@ if nm=='lila':
     def bE(V): s,_=param(V); return rantai(s)
     def rantai(s,sirip=None): w=np.zeros((len(s),13)); a,b_,c=ss(.10,.30,s),ss(.40,.60,s),ss(.68,.86,s); d=np.zeros(len(s)) if sirip is None else ss(.0,.45,sirip); w[:,0]=1-a; w[:,7]=a-a*b_; w[:,8]=a*b_*(1-c); w[:,11]=a*b_*c*(1-d); w[:,12]=a*b_*c*d; return w
     def wE(V,c): s,a=param(V); return np.stack([s,a,np.zeros(len(s))],-1)
-    B('ekor',lambda p:smaks(ruas(p,HP.astype(f4),HR),-np.maximum(.70-Y(p),Z(p)-.30),.02),(-.30,.24,-.30),(.66,1.56,1.12),'#7a3ff0',KILAP,15,bE,190,6200,wE)
+    B('ekor',lambda p:smaks(ruas(p,HP.astype(f4),HR),-np.maximum(.70-Y(p),Z(p)-.30),.02),*(((-.30,-.08,-.30),(.30,.74,.36)) if TEGAK else ((-.30,.24,-.30),(.66,1.56,1.12))),'#7a3ff0',KILAP,15,bE,190,6200,wE)
     # sirip ekor: dua cuping besar seperti kipas
-    F0=HP[-1]; u0=nr((.24,.96,-.14)); w0=np.array((.30,.02,1.)); w0=nr(w0-u0*(w0@u0)); v0=np.cross(w0,u0)
+    F0=HP[-1]; u0=nr((0,-.36,-.93) if TEGAK else (.24,.96,-.14)); w0=np.array((0,1.,-.2) if TEGAK else (.30,.02,1.)); w0=nr(w0-u0*(w0@u0)); v0=np.cross(w0,u0)
     def kipas(bs,geserz,sebar):
         def f(u,v): g=(u*2-1); ph=np.radians(sebar)*g; ag=np.abs(g); L=bs*(.34+.40*np.sin(np.clip(ag/.74,0,1)*PI/2)**1.5-.20*ss(.76,1.,ag))*(1-.035*np.abs(np.cos(u*PI*13))*v**3); R_=v*L; ph=ph+np.sign(g)*.30*v**2*ag; Q=F0+R_[...,None]*(np.cos(ph)[...,None]*u0+np.sin(ph)[...,None]*v0); return Q+(geserz+.035*np.sin(u*PI*9)*v**1.3-.10*v**2*bs)[...,None]*w0
         return f
-    lembar(kipas(.84,0.,60),67,22,lambda u,v:np.stack([u,v,np.ones_like(u)],-1),KILAP,15,lambda V,v:rantai(np.ones(len(V)),v)); lembar(kipas(.58,.022,48),49,14,lambda u,v:np.stack([u,v*.75+.25,np.ones_like(u)],-1),KILAP,15,lambda V,v:rantai(np.ones(len(V)),v))
+    lembar(kipas(.76 if TEGAK else .84,0.,60),67,22,lambda u,v:np.stack([u,v,np.ones_like(u)],-1),KILAP,15,lambda V,v:rantai(np.ones(len(V)),v)); lembar(kipas(.58,.022,48),49,14,lambda u,v:np.stack([u,v*.75+.25,np.ones_like(u)],-1),KILAP,15,lambda V,v:rantai(np.ones(len(V)),v))
     # rumbai di pinggang
     def rum(u,v): a=u*2*PI; k=1+.05*np.sin(a*11)*v; return np.stack([np.sin(a)*(.238+.115*v)*k,.625-.115*v+.012*np.sin(a*11+1)*v,.01+np.cos(a)*(.200+.115*v)*k],-1)
     lembar(rum,89,7,lambda u,v:np.stack([0*u+.5+.45*np.sin(u*2*PI*11),v*.6+.35,np.ones_like(u)],-1),KILAP,15,'badan')
@@ -124,16 +126,19 @@ if nm!='gabung':
         for s in(1,-1): V=P+n*s*tb*.5*(1-.7*vv[:,None]); w=b(V,vv) if callable(b) else bobot(b,V); G.append((V,I if s>0 else I[:,::-1],n*s,cc,np.full(len(V),.92)*(.72+.28*vv**.5),w,m,t))
     o=0; Fs=[]
     for g in G: Fs.append(g[1]+o); o+=len(g[0])
-    ct=lambda i:np.concatenate([g[i] for g in G]); M=np.concatenate([np.tile([g[6],g[7]],(len(g[0]),1)) for g in G]); os.makedirs(KJ,exist_ok=True); np.savez(f'{KJ}/w_{nm}{KASAR}.npz',P=ct(0),I=np.concatenate(Fs),N=ct(2),C=ct(3),A=ct(4),W=ct(5),M=M,PVK=np.array(list(PV.keys())),PVV=np.array(list(PV.values()))); print({q['n']:len(g[1]) for q,g in zip([q for q in bag if not(KASAR and nm=='lila' and q['n'] in('kalung','gelang','permata','mutiaraM'))],G)}) if 'rinci' in sys.argv else 0; print(nm,KASAR,'bagian',len(G),'titik',o,'segitiga',sum(len(f) for f in Fs),'batas',ct(0).min(0).round(2),ct(0).max(0).round(2),round(time.time()-t0,1),'dtk',flush=True)
+    ct=lambda i:np.concatenate([g[i] for g in G]); M=np.concatenate([np.tile([g[6],g[7]],(len(g[0]),1)) for g in G]); os.makedirs(KJ,exist_ok=True); np.savez(f'{KJ}/w_{nm}{TEGAK}{KASAR}.npz',P=ct(0),I=np.concatenate(Fs),N=ct(2),C=ct(3),A=ct(4),W=ct(5),M=M,PVK=np.array(list(PV.keys())),PVV=np.array(list(PV.values()))); print({q['n']:len(g[1]) for q,g in zip([q for q in bag if not(KASAR and nm=='lila' and q['n'] in('kalung','gelang','permata','mutiaraM'))],G)}) if 'rinci' in sys.argv else 0; print(nm,KASAR,'bagian',len(G),'titik',o,'segitiga',sum(len(f) for f in Fs),'batas',ct(0).min(0).round(2),ct(0).max(0).round(2),round(time.time()-t0,1),'dtk',flush=True)
 else: # kemas seperti tarung/aset: satu berkas tiap tokoh
     T={}; u8=lambda x:np.clip(np.round(np.nan_to_num(x)*255),0,255).astype(np.uint8); i8=lambda x:np.clip(np.round(np.nan_to_num(x)*127),-127,127).astype(np.int8)
     def tulis(b,B):
         while len(B)%4: B.append(0)
         k=len(B); B.extend(b); return k
+    KT='tarung' in sys.argv; O=os.path.join(O,'../../tarung/aset/') if KT else O
     for n_ in('lila','belang'):
         b=bytearray(); q={}
         for ak in('','_r'):
-            d=np.load(f'{KJ}/w_{n_}{ak}.npz'); P,N,C,A,I,M,W_=[d[k] for k in 'PNCAIMW']; n=len(P); Q=(P-(0,1,0))/1.25; assert np.abs(Q).max()<=1,(n_,np.abs(Q).max(0)); B_=np.zeros(n,dtype=[('p','<i2',3),('m','u1'),('a','u1'),('n','i1',4),('c','u1',4),('b','u1',4),('w','u1',4)]); B_['p']=np.round(Q*32767); B_['m']=M[:,0]*16+M[:,1]; B_['a']=u8(A); B_['n'][:,:3]=i8(N); B_['c'][:,:3]=u8(C); o=np.argsort(-W_,1)[:,:4]; w=np.take_along_axis(W_,o,1); w/=w.sum(1,keepdims=True); w=np.round(w*255); w[:,0]+=255-w.sum(1); B_['b']=o; B_['w']=w; assert n<65536; o=tulis(B_.tobytes(),b); q[ak or 'p']=[o,n,tulis(I.astype('<u2').tobytes(),b),2,int(I.size)]
+            d=np.load(f'{KJ}/w_{n_}{"T" if KT and n_=="lila" else ""}{ak}.npz'); P,N,C,A,I,M,W_=[d[k] for k in 'PNCAIMW']; n=len(P); Q=(P-(0,1,0))/1.25; assert np.abs(Q).max()<=1,(n_,np.abs(Q).max(0)); B_=np.zeros(n,dtype=[('p','<i2',3),('m','u1'),('a','u1'),('n','i1',4),('c','u1',4),('b','u1',4),('w','u1',4)]); B_['p']=np.round(Q*32767); B_['m']=M[:,0]*16+M[:,1]; B_['a']=u8(A); B_['n'][:,:3]=i8(N); B_['c'][:,:3]=u8(C); o=np.argsort(-W_,1)[:,:4]; w=np.take_along_axis(W_,o,1); w/=w.sum(1,keepdims=True); w=np.round(w*255); w[:,0]+=255-w.sum(1); B_['b']=o; B_['w']=w; assert n<65536; o=tulis(B_.tobytes(),b); q[ak or 'p']=[o,n,tulis(I.astype('<u2').tobytes(),b),2,int(I.size)]
             if not ak: q['sendi']={int(k):[round(float(x),4) for x in v] for k,v in zip(d['PVK'],d['PVV'])}
         z=gzip.compress(bytes(b),9); open(O+n_+'.bin.gz','wb').write(z); T[n_]={**q,'besar':len(z)}
-    json.dump(T,open(O+'warga.json','w'),separators=(',',':')); print({k:(v['besar'],v['p'][4]//3,v['_r'][4]//3,v['sendi']) for k,v in T.items()})
+    if KT: L=json.load(open(O+'tokoh.json')); L.update(T); json.dump(L,open(O+'tokoh.json','w'),separators=(',',':'))
+    else: json.dump(T,open(O+'warga.json','w'),separators=(',',':'))
+    print({k:(v['besar'],v['p'][4]//3,v['_r'][4]//3,v['sendi']) for k,v in T.items()})

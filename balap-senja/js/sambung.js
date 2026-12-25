@@ -1,7 +1,8 @@
 'use strict';
 // Sambungan antar-HP. Data balapan lewat WebRTC langsung antar pemain; perantara hanya dipakai saat saling menemukan.
+// Dipakai juga oleh Tarung Senja, yang mengisi NAMA_RUANG supaya kodenya tidak tertukar.
 // Bentuknya bintang: semua tamu tersambung ke tuan rumah, tuan rumah meneruskan.
-const HURUF = 'ABCDEFGHJKLMNPQRSTUVWXYZ', ACUAN = 'balapsenja-', TEMU = { url: 'wss://0.peerjs.com/peerjs', kunci: 'peerjs' };
+const HURUF = 'ABCDEFGHJKLMNPQRSTUVWXYZ', ACUAN = globalThis.NAMA_RUANG || 'balapsenja-', TEMU = { url: 'wss://0.peerjs.com/peerjs', kunci: 'peerjs' };
 const kodeBaru = () => { const a = new Uint32Array(4); crypto.getRandomValues(a); return [...a].map(x => HURUF[x % HURUF.length]).join(''); };
 const acakId = () => { const a = new Uint32Array(3); crypto.getRandomValues(a); return [...a].map(x => x.toString(36)).join(''); };
 class Temu { // klien kecil untuk protokol PeerServer
@@ -14,7 +15,7 @@ class Temu { // klien kecil untuk protokol PeerServer
 const PAPAN_MQTT = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
 class TemuMqtt {
   constructor(url, kode, id) { Object.assign(this, { url, kode, id, pesan() { }, putus() { } }); }
-  async kunci() { const e = new TextEncoder(), h = await crypto.subtle.digest('SHA-256', e.encode('balap-senja/topik/' + this.kode)), k = await crypto.subtle.digest('SHA-256', e.encode('balap-senja/kunci/' + this.kode)); this.topik = 'balapsenja/' + [...new Uint8Array(h)].slice(0, 9).map(x => x.toString(16).padStart(2, '0')).join('') + '/'; this.k = await crypto.subtle.importKey('raw', k, 'AES-GCM', false, ['encrypt', 'decrypt']); }
+  async kunci() { const e = new TextEncoder(), h = await crypto.subtle.digest('SHA-256', e.encode((globalThis.NAMA_RUANG || 'balap-senja/') + 'topik/' + this.kode)), k = await crypto.subtle.digest('SHA-256', e.encode((globalThis.NAMA_RUANG || 'balap-senja/') + 'kunci/' + this.kode)); this.topik = 'balapsenja/' + [...new Uint8Array(h)].slice(0, 9).map(x => x.toString(16).padStart(2, '0')).join('') + '/'; this.k = await crypto.subtle.importKey('raw', k, 'AES-GCM', false, ['encrypt', 'decrypt']); }
   paket(t, isi) { let n = isi.length; const p = []; do { let b = n % 128; n = n >> 7; if (n) b |= 128; p.push(b); } while (n); const o = new Uint8Array(1 + p.length + isi.length); o[0] = t; o.set(p, 1); o.set(isi, 1 + p.length); return o; }
   teks(s) { const b = new TextEncoder().encode(s), o = new Uint8Array(b.length + 2); o[0] = b.length >> 8; o[1] = b.length & 255; o.set(b, 2); return o; }
   gabung(...L) { const o = new Uint8Array(L.reduce((a, b) => a + b.length, 0)); let n = 0; for (const b of L) { o.set(b, n); n += b.length; } return o; }
