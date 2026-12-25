@@ -46,7 +46,7 @@ Sepuluh game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan 
   `js/rpg.js` (pertarungan & cerita), `js/sprite-liar.js` (sprite pulau liar & penjaga), `js/jiwa.js` (Cermin Jiwa & AI penjaga),
   `js/warga.js` (warga, toko, misi sampingan), `js/main.js` (layar, input, gambar).
 - `fonts/` — huruf pixel Pixelify Sans (lisensi OFL, lihat `fonts/OFL-pixelify-sans.txt`).
-  Unbounded dan Atkinson Hyperlegible Next dipakai di `tubuh/`, Big Shoulders, IBM Plex Sans Condensed, dan Kalam di `igd/`, Protest Strike di `tarung/`, Federo, Alegreya, Alegreya Sans, dan Patrick Hand di `raga/`, Antonio, Literata, Patrick Hand, dan Special Elite (Apache 2.0) di `kos/`, Bowlby One, Barlow Semi Condensed, dan VT323 di `drone/`, serta Shrikhand di `warung/` (selebihnya OFL, lihat `fonts/OFL-*.txt`).
+  Unbounded dan Atkinson Hyperlegible Next dipakai di `tubuh/`, Big Shoulders, IBM Plex Sans Condensed, dan Kalam di `igd/`, Protest Strike di `tarung/`, Federo, Alegreya, Alegreya Sans, dan Patrick Hand di `manusia-kaca/`, Antonio, Literata, Patrick Hand, dan Special Elite (Apache 2.0) di `kos/`, Bowlby One, Barlow Semi Condensed, dan VT323 di `drone/`, serta Shrikhand di `warung/` (selebihnya OFL, lihat `fonts/OFL-*.txt`).
 
 - `style-preview.html` — perbandingan 6 gaya art dengan peta kota yang sama:
   1. Isometrik Cozy
@@ -168,8 +168,8 @@ Sepuluh game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan 
   - File: `js/dasar.js` (matematika, medan), `js/terbang.js` (data drone, fisika), `js/dunia.js` (musuh, sinyal, ledakan, tujuan),
     `js/misi.js` (naskah), `js/gambar.js` (mesin WebGL2), `js/pasca.js` (pascaproses, layar FPV), `js/panggung.js` (kamera, asap,
     serpihan), `js/suara.js`, `js/main.js`. Empat file pertama tanpa DOM, jadi bisa dimainkan bot di Node.
-- `layar-penuh.js` — tombol layar penuh bersama untuk `raga/`, `tarung/`, `warung/`, `kota/`, dan `bajak-laut/` (beri atribut `data-penuh` pada tombol). Game lain punya sendiri.
-- `raga/` — **Rakit Raga**, belajar anatomi dan fisiologi dalam 3D (https://aghzt.github.io/Fun-web/raga/).
+- `layar-penuh.js` — tombol layar penuh bersama untuk `manusia-kaca/`, `tarung/`, `warung/`, `kota/`, dan `bajak-laut/` (beri atribut `data-penuh` pada tombol). Game lain punya sendiri.
+- `manusia-kaca/` — **Manusia Kaca**, belajar anatomi dan fisiologi dalam 3D (https://aghzt.github.io/Fun-web/manusia-kaca/).
   - Raga adalah manusia kaca di lab biologi sekolah yang organnya berserakan. Tiap bab punya tiga langkah: pasang organnya, nyalakan fisiologinya di papan kapur, lalu ujian 10 soal.
   - 8 bab (rangka, otot, jantung dan pembuluh, pernapasan, pencernaan, ginjal, saraf, hormon dan imun), 183 bagian untuk dipasang, 250 bagian dengan nama Indonesia, nama Latin, fungsi, dan catatan klinis.
   - Soal: tunjuk di badan, sebutkan yang menyala, tebak dari fungsinya, mekanisme dan klinis (97 soal), dan susun urutan. Yang salah muncul lagi dengan jarak 1, 3, 7, 16, lalu 35 hari.

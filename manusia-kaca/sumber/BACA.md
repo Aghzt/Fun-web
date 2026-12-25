@@ -1,4 +1,4 @@
-# Sumber aset Rakit Raga
+# Sumber aset Manusia Kaca
 
 Model tubuh berasal dari BodyParts3D 3.0, salinan STL di https://github.com/Kevin-Mattheus-Moerman/BodyParts3D.
 Butuh `numpy`, `scipy`, `trimesh`, `fast-simplification`, `embreex`, `scikit-image`, dan `pillow`. Sesuaikan jalur `D` di `muat.py`, lalu buat folder `hasil/`.

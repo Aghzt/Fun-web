@@ -1,5 +1,5 @@
 'use strict';
-// Semua program shader Rakit Raga
+// Semua program shader Manusia Kaca
 const GL_ATAS = `#version 300 es
 precision highp float; precision highp int; precision highp sampler2D; precision highp samplerCube; precision highp sampler2DShadow;
 `;
