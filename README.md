@@ -1,6 +1,6 @@
 # Fun Web
 
-Delapan game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTML + JavaScript biasa (tanpa install apa pun).
+Sembilan game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTML + JavaScript biasa (tanpa install apa pun).
 
 ## Isi sekarang
 
@@ -46,7 +46,7 @@ Delapan game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan 
   `js/rpg.js` (pertarungan & cerita), `js/sprite-liar.js` (sprite pulau liar & penjaga), `js/jiwa.js` (Cermin Jiwa & AI penjaga),
   `js/warga.js` (warga, toko, misi sampingan), `js/main.js` (layar, input, gambar).
 - `fonts/` — huruf pixel Pixelify Sans (lisensi OFL, lihat `fonts/OFL-pixelify-sans.txt`).
-  Unbounded dan Atkinson Hyperlegible Next dipakai di `tubuh/`, Big Shoulders, IBM Plex Sans Condensed, dan Kalam di `igd/`, Antonio, Literata, Patrick Hand, dan Special Elite (Apache 2.0) di `kos/`, Bowlby One, Barlow Semi Condensed, dan VT323 di `drone/`, serta Shrikhand di `warung/` (selebihnya OFL, lihat `fonts/OFL-*.txt`).
+  Unbounded dan Atkinson Hyperlegible Next dipakai di `tubuh/`, Big Shoulders, IBM Plex Sans Condensed, dan Kalam di `igd/`, Protest Strike di `tarung/`, Antonio, Literata, Patrick Hand, dan Special Elite (Apache 2.0) di `kos/`, Bowlby One, Barlow Semi Condensed, dan VT323 di `drone/`, serta Shrikhand di `warung/` (selebihnya OFL, lihat `fonts/OFL-*.txt`).
 
 - `style-preview.html` — perbandingan 6 gaya art dengan peta kota yang sama:
   1. Isometrik Cozy
@@ -168,7 +168,17 @@ Delapan game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan 
   - File: `js/dasar.js` (matematika, medan), `js/terbang.js` (data drone, fisika), `js/dunia.js` (musuh, sinyal, ledakan, tujuan),
     `js/misi.js` (naskah), `js/gambar.js` (mesin WebGL2), `js/pasca.js` (pascaproses, layar FPV), `js/panggung.js` (kamera, asap,
     serpihan), `js/suara.js`, `js/main.js`. Empat file pertama tanpa DOM, jadi bisa dimainkan bot di Node.
-- `layar-penuh.js` — tombol layar penuh bersama untuk `warung/`, `kota/`, dan `bajak-laut/` (beri atribut `data-penuh` pada tombol). Game lain punya sendiri.
+- `layar-penuh.js` — tombol layar penuh bersama untuk `tarung/`, `warung/`, `kota/`, dan `bajak-laut/` (beri atribut `data-penuh` pada tombol). Game lain punya sendiri.
+- `tarung/` — **Tarung Senja**, tarung arena 3D satu lawan satu (https://aghzt.github.io/Fun-web/tarung/).
+  - 16 petarung karangan sendiri dari Warung Senja dan Kota Senja, masing-masing dengan gaya pukul, jurus, dan pamungkas sinematik 6,5 detik.
+  - Combo darat dan udara, lempar ke atas lalu kejar, tangkis tepat waktu, menghilang saat kena pukul, teman bantuan, dan bangkit.
+  - Mode turnamen 7 babak (bosnya Nenek Ratih, terbuka kalau juara), duel bebas 4 tingkat, dan latihan bertahap.
+  - 3 arena: panggung dermaga saat senja, atap rumah sakit malam hari, dan pelataran candi siang hari. Pemandangan sekeliling digambar sekali
+    ke kubus 360 derajat, jadi bingkai pertarungannya ringan.
+  - Sentuh, kibor (WASD, J, K, spasi, Shift, I, U, O), dan gamepad. Kilatan layar dibatasi dan bisa dilembutkan di setelan.
+  - File: `js/data.js` (petarung, gerakan dasar), `js/tarung.js` (aturan dan lawan komputer, tanpa DOM), `js/gerak.js` (kerangka, pose),
+    `js/sinema.js` (naskah pamungkas), `js/efek.js`, `js/shader.js`, `js/gambar.js`, `js/lukis.js`, `js/suara.js`, `js/main.js`.
+    Aset dunia satu berkas, tiap petarung berkas sendiri yang diunduh saat dipilih. `sumber/` berisi skrip pembuat aset dan bot penguji.
 - `warung/` — **Warung Senja**, game masak dan melayani tamu yang santai (https://aghzt.github.io/Fun-web/warung/).
   - Tanpa batas waktu dan tanpa kalah: catat pesanan, masak dengan gerakan jari, antar, ngobrol, rapikan meja, belanja.
   - 8 resep dengan langkah iris, aduk wajan (290 butir berfisika), goreng, bakar sambil mengipas, tuang, tarik teh, dan tata piring.
