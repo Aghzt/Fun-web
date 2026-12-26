@@ -34,7 +34,7 @@ const papan = (u, kode, id, nama) => new TemuMqtt(u, kode, id, nama), hostDari =
 // Server penerus (TURN): dipakai otomatis kalau dua alat tidak bisa terhubung langsung, misalnya beda jaringan seluler.
 // Alamat, nama, dan sandinya memang terbaca semua orang yang membuka situs, jadi pakai akun khusus yang jatahnya terbatas.
 const PENERUS = [
-  { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' }, // bawaan PeerJS, tidak bisa diandalkan
+  { urls: ['turn:free.expressturn.com:3478?transport=udp', 'turn:free.expressturn.com:3478?transport=tcp'], username: '000000002113661210', credential: '4XWYlT69joIcLefqLo6Qt3m0tSo=' }, // ExpressTURN paket gratis
 ];
 const ES = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }, ...PENERUS] };
 // jenis jalur dari satu calon: lokal (satu Wi-Fi), publik (lewat internet), penerus (lewat server TURN)
@@ -72,4 +72,4 @@ class Ruang {
   pamit() { if (this.tali) this.tali.pamit(); for (const t of this.tamu.values()) t.pamit(); }
   bubar() { this.selesai = true; this.pamit(); for (const t of this.temu) t.tutup(); const L = [...this.tamu.values()]; if (this.tali) L.push(this.tali); this.tamu.clear(); setTimeout(() => L.forEach(t => { t.putus = () => { }; t.akhiri(); }), 150); }
 }
-if (typeof module !== 'undefined') module.exports = { Temu, TemuMqtt, Tali, Ruang, kodeBaru };
+if (typeof module !== 'undefined') module.exports = { Temu, TemuMqtt, Tali, Ruang, kodeBaru, PENERUS };

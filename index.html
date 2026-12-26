@@ -158,6 +158,6 @@
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { let disentuh = false; for (const n of ['pointerdown', 'keydown', 'wheel']) addEventListener(n, () => { disentuh = true; }, { once: true, passive: true }); navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.baru && !disentuh) location.reload(); }); navigator.serviceWorker.register('sw.js').catch(() => {}); } // halaman lama dari simpanan diganti begitu yang baru tiba
 })();
 </script>
-<script src="stik/js/laptop.js?v=7"></script><script src="stik/js/game/utama.js?v=4"></script>
+<script src="stik/js/laptop.js?v=8"></script><script src="stik/js/game/utama.js?v=4"></script>
 </body>
 </html>

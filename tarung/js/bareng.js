@@ -1,6 +1,6 @@
 // Lawan teman: ruangan, memilih petarung berdua, lalu tarung lewat gulung.js. Penyambungnya milik Balap Senja (sambung.js, qr.js).
 'use strict';
-const VERSI_T = 3, SALAH_T = { 'tidak-ada': 'Ruangan itu tidak ditemukan. Cek lagi kodenya, dan pastikan temanmu masih membuka gamenya.', penuh: 'Ruangan itu sudah berisi dua orang.', 'tak-tersambung': 'HP kalian belum bisa saling terhubung. Coba pakai WiFi atau hotspot yang sama.', jaringan: 'Belum bisa terhubung ke internet. Cek koneksi, lalu coba lagi.', versi: 'Versi gamenya beda. Muat ulang halaman di kedua HP.' };
+const VERSI_T = 3, SALAH_T = { 'tidak-ada': 'Ruangan itu tidak ditemukan. Cek lagi kodenya, dan pastikan temanmu masih membuka gamenya.', penuh: 'Ruangan itu sudah berisi dua orang.', 'tak-tersambung': 'HP kalian belum bisa saling terhubung. Coba sekali lagi, atau pakai Wi-Fi atau hotspot yang sama.', jaringan: 'Belum bisa terhubung ke internet. Cek koneksi, lalu coba lagi.', versi: 'Versi gamenya beda. Muat ulang halaman di kedua HP.' };
 const STIKER = ['Sini maju!', 'Waduh!', 'Hahaha', 'Sekali lagi!'];
 const Bareng = {
   R: null, aku: 0, tuan: false, teman: null, no: 0, rtt: 80, skor: [0, 0], ku: null, dia: null, G: null,

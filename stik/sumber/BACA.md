@@ -33,6 +33,7 @@ node uji/jalur_uji.js                # server utama mati di salah satu atau kedu
 node uji/laptop_uji.js               # laptop tanpa mouse, HP mode desktop, iPad, halaman stik dibuka di laptop
 node uji/kamera_uji.js               # pindai QR di dalam halaman, izin kamera membuka alamat lokal, layar "jalurnya tertutup"
 node uji/penerus_uji.js              # semua data lewat server penerus (TURN), bawaannya node-turn lokal
+node uji/cek_uji.js                  # halaman cek.html: penerus hidup, sandi salah, server mati
 node uji/penuh_uji.js                # empat HP, HP kelima ditolak, tempat kosong dipakai lagi
 node uji/semua_uji.js warung igd     # halaman terbuka tanpa galat dan HP menyusul
 ```
@@ -41,7 +42,7 @@ node uji/semua_uji.js warung igd     # halaman terbuka tanpa galat dan HP menyus
 
 Jalur pertemuan: `0.peerjs.com` dulu, lalu 1,8 detik kemudian tiga papan MQTT umum diketuk bersamaan. Dicoba dan tidak dipakai: `ntfy.sh` menolak permintaan dari situs ini, `mqtt.eclipseprojects.io` port 443 tidak menjawab (Desember 2026). Laptop menunggu di semuanya. Isi pesan di papan umum diacak dengan kunci dari kode ruangan. Kode dan QR dibuat di laptop, jadi tampil walau servernya belum terjangkau.
 
-Kalau tidak ada jalur langsung (beda jaringan, terutama seluler), dibutuhkan server penerus: daftarnya `PENERUS` di `sambung.js`, dipakai juga oleh main bareng di Balap, Tarung, dan Batas Suara.
+Kalau tidak ada jalur langsung (beda jaringan, terutama seluler), dibutuhkan server penerus: daftarnya `PENERUS` di `sambung.js`, dipakai juga oleh main bareng di Balap, Tarung, dan Batas Suara. Sekarang ExpressTURN paket gratis. `stik/cek.html` membuktikan dari alat pemain apakah penerusnya hidup dan berapa jedanya.
 
 Laptop yang memakai hotspot HP: browser HP menyembunyikan alamat lokalnya sampai izin kamera diberikan, jadi halaman gagalnya menawarkan itu.
 

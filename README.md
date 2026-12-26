@@ -195,6 +195,7 @@ Empat belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat den
   - Stik khusus: Drone Nekat (dua tuas), Balap Senja (miringkan HP seperti setir), Tarung Senja (dua HP jadi dua pemain), Batas Suara (tuas gas dan kemiringan), Kos Nomor 36, Layar Sihir, Pulang Kampung, dan Pulau Langit. Di game lain dan di menu, HP jadi penunjuk seperti touchpad.
   - Sekali tersambung, HP ikut pindah sendiri waktu laptop membuka game lain. Kalau putus, gamenya dijeda dan HP menyambung lagi sendiri.
   - `js/laptop.js` dipasang di semua halaman: menampilkan QR, menerima HP, dan menyamarkan HP jadi gamepad (`navigator.getGamepads`). Tiap game punya satu berkas kecil di `js/game/`. Halaman HP memakai `js/hp.js` dan tata letak di `js/tata.js`. Penyambungnya `balap-senja/js/sambung.js`.
+  - Beda jaringan (misalnya HP pakai data seluler) lewat server penerus. Kalau ada yang gagal tersambung, buka https://aghzt.github.io/Fun-web/stik/cek.html di alat itu.
   - Cara menambah game dan daftar uji ada di `stik/sumber/BACA.md`.
 - `layar-penuh.js` — tombol layar penuh bersama untuk `balap-senja/`, `meja-operasi/`, `manusia-kaca/`, `tarung/`, `warung/`, `kota/`, dan `bajak-laut/` (beri atribut `data-penuh` pada tombol). Game lain punya sendiri.
 - `balap-senja/` — **Balap Senja**, balapan kart 3D untuk 1 sampai 8 orang, masing-masing pakai HP sendiri (https://aghzt.github.io/Fun-web/balap-senja/).
