@@ -157,17 +157,24 @@ Tiga belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat deng
   (https://aghzt.github.io/Fun-web/drone/).
   - Tentara plastik hijau lawan tentara plastik krem, di medan 3D seperti diorama. Semua negara dan tokoh rekaan, sasarannya
     cuma militer, prajuritnya mental utuh lalu lari. Mengenai rumah warga mengurangi nilai.
-  - 7 drone dengan fisika sendiri: Lalat (FPV kecil), Kumbang (FPV berat), Layangan (FPV kabel optik), Tawon (pencegat udara),
-    Camar (sayap pengintai), Mesin Rumput (sayap jarak jauh), dan Hiu (perahu). Ada gaya angkat, hambatan, jeda motor, tegangan
+  - 11 drone dengan fisika sendiri: Lalat (FPV kecil), Kumbang (FPV berat), Layangan (FPV kabel optik), Tawon (pencegat udara),
+    Camar (sayap pengintai), Mesin Rumput (sayap jarak jauh), Hiu (perahu), Kelelawar (menjatuhkan petasan lalu pulang isi ulang),
+    Hantu (menandai sasaran dengan laser untuk mortir), Lebah (kawanan enam drone), dan Semut (robot darat). Ada gaya angkat, hambatan, jeda motor, tegangan
     baterai, angin, pusaran saat turun tegak, kehilangan daya angkat, dan ombak.
   - Layar FPV analog: sinyal dihitung dari jarak dan bukit yang menghalangi, pengacau sinyal, semut saat menabrak, kamera panas,
     lalu tayang ulang dari drone pengintai.
-  - 14 misi (konvoi, tank berkandang, tank balon, gudang, terowongan jaring, cegat udara, radar, pelabuhan, jembatan, markas),
-    ditambah mode Terbang Bebas dengan medan acak. Tiga cara terbang (Mudah, Sedang, Acro) dan tiga tingkat musuh.
+  - 26 misi dalam lima babak di empat medan (ladang, gunung salju, pesisir, gurun): dari konvoi dan tank berkandang sampai kereta
+    amunisi, badai pasir, antar kotak P3K, dan dua bos raksasa. Tiga cara terbang (Mudah, Sedang, Acro) dan tiga tingkat musuh.
+  - Muatan pilihan (Petasan, Palu, Kembang Api, Lem Super), dukungan radio (Mortir, Asap, Pindai), cuaca (hujan, petir, kabut, badai),
+    musuh yang mengejar atau menembakkan jaring, peta taktis di taklimat, dan peta kecil di layar.
+  - Mode lain: Bertahan (gelombang tanpa akhir dengan pilihan hadiah), Balap Gelang (empat lintasan, medali, bayangan rekor),
+    Tantangan Harian (soal sama untuk semua orang), dan Terbang Bebas. Baut dari misi dipakai di Bengkel. Ada pangkat dan 19 medali.
   - Kontrol HP: tegak jadi remote dengan layar, rebah jadi kacamata FPV. PC: kibor, gamepad, atau remote drone lewat USB.
   - File: `js/dasar.js` (matematika, medan), `js/terbang.js` (data drone, fisika), `js/dunia.js` (musuh, sinyal, ledakan, tujuan),
-    `js/misi.js` (naskah), `js/gambar.js` (mesin WebGL2), `js/pasca.js` (pascaproses, layar FPV), `js/panggung.js` (kamera, asap,
-    serpihan), `js/suara.js`, `js/main.js`. Empat file pertama tanpa DOM, jadi bisa dimainkan bot di Node.
+    `js/lanjut.js` (drone baru, muatan, dukungan, musuh baru, bos, cuaca), `js/misi.js` dan `js/misi2.js` (naskah dan mode),
+    `js/gambar.js` (mesin WebGL2), `js/pasca.js` (pascaproses, layar FPV), `js/panggung.js` dan `js/panggung2.js` (kamera, asap,
+    efek), `js/suara.js`, `js/markas.js` (bengkel, medali, peta, tombol aksi), `js/main.js`. Enam file pertama tanpa DOM, jadi bisa
+    dimainkan bot di Node (`sumber/bot.js`).
 - `layar-penuh.js` — tombol layar penuh bersama untuk `balap-senja/`, `meja-operasi/`, `manusia-kaca/`, `tarung/`, `warung/`, `kota/`, dan `bajak-laut/` (beri atribut `data-penuh` pada tombol). Game lain punya sendiri.
 - `balap-senja/` — **Balap Senja**, balapan kart 3D untuk 1 sampai 8 orang, masing-masing pakai HP sendiri (https://aghzt.github.io/Fun-web/balap-senja/).
   - Delapan arena bercabang: Pasar Senja (kereta lewat), Pantai Layang (dermaga putus), Layang Malam (jalan layang), Sawah Tangga (jembatan gantung), Kawah Geni (gua lava), Hutan Keramat, Meja Raksasa, dan Negeri Awan. 18 pembalap dengan kendaraan dan sifat mesin sendiri, termasuk Lila si putri duyung di bak mandi dan Belang si kucing di kardus paket, 22 item dengan dua kantong, drift tiga tingkat, trik di udara, jurang, lumpur, angin, rintangan bergerak, lawan komputer tiga tingkat.

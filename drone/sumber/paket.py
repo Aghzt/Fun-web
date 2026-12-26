@@ -18,6 +18,6 @@ for f in sorted(glob.glob('hasil/*.npz')):
         L.append(b)
     J[nm]=dict(s=sk,b=[[round(float(x),3) for x in lo],[round(float(x),3) for x in hi]],g=L)
 z=gzip.compress(bytes(buf),9); open(O+'model.bin.gz','wb').write(z); json.dump(J,open(O+'model.json','w'),separators=(',',':')); print('model',len(J),'segitiga',tt,'titik',tv,'KB',len(buf)//1024,'->',len(z)//1024,'json',os.path.getsize(O+'model.json')//1024)
-for nm in('ladang','gunung','pesisir'):
+for nm in('ladang','gunung','pesisir','gurun'):
     if not os.path.exists(f'medan/{nm}.npz'): continue
     d=np.load(f'medan/{nm}.npz'); z=gzip.compress(d['hi'].tobytes()+d['lo'].tobytes()+d['pohon'].tobytes(),9); open(O+f'{nm}.bin.gz','wb').write(z); [shutil.copy(f'medan/{nm}{x}',O) for x in('.json','_warna.webp','_topeng.webp')]; print(nm,'KB',len(z)//1024)

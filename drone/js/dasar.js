@@ -24,7 +24,7 @@ class Medan {
   constructor(J, bin) { // bin: byte tinggi, byte rendah, pohon
     const n = SISI, m = n * n; this.J = J; this.nama = J.nama; const H = this.H = new Float32Array(m), d = new Int32Array(n); for (let r = 0; r < n; r++) { let q = 0; for (let c = 0; c < n; c++) { const i = r * n + c, z = bin[i] * 256 + bin[m + i]; d[c] += (z >>> 1) ^ -(z & 1); q += d[c]; H[i] = q / 50 - 40; } }
     const np = J.npohon, dv = new DataView(bin.buffer, bin.byteOffset + 2 * m, np * 6); this.pohon = { n: np, x: new Float32Array(np), z: new Float32Array(np), y: new Float32Array(np), s: new Float32Array(np), t: new Uint8Array(np) }; const P = this.pohon; for (let i = 0; i < np; i++) { P.x[i] = dv.getUint16(i * 6, true) / 65535 * LUAS - LUAS / 2; P.z[i] = dv.getUint16(i * 6 + 2, true) / 65535 * LUAS - LUAS / 2; P.s[i] = dv.getUint8(i * 6 + 4) / 80; P.t[i] = dv.getUint8(i * 6 + 5); P.y[i] = this.tinggi(P.x[i], P.z[i]); }
-    this.kisi = new Map(); for (let i = 0; i < np; i++) if (P.t[i] < 5) { const k = this.kunci(P.x[i], P.z[i]); (this.kisi.get(k) || this.kisi.set(k, []).get(k)).push(i); }
+    this.kisi = new Map(); for (let i = 0; i < np; i++) if (P.t[i] < 5 || P.t[i] > 6) { const k = this.kunci(P.x[i], P.z[i]); (this.kisi.get(k) || this.kisi.set(k, []).get(k)).push(i); }
     this.jalan = {}; for (const k in J.jalan) { const L = J.jalan[k], s = [0]; for (let i = 1; i < L.length; i++) s.push(s[i - 1] + Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1])); this.jalan[k] = { L, s, pj: s[s.length - 1], w: J.lebar[k] }; }
   }
   kunci(x, z) { return Math.floor((x + 2000) / 16) * 4096 + Math.floor((z + 2000) / 16); }
