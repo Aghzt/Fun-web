@@ -1,0 +1,5 @@
+Suara radio di folder ini dibuat dengan Piper (https://github.com/rhasspy/piper), suara id_ID news_tts,
+yang dilatih dari data "Indonesian news TTS" (https://github.com/s-sakti/data_indsp_news_tts).
+Lisensi berkas suara di folder ini: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Artinya: boleh dipakai dan dibagikan dengan menyebut sumber, tidak untuk tujuan komersial, dan turunannya memakai lisensi yang sama.
+Nada dan tempo tiap tokoh sudah diubah dari suara aslinya.

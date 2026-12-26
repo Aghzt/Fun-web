@@ -19,6 +19,8 @@ def trap(x, z, w, d, y0, y1, mir): # kotak dengan dinding miring
 def jendela(B, x, z, w, d, y, t, n): # baris jendela gelap keliling
     blok(B, x, z, w + .12, d + .12, y, y + t, 'hitam')
 def menaraR(B, x, z, y0, h, m='abut'): [B.tabung((x + a * 1.3, y0, z + b * 1.3), (x + a * .35, y0 + h, z + b * .35), .16, .10, m, 6) for a in (-1, 1) for b in (-1, 1)]; [B.kotak((x, y0 + h * t, z), (2.6 * (1 - t) + .8, .12, 2.6 * (1 - t) + .8), m) for t in (.25, .5, .75, 1)]
+def orang(B, x, y, z, w, r):                                     # awak dek: celana biru, rompi berwarna, helm sewarna
+    c, s = math.cos(r), math.sin(r); p = lambda a, b, d: (x + a * c - d * s, y + b, z + a * s + d * c); [B.tabung(p(q * .11, .0, q * .10), p(q * .09, .84, 0), .075, .10, 'biru', 6) for q in (-1, 1)]; B.badan([(p(0, 0, 0)[2] - .13, y + 1.12, .15, .24, .30, 3, 3, x), (p(0, 0, 0)[2], y + 1.12, .22, .30, .32, 3, 3, x), (p(0, 0, 0)[2] + .13, y + 1.12, .15, .24, .30, 3, 3, x)], 4, 8, w); [B.tabung(p(q * .24, 1.36, 0), p(q * (.46 if q > 0 else .30), 1.02 if q < 0 else 1.62, .22), .055, .05, w, 5) for q in (-1, 1)]; B.bola((x, y + 1.62, z), .125, w, 6); B.kotak(p(0, 1.62, -.10), (.15, .08, .08), 'hitam', ry=-r / RAD)
 def induk(nama='induk', gelap=0):
     B = Bentuk(nama); a, a2 = ('abut', 'abu') if not gelap else ('abu', 'abu'); H = 19.
     lambung(B, [(-157, .8, 9, H, 9, .3), (-140, 5, 14, H - .1, 10.5, 2), (-110, 12, 17.5, H - .1, 11.5, 6), (-70, 18, 20, H - .1, 11.5, 12), (0, 20.5, 21.5, H - .1, 11.5, 15), (90, 20, 21.5, H - .1, 11.5, 14), (140, 17, 20, H - .1, 10, 10), (157, 15, 19, H - .1, 7, 8)], a2)
@@ -39,7 +41,7 @@ def induk(nama='induk', gelap=0):
     for x, z in ((21, -96), (-24, -92), (-25, 146), (27, 146)): B.kotak((x * 1.12, H - 1.4, z), (5, .5, 7), a2); B.tabung((x * 1.12, H - 1.2, z), (x * 1.12, H - .2, z), 1.0, m='putih'); B.kotak((x * 1.12, H + .5, z), (1.2, 1.5, 1.6), 'putih'); B.tabung((x * 1.12, H + .5, z), (x * 1.12 + np.sign(x) * 2.0, H + .8, z), .13, m='logamg', n=6)
     for k in range(9): # traktor dan kru
         x, z = 19 + (k % 3) * 2.2, 96 + (k // 3) * 6.5; B.kotak((x, H + .55, z), (1.5, .8, 2.6), 'kuning'); B.kotak((x, H + 1.1, z + .6), (1.2, .5, .9), 'hitam')
-    [B.tabung((x, H, z), (x, H + 1.35, z), .22, .18, w, 7) or B.bola((x, H + 1.55, z), .17, w, 6) for x, z, w in ((22, -52, 'kuning'), (15.5, -70, 'hijau'), (3.2, -74, 'kuning'), (24.5, 18, 'biru'), (23, 64, 'merah'), (24, 70, 'putih'), (-14, 40, 'kuning'), (-13, 12, 'hijau'), (22.5, 30, 'biru'))]
+    for x, z, w in ((22, -52, 'kuning'), (15.5, -70, 'hijau'), (3.2, -74, 'kuning'), (24.5, 18, 'biru'), (23, 64, 'merah'), (24, 70, 'putih'), (-14, 40, 'kuning'), (-13, 12, 'hijau'), (22.5, 30, 'biru')): orang(B, x, H, z, w, x * 3 + z)
     B.meta.update(ujungKap=[[30.8, H + 41, 39]], parkir=[[24.5, -6, -58], [24.5, 10, -58], [25.5, 84, -52], [25, 100, -52], [24, 116, -52], [22, 132, -48], [3, 144, 0]]); return B
 def indukv(): return induk('indukv', 1)
 def fregat(nama='fregat', m='abut', m2='abu'):
@@ -136,11 +138,11 @@ def kokpit(n, L, hud=(.115, .20), lebar=.44, busur=None, tongkat='tengah', tingg
         z, h, t = busur; a = np.linspace(-.12, math.pi + .12, 23); P = np.array([[[math.cos(q) * (w * 1.13 + d), -.17 + math.sin(q) * (h + d), z + e - max(0, math.sin(q)) * .10] for q in a] for d, e in ((0, -t / 2), (0, t / 2), (.03, t / 2), (.03, -t / 2), (0, -t / 2))]); B.kisi(P, 'kokpit', lingkar=False, balik=True); [B.kotak((s * .16, -.17 + h * .93, z - .10), (.10, .05, .02), 'kaca') for s in (-1, 1)]
     B.bagian('tongkat', (0, -.80, -.42) if tongkat == 'tengah' else (w * .80, -.56, -.30)); x, y, z = B.piv['tongkat']; q = .22 if tongkat == 'tengah' else .06; B.tabung((x, y, z), (x, y + q, z + .02), .016, m='hitam'); B.badan([(z - .025, y + q + .06, .012, .05, .06, 2, 2, x), (z + .01, y + q + .07, .024, .062, .07, 2.4, 2, x), (z + .045, y + q + .065, .014, .05, .06, 2, 2, x)], 6, 12, 'hitam'); B.kotak((x, y + q + .135, z + .002), (.020, .014, .02), 'merahr'); B.kotak((x + .012, y + q + .125, z + .02), (.012, .012, .012), 'abu'); B.bagian('tuas', (-w * .80, -.55, -.06)); x, y, z = B.piv['tuas']; B.kotak((x, y + .04, z), (.022, .09, .025), 'logamg'); B.badan([(z - .05, y + .10, .02, .022, .02, 3, 3, x + .01), (z, y + .105, .03, .03, .026, 3, 3, x + .01), (z + .05, y + .10, .02, .02, .02, 3, 3, x + .01)], 5, 12, 'hitam'); B.kotak((x + .035, y + .115, z - .02), (.014, .012, .014), 'merahr'); B.bagian('badan')
     B.kotak((-w * .72, -.40, -.60), (.030, .030, .010), 'merahr'); B.tabung((-w * .92, -.42, -.56), (-w * .92, -.42, -.50), .007, m='abu', n=6); B.bola((-w * .92, -.42, -.495), .016, 'merahr', 7); B.kotak((0, -.95, .35), (.5, .3, .6), 'kursi'); return B
-def kok1(): return kokpit('kok1', [(-.265, -.42, .215, .215), (.265, -.42, .215, .215), (0, -.52, .20, .22)], (.120, .13), .44, None, 'samping')
-def kok2(): return kokpit('kok2', [(-.27, -.40, .19, .19), (.27, -.40, .19, .19), (0, -.50, .24, .30)], (.108, .12), .45, (-.52, .62, .045), 'tengah')
-def kok3(): return kokpit('kok3', [(-.36, -.42, .20, .20), (-.12, -.42, .20, .20), (.12, -.42, .20, .20), (.36, -.42, .20, .20)], (.10, .115), .62, (-.60, .56, .07), 'tengah')
-def kok4(): return kokpit('kok4', [(0, -.42, .74, .24)], (.135, .14), .46, None, 'samping')
-DAFTAR = {k: v for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == '__main__' and k not in ('lambung', 'poli', 'garis', 'blok', 'trap', 'jendela', 'menaraR', 'rodak', 'rantaik', 'rudal', 'bomb', 'kokpit')}
+def kok1(): return kokpit('kok1', [(-.265, -.42, .215, .215), (.265, -.42, .215, .215), (0, -.52, .20, .22)], (.165, .145), .44, None, 'samping')
+def kok2(): return kokpit('kok2', [(-.27, -.40, .19, .19), (.27, -.40, .19, .19), (0, -.50, .24, .30)], (.150, .135), .45, (-.52, .62, .045), 'tengah')
+def kok3(): return kokpit('kok3', [(-.36, -.42, .20, .20), (-.12, -.42, .20, .20), (.12, -.42, .20, .20), (.36, -.42, .20, .20)], (.150, .130), .62, (-.60, .56, .07), 'tengah')
+def kok4(): return kokpit('kok4', [(0, -.42, .74, .24)], (.175, .150), .46, None, 'samping')
+DAFTAR = {k: v for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == '__main__' and k not in ('orang', 'lambung', 'poli', 'garis', 'blok', 'trap', 'jendela', 'menaraR', 'rodak', 'rantaik', 'rudal', 'bomb', 'kokpit')}
 if __name__ == '__main__':
     O = sys.argv[1]
     if sys.argv[2] == 'daftar': print(' '.join(DAFTAR)); sys.exit()
