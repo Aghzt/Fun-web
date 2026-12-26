@@ -1,0 +1,17 @@
+'use strict';
+// Data dunia: tinggi tanah, tutupan lahan, pangkalan, kota. Tanpa tampilan, dipakai juga oleh uji di Node.
+const NT = 2048, SELT = 96, LB = NT * SELT, LB2 = LB / 2, RL = 512, RLM = 3072, RLA = 36; // relief: petak 3072 m, tinggi sampai 36 m di lereng curam
+class Medan {
+  constructor(J, bin, relief) { // relief: Uint8Array 512x512 atau null
+    this.J = J; const m = NT * NT, H = this.H = new Uint16Array(m); for (let r = 0; r < NT; r++) { let i = r * NT, q = bin[i] * 256 + bin[m + i]; H[i] = q; for (let c = 1; c < NT; c++) { i++; const z = bin[i] * 256 + bin[m + i]; q += (z >>> 1) ^ -(z & 1); H[i] = q; } }
+    this.relief = relief; const R = this.R = new Uint8Array(m); for (let r = 1; r < NT - 1; r++) for (let c = 1; c < NT - 1; c++) { const i = r * NT + c, a = (H[i + 1] - H[i - 1]) / 768, b = (H[i + NT] - H[i - NT]) / 768, s = Math.sqrt(a * a + b * b); if (H[i] > 804 && s > 0.08) { const t = Math.min(1, (s - 0.08) / 0.40); R[i] = t * t * (3 - 2 * t) * 255; } }
+    this.pangkalan = J.pangkalan.map(p => { const h = p.h * RAD, f = [Math.sin(h), -Math.cos(h)], q = { ...p, x: p.x * 1000, z: p.z * 1000, sisi: p.tim ? 'v' : 'a', h0: p.y, hr: h, f, r: [Math.cos(h), Math.sin(h)], lb: p.kecil ? 30 : 48 }; q.ujung = [[q.x - f[0] * p.pj / 2, q.z - f[1] * p.pj / 2], [q.x + f[0] * p.pj / 2, q.z + f[1] * p.pj / 2]]; return q; }); this.kota = J.kota.map(k => ({ ...k, sisi: k.tim ? 'v' : 'a', x: k.x * 1000, z: k.z * 1000, r: k.r * 1000 })); }
+  dasar(x, z) { const u = jep((x + LB2) / SELT - 0.5, 0, NT - 1.001), v = jep((z + LB2) / SELT - 0.5, 0, NT - 1.001), i = u | 0, j = v | 0, f = u - i, g = v - j, k = j * NT + i, H = this.H; return ((H[k] * (1 - f) + H[k + 1] * f) * (1 - g) + (H[k + NT] * (1 - f) + H[k + NT + 1] * f) * g) * 0.25 - 200; }
+  tinggi(x, z) { if (x < -LB2 || x > LB2 || z < -LB2 || z > LB2) return -140; let h = this.dasar(x, z); if (this.relief && h > 1) { const u = (x + LB2) / SELT - 0.5, v = (z + LB2) / SELT - 0.5, i = jep(u | 0, 0, NT - 2), j = jep(v | 0, 0, NT - 2), f = u - i, g = v - j, k = j * NT + i, R = this.R, w = ((R[k] * (1 - f) + R[k + 1] * f) * (1 - g) + (R[k + NT] * (1 - f) + R[k + NT + 1] * f) * g) / 255; if (w > 0) { const a = x / RLM * RL - 0.5, b = z / RLM * RL - 0.5, p = Math.floor(a), q = Math.floor(b), s = a - p, t = b - q, M = RL - 1, E = this.relief, c = (E[(q & M) * RL + (p & M)] * (1 - s) + E[(q & M) * RL + (p + 1 & M)] * s) * (1 - t) + (E[(q + 1 & M) * RL + (p & M)] * (1 - s) + E[(q + 1 & M) * RL + (p + 1 & M)] * s) * t; h += (c / 255 - 0.5) * RLA * w; } } return h; }
+  lantai(x, z) { return Math.max(0, this.tinggi(x, z)); }
+  normal(x, z, e = 24) { return V.n([this.tinggi(x - e, z) - this.tinggi(x + e, z), 2 * e, this.tinggi(x, z - e) - this.tinggi(x, z + e)]); }
+  bebas(a, b, kl = 0) { // garis pandang antara dua titik, langkah menyesuaikan jarak
+    const L = V.jd(a, b), n = Math.min(160, Math.ceil(L / 220)); for (let i = 1; i < n; i++) { const t = i / n, y = lrp(a[1], b[1], t); if (y < 2200 && this.dasar(lrp(a[0], b[0], t), lrp(a[2], b[2], t)) + kl > y) return false; } return true; }
+  landasan(x, z, lebar = 60) { for (const p of this.pangkalan) { const dx = x - p.x, dz = z - p.z; if (Math.abs(dx) > 3000 || Math.abs(dz) > 3000) continue; const u = dx * p.f[0] + dz * p.f[1], v = dx * p.r[0] + dz * p.r[1]; if (Math.abs(u) < p.pj / 2 + 60 && Math.abs(v) < lebar) return { p, u, v }; } return null; }
+}
+if (typeof module !== 'undefined') Object.assign(globalThis, { Medan, NT, SELT, LB, LB2, RL, RLM, RLA });

@@ -1,0 +1,24 @@
+'use strict';
+// Matematika dasar. Sumbu dunia: x timur, y atas, z selatan. Sumbu badan: x kanan, y atas, z belakang (hidung ke -z).
+const PI = Math.PI, TAU = PI * 2, RAD = PI / 180, G0 = 9.80665;
+const jep = (x, a, b) => (x < a ? a : x > b ? b : x), lrp = (a, b, t) => a + (b - a) * t, hls = (a, b, x) => { const t = jep((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const V = {
+  t: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], k: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], s: (a, s) => [a[0] * s, a[1] * s, a[2] * s], ts: (a, b, s) => [a[0] + b[0] * s, a[1] + b[1] * s, a[2] + b[2] * s],
+  d: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], x: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], p: a => Math.sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]),
+  n: a => { const l = Math.sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }, l: (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t], j: (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), jd: (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]),
+};
+const Q = { // [x, y, z, w]
+  k: (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]],
+  s: (sb, a) => { const s = Math.sin(a / 2); return [sb[0] * s, sb[1] * s, sb[2] * s, Math.cos(a / 2)]; }, i: q => [-q[0], -q[1], -q[2], q[3]], n: q => { const l = Math.hypot(q[0], q[1], q[2], q[3]) || 1; return [q[0] / l, q[1] / l, q[2] / l, q[3] / l]; },
+  p: (q, v) => { const x = q[0], y = q[1], z = q[2], w = q[3], a = 2 * (y * v[2] - z * v[1]), b = 2 * (z * v[0] - x * v[2]), c = 2 * (x * v[1] - y * v[0]); return [v[0] + w * a + y * c - z * b, v[1] + w * b + z * a - x * c, v[2] + w * c + x * b - y * a]; }, // badan ke dunia
+  b: (q, v) => { const x = -q[0], y = -q[1], z = -q[2], w = q[3], a = 2 * (y * v[2] - z * v[1]), b = 2 * (z * v[0] - x * v[2]), c = 2 * (x * v[1] - y * v[0]); return [v[0] + w * a + y * c - z * b, v[1] + w * b + z * a - x * c, v[2] + w * c + x * b - y * a]; }, // dunia ke badan
+  dari: (h, naik = 0, guling = 0) => Q.k(Q.k(Q.s([0, 1, 0], -h), Q.s([1, 0, 0], naik)), Q.s([0, 0, 1], -guling)), // haluan, hidung naik, sayap kanan turun
+  arah: (f, up = [0, 1, 0]) => { const z = V.s(V.n(f), -1); let x = V.x(up, z); if (V.p(x) < 1e-5) x = [1, 0, 0]; x = V.n(x); const y = V.x(z, x), t = x[0] + y[1] + z[2]; let q; if (t > 0) { const s = Math.sqrt(t + 1) * 2; q = [(y[2] - z[1]) / s, (z[0] - x[2]) / s, (x[1] - y[0]) / s, s / 4]; } else if (x[0] > y[1] && x[0] > z[2]) { const s = Math.sqrt(1 + x[0] - y[1] - z[2]) * 2; q = [s / 4, (y[0] + x[1]) / s, (z[0] + x[2]) / s, (y[2] - z[1]) / s]; } else if (y[1] > z[2]) { const s = Math.sqrt(1 + y[1] - x[0] - z[2]) * 2; q = [(y[0] + x[1]) / s, s / 4, (z[1] + y[2]) / s, (z[0] - x[2]) / s]; } else { const s = Math.sqrt(1 + z[2] - x[0] - y[1]) * 2; q = [(z[0] + x[2]) / s, (z[1] + y[2]) / s, s / 4, (x[1] - y[0]) / s]; } return Q.n(q); },
+  sl: (a, b, t) => { let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3], s = 1; if (d < 0) { d = -d; s = -1; } if (d > 0.9995) return Q.n([lrp(a[0], b[0] * s, t), lrp(a[1], b[1] * s, t), lrp(a[2], b[2] * s, t), lrp(a[3], b[3] * s, t)]); const o = Math.acos(d), n = Math.sin(o), u = Math.sin((1 - t) * o) / n, v = Math.sin(t * o) / n * s; return [a[0] * u + b[0] * v, a[1] * u + b[1] * v, a[2] * u + b[2] * v, a[3] * u + b[3] * v]; },
+  putar: (q, w, dt) => { const l = Math.sqrt(w[0] * w[0] + w[1] * w[1] + w[2] * w[2]); return l < 1e-9 ? q : Q.n(Q.k(q, Q.s([w[0] / l, w[1] / l, w[2] / l], l * dt))); }, // w di sumbu badan
+};
+const sudut = a => { a = (a + PI) % TAU; return a < 0 ? a + PI : a - PI; }, haluan = f => { const h = Math.atan2(f[0], -f[2]); return h < 0 ? h + TAU : h; }, arahH = (h, n = 0) => [Math.sin(h) * Math.cos(n), Math.sin(n), -Math.cos(h) * Math.cos(n)];
+const acak = b => { let s = (b | 0) || 1; return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }, goy = (t, s = 0) => Math.sin(t + s) * 0.5 + Math.sin(t * 2.17 + s * 1.7) * 0.3 + Math.sin(t * 4.71 + s * 3.1) * 0.2;
+// udara baku: suhu (K), tekanan nisbi, kerapatan, kecepatan suara
+function udara(y) { const h = Math.max(0, Math.min(y, 25000)); let T, d; if (h < 11000) { T = 288.15 - 0.0065 * h; d = (T / 288.15) ** 5.2559; } else { T = 216.65; d = 0.22336 * Math.exp(-(h - 11000) / 6341.6); } return { T, d, r: 1.225 * d * 288.15 / T, a: Math.sqrt(401.87 * T) }; }
+if (typeof module !== 'undefined') Object.assign(globalThis, { PI, TAU, RAD, G0, jep, lrp, hls, V, Q, sudut, haluan, arahH, acak, goy, udara });
