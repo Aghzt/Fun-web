@@ -29,5 +29,10 @@ node uji/main_uji.js drone balap     # main dari HP: drone balap tarung batas ko
 node uji/miring_uji.js               # arah kemiringan dihitung dari letak HP sebenarnya, juga untuk Batas Suara
 node uji/ketik_uji.js                # mengetik dari HP, lama perjalanan tombol, HP mendadak diam
 node uji/layar_uji.js                # semua tata letak di tujuh ukuran layar HP
+node uji/penuh_uji.js                # empat HP, HP kelima ditolak, tempat kosong dipakai lagi
 node uji/semua_uji.js warung igd     # halaman terbuka tanpa galat dan HP menyusul
 ```
+
+`LUAR=1` memakai perantara internet yang asli, `AKAR=https://aghzt.github.io/Fun-web/` menguji situs yang sudah terbit.
+
+Perantara umum `0.peerjs.com` memutus pesan yang bentuknya bukan PeerJS. Pembungkusnya `BUNGKUS` di `sambung.js`, dan perantara lokal menirukan aturan yang sama.
