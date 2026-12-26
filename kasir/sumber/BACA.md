@@ -21,4 +21,5 @@ Jalankan server di folder induk repo (contoh alamat `http://127.0.0.1:8765/Fun-w
 - `node uji-aturan.js` aturan saja, tanpa browser: uang, kantong, nilai, semua giliran.
 - `node uji-main.js ALAMAT 0-10 412 808 teliti` bot memainkan giliran 1 sampai 11. `b6` untuk enam giliran bebas, `asal` untuk kasir yang ceroboh.
 - `node uji-jari.js ALAMAT` sentuhan sungguhan di layar HP dengan putaran bingkai asli.
+- `node uji-kasus.js ALAMAT` kasus tepi yang pernah rusak: dua buah di timbangan, layar diputar, internet putus, halaman ditutup saat adegan penutup, isi kantong, dan lainnya. Bisa pilih sebagian: `node uji-kasus.js ALAMAT timbangan,putarLayar`.
 - `node uji-monyet.js ALAMAT benih detik` mengetuk dan menyeret apa saja secara acak.

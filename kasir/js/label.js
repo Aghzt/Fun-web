@@ -58,7 +58,7 @@ const Label = (() => {
     koran() { potong(0, 0, U, U, () => { warna('#f3efe4'); g.fillStyle = '#2a2622'; g.fillRect(20, 92, F - 40, 4); g.fillRect(20, 112, F - 40, 2); }); tulis('KORAN SORE', 192, 56, 58, { c: '#1c1814', f: 'Shrikhand' }); landai('#e98a4a', '#7a4a78', 24, 160, 200, 150); bulat(124, 262, 34, '#ffd76a'); tulis('SENJA HARI INI\nTERLAMBAT\n4 MENIT', 304, 210, 26, { c: '#1c1814', w: 150, jarak: 1.1 }); g.fillStyle = '#6a655c'; for (let i = 0; i < 13; i++) for (let k = 0; k < 2; k++) g.fillRect(24 + k * 172, 336 + i * 12, 120 + (i * 31 % 40), 4); },
     payung() { landai('#d8334a', '#a11a34'); tulis('PAYUNG\nLIPAT', 192, 200, 70, { c: '#fff' }); samping('#a11a34', 'PAYUNG'); },
     bakpao() { warna('#fff8ee'); },
-    kemas() { potong(0, 0, U, U, () => { landai('#ff5a4e', '#ff8a3c', 0, 0, U, 170); landai('#ffb03d', '#ffd06a', 0, 170, U, 90); warna('#4b1d5e', 0, 260, U, 26); warna('#fff4e2', 0, 286, U, 226); }); tulis('LENTERA', 192, 400, 72, { c: '#4b1d5e' }); },
+    kemas() { potong(0, 0, U, U, () => { landai('#ff5a4e', '#ff8a3c', 0, 0, U, 170); landai('#ffb03d', '#ffd06a', 0, 170, U, 90); warna('#4b1d5e', 0, 260, U, 26); warna('#fff4e2', 0, 286, U, 226); }); tulis('LENTERA', 192, 396, 50, { c: '#4b1d5e', w: 210 }); },
   };
   const URUT = Object.keys(G);
   return { U, URUT, no: Object.fromEntries(URUT.map((k, i) => [k, i])), buat(k, z = 384) { const c = document.createElement('canvas'); c.width = c.height = U; g = c.getContext('2d'); G[k](); if (z === U) return c; const d = document.createElement('canvas'); d.width = d.height = z; const h = d.getContext('2d'); h.imageSmoothingQuality = 'high'; h.drawImage(c, 0, 0, z, z); return d; },
