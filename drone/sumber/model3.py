@@ -208,3 +208,10 @@ def gelangudara(): # gelang balap: tanpa kaki, dibawa empat drone kecil
         x=s*2.0; y=2.9+2.6*sn(math.acos(2.0/2.6)); m.kotak((x,y+.22,0),(.42,.16,.42),HITAM,.04); m.pipa([(x,y,0),(x,y+.2,0)],.05,HITAM,6)
         for dx in(-.42,.42): m.pipa([(x,y+.24,0),(x+dx,y+.30,0)],.035,KARBON,6); m.sil((x+dx,y+.36,0),.34,.02,HITAM,'y',18,.004); m.sil((x+dx,y+.33,0),.06,.10,JINGGA,'y',10,.01)
     return m
+LEMC=bahan('#b4f5b9',2,.55)
+@model(lod=(1.,.35),jauh=1.5)
+def lemtumpah(): # genangan lem super di kolong kendaraan
+    m=Model('lemtumpah'); R=np.random.RandomState(5)
+    for x,z,r in((0,0,1.5),(-1.0,1.9,.9),(1.05,1.7,.85),(-1.0,-1.7,.95),(1.0,-2.0,.9),(1.7,.2,.6),(-1.8,-.4,.55),(.3,3.0,.55)): m.bola((x,.0,z),r,LEMC,3,(1,.13,1),.10,int(R.randint(99)))
+    for x,z in((-1.0,2.0),(1.0,2.0),(-1.0,-1.6),(1.0,-1.6),(-1.0,-2.3),(1.0,-2.3)): m.bola((x,.12,z),.34,LEMC,2,(1,.75,1.2),.12,int(R.randint(99))); m.pipa([(x*.9,.5,z),(x*1.02,.25,z+.1),(x*1.08,.02,z+.14)],[.05,.07,.12],LEMC,6)
+    return m
