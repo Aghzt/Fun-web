@@ -34,13 +34,18 @@ node kendali.js                  # terbang lurus, tarikan G, guling, batas angka
 node otomatis.js                 # lepas landas dan mendarat otomatis, darat dan dek
 node taksi_uji.js                # jalan dari apron ke landasan
 node tempur.js duel|sam|serang   # AI lawan AI, rudal darat, serangan darat dan laut
-node misi_uji.js [id misi]       # semua misi dimainkan pilot komputer di kursi pemain. R=1 mencetak radio dan kejadian
+node misi_uji.js [id misi]       # semua misi dimainkan pilot komputer di kursi pemain. R=1 mencetak radio dan kejadian, B=7 mengganti benih acak
+node kena_uji.js 20 taring       # peluang kena rudal menurut jarak, arah, dan kemahiran sasaran
+node kapal_uji.js                # rudal anti kapal terhadap kapal diam dan bergerak
 ```
 
 Perlu server lokal di `http://localhost:8765/Fun-web/` dan Playwright:
 
 ```
 node main_uji.js pc|hp|monyet    # papan ketik, sentuhan, pencet acak
+node misi_buka.js 0 16           # buka semua pelajaran dan misi di browser
+node layar_uji.js 844 390        # semua layar menu
+node suara_uji.js                # keras suara tiap keadaan
 node bareng_uji.js duel 2        # dua browser atau lebih lewat perantara lokal (balap-senja/sumber/uji/perantara.js)
 ```
 
