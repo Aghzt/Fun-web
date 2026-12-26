@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Kasir Senja</title>
-<meta name="description" content="Jadi kasir di Toko Lentera. Pindai barang, susun kantong, hitung kembalian, dan nyalakan lagi papan neonnya satu huruf demi satu huruf.">
+<meta name="description" content="Jadi kasir di Toko Lentera, atau jaga Warung Kampung di tepi laut: jualan, mancing, kerja tukang, dan kirim uang ke anak di kota.">
 <meta name="theme-color" content="#2a1238">
 <meta property="og:title" content="Kasir Senja"><meta property="og:description" content="Pindai, kantongi, kembalikan. Nyalakan lagi papan neon Toko Lentera."><meta property="og:image" content="https://aghzt.github.io/Fun-web/kasir/bagikan.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="aset/ikon.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/dela-gothic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="gaya.css?v=2">
+<link rel="stylesheet" href="gaya.css?v=3">
 </head>
 <body>
 <canvas id="kv"></canvas>
@@ -27,6 +27,14 @@
 <div id="bayarA" hidden><button id="ulangB" class="besarB samar">Ambil lagi</button><button id="serahB" class="besarB">Serahkan</button></div>
 <div id="stasiun" hidden></div>
 <div id="buahU" hidden></div>
+<div id="desa" hidden></div>
+<div id="nota" hidden></div>
+<div id="lautU" hidden></div>
+<div id="alatU" hidden></div>
+<div id="tangkap" hidden></div>
+<div id="mutuU" hidden></div>
+<div id="cincin" hidden aria-hidden="true"><u></u><i></i></div>
+<div id="hp" hidden></div>
 <div id="dialog" hidden><b></b><p></p><div class="pilih"></div><i aria-hidden="true"></i></div>
 <div id="lembar" hidden><section role="dialog" aria-modal="true"></section></div>
 <div id="judulU" hidden></div>
@@ -39,18 +47,23 @@
 <script src="../tarung/js/gerak.js?v=5"></script>
 <script src="../tarung/js/gerak2.js?v=5"></script>
 <script src="../pulang-kampung/js/gerak3.js?v=3"></script>
-<script src="js/shader.js?v=2"></script>
-<script src="js/bentuk.js?v=2"></script>
-<script src="js/label.js?v=2"></script>
-<script src="js/barang.js?v=2"></script>
-<script src="js/uang.js?v=2"></script>
-<script src="js/toko.js?v=2"></script>
-<script src="js/gambar.js?v=2"></script>
-<script src="js/data.js?v=2"></script>
-<script src="js/aturan.js?v=2"></script>
-<script src="js/suara.js?v=2"></script>
-<script src="js/ui.js?v=2"></script>
-<script src="js/main.js?v=2"></script>
+<script src="js/shader.js?v=3"></script>
+<script src="js/bentuk.js?v=3"></script>
+<script src="js/label.js?v=3"></script>
+<script src="js/barang.js?v=3"></script>
+<script src="js/uang.js?v=3"></script>
+<script src="js/toko.js?v=3"></script>
+<script src="js/gambar.js?v=3"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/aturan.js?v=3"></script>
+<script src="js/data2.js?v=3"></script>
+<script src="js/aturan2.js?v=3"></script>
+<script src="js/kampung.js?v=3"></script>
+<script src="js/suara.js?v=3"></script>
+<script src="js/ui.js?v=3"></script>
+<script src="js/ui2.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
+<script src="js/warung.js?v=3"></script>
 <script>awal();</script>
 <script src="../stik/js/laptop.js?v=8"></script><script src="../stik/js/game/kasir.js?v=1"></script>
 </body>

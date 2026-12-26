@@ -4,7 +4,7 @@ const W3 = h => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) 
 const acakBiji = n => () => { n = n + 0x6D2B79F5 | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const campW = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 // bahan: dipakai shader untuk memilih cara memantulkan cahaya
-const B = { CAT: 0, KERTAS: 1, LOGAM: 2, KACA: 3, LAMPU: 4, KAYU: 5, LANTAI: 6, DINDING: 7, LABEL: 8, FOIL: 9, BENING: 10, LAYAR: 11, PAPAN: 12, KAIN: 13, DAUN: 14, MEJA: 15, BUAH: 16, ASPAL: 17, TROTOAR: 18, NEON: 19, PLAFON: 20, UANG: 21, KRESEK: 22, KOTA: 23 };
+const B = { CAT: 0, KERTAS: 1, LOGAM: 2, KACA: 3, LAMPU: 4, KAYU: 5, LANTAI: 6, DINDING: 7, LABEL: 8, FOIL: 9, BENING: 10, LAYAR: 11, PAPAN: 12, KAIN: 13, DAUN: 14, MEJA: 15, BUAH: 16, ASPAL: 17, TROTOAR: 18, NEON: 19, PLAFON: 20, UANG: 21, KRESEK: 22, KOTA: 23, BUMI: 24, AIR: 25, CATAN: 26, GENTENG: 27, ANYAM: 28 };
 class Jala {
   constructor() { this.n = 0; this.kap = 1 << 16; this.b = new ArrayBuffer(this.kap * 32); this.lihat(); this.I = []; this.M = {}; this.T = null; }
   lihat() { this.f = new Float32Array(this.b); this.u = new Uint8Array(this.b); this.s = new Int8Array(this.b); }

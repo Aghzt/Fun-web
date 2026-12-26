@@ -15,6 +15,7 @@ Lima belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat deng
   - 19 warga dari game Senja lain jadi pelanggan. Sebelas giliran cerita, tiap giliran menyalakan satu huruf papan neon TOKO LENTERA, lalu giliran bebas tanpa akhir.
   - Tidak ada kalah. Jam ramai dan menghitung kembalian sendiri bisa dinyalakan di Setelan untuk yang mau lebih menantang.
   - Upah dipakai untuk 10 hiasan toko, dan tiap warga punya stiker. Kemajuan tersimpan tiap satu pelanggan selesai.
+  - Bab **Warung Kampung**: punya warung sendiri di tepi laut. Tiap hari ada pagi, siang, dan sore untuk jaga warung, mancing di dermaga, atau kerja tukang (mengecat, memaku, menggergaji). Malamnya Dimas, anak yang tinggal di kota, mengirim pesan dan selalu butuh uang. Ada kulakan, buku utang warga, dan sepuluh kiriman sampai cerita tamat, lalu bisa lanjut bebas.
   - 45 barang dengan merek karangan, tokonya, dan uangnya dibuat dari kode di browser. Cara membuat ulang ada di `kasir/sumber/BACA.md`.
 - `pulau-langit/` — game **Pulau Langit**, RPG aksi pixel art (semua gambar dibuat dengan kode)
   (https://aghzt.github.io/Fun-web/pulau-langit/):

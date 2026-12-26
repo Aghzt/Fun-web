@@ -1,0 +1,16 @@
+# bunyi2.py : bunyi pendek Warung Kampung (mancing, tukang, HP). Meminjam alat dari bunyi.py.
+import bunyi; from bunyi import *
+E=bunyi.E; E.clear(); bsk=lambda d,a,b,f:bp(desis(int(d*SR)),a,b)*f(T(d)); ker=lambda f,d,l:modal(f,d,[(1,1,l),(2.41,.55,l*.6),(4.1,.25,l*.35)],.35)
+ef('hpMasuk',lambda i:ruang(urut(['a5','d6','a5','f#6'],lambda f,d:marimba(f,.35)*.8,.12,.4,.7),.4,.08)+np.pad(np.sin(2*PI*150*T(.42))*(np.sin(2*PI*9*T(.42))>0)*.10,(0,max(0,int((.12*4+.4)*SR)+int(.4*SR)-int(.42*SR))))[:len(ruang(urut(['a5','d6','a5','f#6'],lambda f,d:marimba(f,.35)*.8,.12,.4,.7),.4,.08))])
+ef('chat',lambda i:letup(.10,520,900,.7)+tk(.10,310,.02,.3)); ef('kirim',lambda i:sapu(.34,700,2600,.7,.05)*.45*np.exp(-T(.34)/.12)+taruh(kan(.34),marimba(H('d6'),.25)*.35,.08)); ef('tulis',lambda i:sum(taruh(kan(.62),bsk(.11,1600,6500,lambda t:np.sin(PI*t/.11)**1.2)*(.4+.4*R.rand()),j*.10+R.rand()*.02) for j in range(5)))
+ef('lempar',lambda i:sapu(.45,420,2300,.7,.06)*.8*np.sin(PI*np.minimum(1,T(.45)/.45))**1.5+sum(taruh(kan(.45),bn(.02,2500,8000,.003)*.35,.12+j*.022) for j in range(13)))
+ef('plung',lambda i:taruh(taruh(kan(.62),letup(.16,260+40*i,900,1.),.02),bn(.5,600,5200,.09)*.5,.03)+taruh(kan(.62),letup(.08,520,1100,.4),.17),2); ef('colek',lambda i:taruh(kan(.22),letup(.07,480+90*i,980,.7),0)+bn(.22,900,4200,.03)*.22,2)
+ef('gigit',lambda i:taruh(taruh(kan(.7),letup(.20,170,760,1.1),0),bn(.55,500,5200,.12)*.75,.02)+taruh(kan(.7),lonceng(H('a6'),.45,.35),.03)); ef('gulung',lambda i:sum(taruh(kan(.10),modal(2300+240*i,.05,[(1,1,.010),(1.7,.5,.006)],.4)*.5,j*.032) for j in range(3)),3)
+ef('putusL',lambda i:taruh(petik(H('d4'),.6,1,.9,.97,.05)*.9+0,bn(.12,2500,11000,.012)*1.2,0)); ef('dapat',lambda i:taruh(bn(.9,500,5200,.16)*.55,ruang(urut(['d5','f#5','a5','d6'],marimba,.07,.45,.6),.3,.08)[:int(.78*SR)],.10))
+ef('palu',lambda i:tk(.24,170+14*i,.03,1.)+ker(1150+160*i,.24,.045)*.55+bn(.24,900,6500,.008)*1.3,3); ef('paluX',lambda i:tk(.22,120,.04,1.)+bn(.22,250,1900,.03)*1.1,2)
+ef('usap',lambda i:bsk(.34,900+140*i,4200,lambda t:np.sin(PI*np.minimum(1,t/.34))**1.3*(1+.35*np.sin(2*PI*(31+4*i)*t)))*.8,3); ef('celup',lambda i:taruh(taruh(kan(.42),letup(.11,240,520,.9),.02),bn(.36,300,2300,.06)*.6,.02)+taruh(kan(.42),ker(880,.2,.03)*.18,.16))
+ef('gergaji',lambda i:bsk(.30,1100+260*i,5200,lambda t:np.sin(PI*np.minimum(1,t/.30))**.8*(.55+.45*np.sign(np.sin(2*PI*(74+9*i)*t))))*.75+tk(.30,190,.12,.12),2); ef('papan',lambda i:taruh(taruh(taruh(kan(.75),tk(.25,140,.05,1.)+ker(420,.25,.05)*.4,.22),tk(.2,165,.04,.6)+ker(480,.2,.04)*.25,.40),bn(.10,700,5200,.02)*1.1,0))
+ef('kaleng',lambda i:taruh(taruh(kan(.62),ker(980,.5,.09)*.55+tk(.5,210,.05,.7),0),sum(taruh(kan(.5),bunyi._kn(3000+R.rand()*1700)*(.12+.2*R.rand()),R.rand()*.16) for _ in range(8)),.05))
+R.seed(5); pt=[np.zeros(int(.05*SR)),np.ones(8)*.95,np.zeros(int(.10*SR))]; pos=sum(map(len,pt)); I={}
+for n,f in E.items(): x=rapi(f()); q=int(.012*SR); x[-q:]*=np.linspace(1,0,q); r=np.sqrt((x**2).mean()); I[n]=[round(pos/SR,4),round(len(x)/SR,3),round(float(np.clip(.15/r,.35,1.5)),2)]; pt+=[x,np.zeros(int(.08*SR))]; pos+=len(x)+int(.08*SR)
+z=simpan(O+'fx2.mp3',np.concatenate(pt),80); json.dump(I,open(O+'suara2.json','w'),separators=(',',':')); print('efek',len(I),round(pos/SR,1),'dtk',round(z/1e3),'KB',{k:v[1:] for k,v in I.items()})
