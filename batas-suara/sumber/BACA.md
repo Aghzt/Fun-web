@@ -50,6 +50,7 @@ Perlu server lokal di `http://localhost:8765/Fun-web/` dan Playwright:
 node main_uji.js pc|hp|monyet    # papan ketik, sentuhan, pencet acak
 node misi_buka.js 0 16           # buka semua pelajaran dan misi di browser
 node layar_uji.js 844 390        # semua layar menu
+node radio_uji.js                # tiap kalimat radio punya suara
 node suara_uji.js                # keras suara tiap keadaan
 node darat_uji.js fajar|dek      # mendarat lewat putaran utama game
 node susul_uji.js susul|ganti|buruk|muat|empat   # main bareng: pemain telat, ganti pesawat, jaringan jelek, keluar saat memuat, empat pemain
