@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Kasir Senja</title>
+<meta name="description" content="Jadi kasir di Toko Lentera. Pindai barang, susun kantong, hitung kembalian, dan nyalakan lagi papan neonnya satu huruf demi satu huruf.">
+<meta name="theme-color" content="#2a1238">
+<meta property="og:title" content="Kasir Senja"><meta property="og:description" content="Pindai, kantongi, kembalikan. Nyalakan lagi papan neon Toko Lentera."><meta property="og:image" content="https://aghzt.github.io/Fun-web/kasir/bagikan.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="aset/ikon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/dela-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="gaya.css?v=1">
+</head>
+<body>
+<canvas id="kv"></canvas>
+<div id="hud" hidden>
+  <header><div id="info"><b id="iKe"></b><span id="iHati" aria-label="Suasana hati pelanggan"></span></div><button id="jedaB" class="bulatB" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></header>
+  <div id="total" aria-live="polite"><small id="tAkhir"></small><b id="tJumlah">0</b><i id="tSisa"></i></div>
+  <button id="aksiB" class="besarB" hidden></button>
+</div>
+<div id="gelem" aria-hidden="true"></div>
+<div id="gelembung" hidden role="status"><b></b><p></p></div>
+<div id="petunjuk" hidden></div>
+<div id="tangan" hidden aria-hidden="true"><svg viewBox="0 0 48 56"><path d="M17 27V9a5 5 0 0 1 10 0v13l11 3c4 1 6 4 5 8l-3 13c-1 4-4 7-9 7h-6c-4 0-6-2-8-5L6 35c-3-5 3-9 7-5z"/></svg></div>
+<div id="bayar" hidden><div class="kertas"><p><span>Total</span><b id="bTotal"></b></p><p><span>Diterima</span><b id="bTerima"></b></p><p class="kem"><span>Kembalian</span><b id="bKembali"></b></p></div><div id="bNampan"><span>Di nampan</span><b id="bIsi">0</b></div></div>
+<div id="laci" hidden></div>
+<div id="bayarA" hidden><button id="ulangB" class="besarB samar">Ambil lagi</button><button id="serahB" class="besarB">Serahkan</button></div>
+<div id="stasiun" hidden></div>
+<div id="buahU" hidden></div>
+<div id="dialog" hidden><b></b><p></p><div class="pilih"></div><i aria-hidden="true"></i></div>
+<div id="lembar" hidden><section role="dialog" aria-modal="true"></section></div>
+<div id="judulU" hidden></div>
+<div id="tirai"></div>
+<div id="muat" role="status"><div><h1>Kasir<br>Senja</h1><p id="muatP">Menyalakan lampu toko</p><div class="bar"><i></i></div></div></div>
+<script src="../layar-penuh.js?v=1"></script>
+<script src="../tarung/js/shader.js?v=3"></script>
+<script src="../tarung/js/lukis.js?v=3"></script>
+<script>const PETARUNG = {}; // dipakai kerangka tokoh pinjaman</script>
+<script src="../tarung/js/gerak.js?v=5"></script>
+<script src="../tarung/js/gerak2.js?v=5"></script>
+<script src="../pulang-kampung/js/gerak3.js?v=3"></script>
+<script src="js/shader.js?v=1"></script>
+<script src="js/bentuk.js?v=1"></script>
+<script src="js/label.js?v=1"></script>
+<script src="js/barang.js?v=1"></script>
+<script src="js/uang.js?v=1"></script>
+<script src="js/toko.js?v=1"></script>
+<script src="js/gambar.js?v=1"></script>
+<script src="js/data.js?v=1"></script>
+<script src="js/aturan.js?v=1"></script>
+<script src="js/suara.js?v=1"></script>
+<script src="js/ui.js?v=1"></script>
+<script src="js/main.js?v=1"></script>
+<script>awal();</script>
+<script src="../stik/js/laptop.js?v=8"></script><script src="../stik/js/game/kasir.js?v=1"></script>
+</body>
+</html>

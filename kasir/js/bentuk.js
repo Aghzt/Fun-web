@@ -1,0 +1,57 @@
+// Bentuk dasar Kasir Senja: semua benda toko dibangun di peramban jadi satu jaring besar berisi banyak model bernama.
+'use strict';
+const W3 = h => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
+const acakBiji = n => () => { n = n + 0x6D2B79F5 | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const campW = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+// bahan: dipakai shader untuk memilih cara memantulkan cahaya
+const B = { CAT: 0, KERTAS: 1, LOGAM: 2, KACA: 3, LAMPU: 4, KAYU: 5, LANTAI: 6, DINDING: 7, LABEL: 8, FOIL: 9, BENING: 10, LAYAR: 11, PAPAN: 12, KAIN: 13, DAUN: 14, MEJA: 15, BUAH: 16, ASPAL: 17, TROTOAR: 18, NEON: 19, PLAFON: 20, UANG: 21, KRESEK: 22, KOTA: 23 };
+class Jala {
+  constructor() { this.n = 0; this.kap = 1 << 16; this.b = new ArrayBuffer(this.kap * 32); this.lihat(); this.I = []; this.M = {}; this.T = null; }
+  lihat() { this.f = new Float32Array(this.b); this.u = new Uint8Array(this.b); this.s = new Int8Array(this.b); }
+  // p letak, n normal, m bahan, c warna 0..1, ao, uv, l lapis label, k angka bebas 0..1
+  t(p, n, m, c, ao = 1, u = 0, v = 0, l = 0, k = 0) {
+    if (this.n >= this.kap) { this.kap *= 2; const b = new ArrayBuffer(this.kap * 32); new Uint8Array(b).set(this.u); this.b = b; this.lihat(); }
+    if (this.T) { p = M4.titik(this.T, p); const T = this.T; n = V.n([T[0] * n[0] + T[4] * n[1] + T[8] * n[2], T[1] * n[0] + T[5] * n[1] + T[9] * n[2], T[2] * n[0] + T[6] * n[1] + T[10] * n[2]]); }
+    const i = this.n++, f = i * 8, o = i * 32; this.f[f] = p[0]; this.f[f + 1] = p[1]; this.f[f + 2] = p[2];
+    for (let a = 0; a < 3; a++) { this.s[o + 12 + a] = Math.round(jepit(n[a], -1, 1) * 127); this.u[o + 16 + a] = Math.round(jepit(c[a]) * 255); }
+    this.u[o + 15] = m; this.u[o + 19] = Math.round(jepit(ao) * 255); this.u[o + 20] = l; this.u[o + 21] = Math.round(jepit(k) * 255); this.f[f + 6] = u; this.f[f + 7] = v; return i;
+  }
+  sg(a, b, c) { this.I.push(a, b, c); }
+  // gambar sesuatu dengan letak dan putaran sementara
+  di(T, f) { const L = this.T; this.T = L ? M4.kali(L, T) : T; f(); this.T = L; }
+  segi(A, B_, C, D, m, c, uv = [0, 0, 1, 1], ao = [1, 1, 1, 1], l = 0, k = 0) { const n = V.n(V.x(V.k(B_, A), V.k(D, A))), i = this.t(A, n, m, c, ao[0], uv[0], uv[1], l, k); this.t(B_, n, m, c, ao[1], uv[2], uv[1], l, k); this.t(C, n, m, c, ao[2], uv[2], uv[3], l, k); this.t(D, n, m, c, ao[3], uv[0], uv[3], l, k); this.sg(i, i + 1, i + 2); this.sg(i, i + 2, i + 3); return i; }
+  model(nm, f) { const o = this.I.length, v0 = this.n; f(this); let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = v0; i < this.n; i++) for (let a = 0; a < 3; a++) { const q = this.f[i * 8 + a]; if (q < lo[a]) lo[a] = q; if (q > hi[a]) hi[a] = q; } this.M[nm] = { o, n: this.I.length - o, lo, hi, u: hi.map((h, i) => h - lo[i]) }; return this.M[nm]; }
+}
+// balok bertepi tumpul. o.e lebar tepi; o.muka: {px,nx,py,ny,pz,nz} => { m, c, uv, l, k }
+function balok(J, a, b, m, c, o = {}) {
+  const e = Math.min(o.e ?? .012, ...a.map((q, i) => (b[i] - q) * .45)), nm = [['nx', 'px'], ['ny', 'py'], ['nz', 'pz']], id = [], g = o.ao ?? 1, g1 = o.ao1 ?? 1;
+  const ujung = (x, y, z, s) => { const h = [x, y, z], p = [x ? b[0] : a[0], y ? b[1] : a[1], z ? b[2] : a[2]], q = p.slice(), n = [0, 0, 0]; for (let i = 0; i < 3; i++) if (i !== s) q[i] += (h[i] ? -1 : 1) * e; n[s] = h[s] ? 1 : -1; const M = (o.muka || {})[nm[s][h[s]]], uv = M && M.uv || [0, 0, 1, 1]; let u = s === 0 ? (h[0] ? 1 - z : z) : s === 2 ? (h[2] ? x : 1 - x) : x, v = s === 1 ? (h[1] ? z : 1 - z) : 1 - y; if (!M && (o.uk || 0)) { const L = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; u = (s === 0 ? q[2] : q[0]) * o.uk; v = (s === 1 ? q[2] : q[1]) * o.uk; void L; return J.t(q, n, m, c, y ? g1 : g, u, v, o.l || 0, o.k || 0); } return J.t(q, n, M && M.m !== undefined ? M.m : m, M && M.c || c, y ? g1 : g, uv[0] + (uv[2] - uv[0]) * u, uv[1] + (uv[3] - uv[1]) * v, M && M.l !== undefined ? M.l : o.l || 0, M && M.k !== undefined ? M.k : o.k || 0); };
+  for (let i = 0; i < 8; i++) for (let s = 0; s < 3; s++) id.push(ujung(i & 1, i >> 1 & 1, i >> 2 & 1, s)); const v = (x, y, z, s) => id[(x + y * 2 + z * 4) * 3 + s], seg4 = (p, q, r, s) => { J.sg(p, q, r); J.sg(p, r, s); };
+  if (!(o.tanpa || '').includes('X')) seg4(v(1, 0, 1, 0), v(1, 0, 0, 0), v(1, 1, 0, 0), v(1, 1, 1, 0)); if (!(o.tanpa || '').includes('x')) seg4(v(0, 0, 0, 0), v(0, 0, 1, 0), v(0, 1, 1, 0), v(0, 1, 0, 0));
+  if (!(o.tanpa || '').includes('Y')) seg4(v(0, 1, 1, 1), v(1, 1, 1, 1), v(1, 1, 0, 1), v(0, 1, 0, 1)); if (!(o.tanpa || '').includes('y')) seg4(v(0, 0, 0, 1), v(1, 0, 0, 1), v(1, 0, 1, 1), v(0, 0, 1, 1));
+  if (!(o.tanpa || '').includes('Z')) seg4(v(0, 0, 1, 2), v(1, 0, 1, 2), v(1, 1, 1, 2), v(0, 1, 1, 2)); if (!(o.tanpa || '').includes('z')) seg4(v(1, 0, 0, 2), v(0, 0, 0, 2), v(0, 1, 0, 2), v(1, 1, 0, 2));
+  if (o.kasar) return; // tanpa tepi tumpul: untuk benda jauh
+  // tepi: warna dasar tanpa label supaya sudutnya bersih
+  const T0 = J.T; J.T = null; const salin = i => { const f = i * 8, o_ = i * 32; const p = [J.f[f], J.f[f + 1], J.f[f + 2]], n = [J.s[o_ + 12] / 127, J.s[o_ + 13] / 127, J.s[o_ + 14] / 127]; return J.t(p, n, o.mt ?? (m === B.LABEL || m === B.FOIL ? B.CAT : m), o.ct || c, J.u[o_ + 19] / 255, J.f[f + 6], J.f[f + 7], 0, o.k || 0); }, id2 = id.map(salin), w = (x, y, z, s) => id2[(x + y * 2 + z * 4) * 3 + s];
+  const P = i => [J.f[i * 8], J.f[i * 8 + 1], J.f[i * 8 + 2]], Nn = i => [J.s[i * 32 + 12], J.s[i * 32 + 13], J.s[i * 32 + 14]];
+  const rapi = (p, q, r, s) => { const x = V.x(V.k(P(q), P(p)), V.k(P(r), P(p))), n = V.t(Nn(p), Nn(r)); V.d(x, n) > 0 ? s === undefined ? J.sg(p, q, r) : seg4(p, q, r, s) : s === undefined ? J.sg(p, r, q) : seg4(p, s, r, q); };
+  for (const y of [0, 1]) for (const z of [0, 1]) rapi(w(0, y, z, 1), w(1, y, z, 1), w(1, y, z, 2), w(0, y, z, 2)); for (const x of [0, 1]) for (const z of [0, 1]) rapi(w(x, 0, z, 0), w(x, 1, z, 0), w(x, 1, z, 2), w(x, 0, z, 2)); for (const x of [0, 1]) for (const y of [0, 1]) rapi(w(x, y, 0, 0), w(x, y, 1, 0), w(x, y, 1, 1), w(x, y, 0, 1)); for (let i = 0; i < 8; i++) { const x = i & 1, y = i >> 1 & 1, z = i >> 2 & 1; rapi(w(x, y, z, 0), w(x, y, z, 1), w(x, y, z, 2)); } J.T = T0;
+}
+// kotak kemasan: muka depan dan belakang memakai 3/4 kiri label, sisinya 1/4 kanan
+const kemasKotak = (J, x, y, z, l, c, o = {}) => balok(J, [-x / 2, 0, -z / 2], [x / 2, y, z / 2], o.m ?? B.LABEL, c, { e: .010, ct: c, ...o, l, muka: { pz: { uv: [0, 0, .75, 1] }, nz: { uv: [0, 0, .75, 1] }, px: { uv: [.75, 0, 1, 1] }, nx: { uv: [.75, 0, 1, 1] }, py: { m: o.mAtas ?? B.KERTAS, c: o.cAtas || c, ...(o.atas || {}) }, ny: { m: B.KERTAS, c }, ...(o.muka || {}) } });
+// bubut: G = [[jari-jari, tinggi, bahan?, warna?, v?]...], label menutup 180 derajat dua kali
+function bubut(J, G, n, m, c, o = {}) {
+  const L = G.length, awal = J.n; for (let i = 0; i < L; i++) { const a = G[Math.max(0, i - 1)], b = G[Math.min(L - 1, i + 1)], ny = a[0] - b[0], nr = b[1] - a[1], q = Math.hypot(ny, nr) || 1, M = G[i][2] ?? m, C = G[i][3] || c, vv = G[i][4] ?? i / (L - 1); for (let j = 0; j <= n * 2; j++) { const g = (j / (n * 2) - .5) * 2 * PI, x = Math.sin(g), z = Math.cos(g), hf = j / n, f = hf <= 1 ? hf : hf - 1; J.t([x * G[i][0] * (o.px || 1), G[i][1], z * G[i][0] * (o.pz || 1)], V.n([x * nr / q, ny / q, z * nr / q]), M, C, o.ao0 !== undefined ? lrp(o.ao0, 1, Math.min(1, i / (L - 1) * 2)) : 1, M === B.LABEL || M === B.FOIL ? ((f + .5) % 1.0001) * .75 : f * (o.u || 1), vv, o.l || 0, o.k || 0); } }
+  const S = n * 2 + 1; for (let i = 0; i < L - 1; i++) { if (G[i].putus) continue; for (let j = 0; j < n * 2; j++) { const a = awal + i * S + j, b = a + S; J.sg(a, a + 1, b); J.sg(a + 1, b + 1, b); } }
+}
+// profil dengan sudut tajam: titik diulang supaya normalnya tidak ikut melengkung
+const tajam = G => { const O = []; G.forEach((g, i) => { if (i && i < G.length - 1 && g.t) { O.push(Object.assign(g.slice(), { a: 1 })); O.push(g.slice()); } else O.push(g); }); return O; };
+function tabung(J, P, R, n, m, c, o = {}) { const L = P.length, awal = J.n; let s = 0; for (let i = 0; i < L; i++) { if (i) s += Math.hypot(...V.k(P[i], P[i - 1])); const t = V.n(V.k(P[Math.min(L - 1, i + 1)], P[Math.max(0, i - 1)])), a = V.n(V.x(Math.abs(t[1]) > .9 ? [1, 0, 0] : [0, 1, 0], t)), b = V.x(t, a); for (let j = 0; j <= n; j++) { const g = j / n * 2 * PI, q = V.t(V.s(a, Math.cos(g)), V.s(b, Math.sin(g))), r = typeof R === 'number' ? R : R[i]; J.t(V.t(P[i], V.s(q, r)), q, m, c, 1, j / n, s * (o.v || 1), o.l || 0, o.k || 0); } } for (let i = 0; i < L - 1; i++) for (let j = 0; j < n; j++) { const a = awal + i * (n + 1) + j, b = a + n + 1; J.sg(a, b, a + 1); J.sg(a + 1, b, b + 1); }
+  if (o.tutup !== 0) for (const e of [0, L - 1]) { const t = V.n(V.k(P[e], P[e ? e - 1 : 1])), i0 = J.t(P[e], t, m, c, 1, 0, 0, o.l || 0, o.k || 0), a = V.n(V.x(Math.abs(t[1]) > .9 ? [1, 0, 0] : [0, 1, 0], t)), b = V.x(t, a), r = typeof R === 'number' ? R : R[e]; let l = -1; for (let j = 0; j <= n; j++) { const g = j / n * 2 * PI, k = J.t(V.t(P[e], V.t(V.s(a, Math.cos(g) * r), V.s(b, Math.sin(g) * r))), t, m, c, 1, 0, 0, o.l || 0, o.k || 0); if (l >= 0) J.sg(i0, l, k); l = k; } } }
+function bola(J, p, r, m, c, o = {}) { const nu = o.nu || 14, nv = o.nv || 9, awal = J.n, q = Array.isArray(r) ? r : [r, r, r]; for (let i = 0; i <= nv; i++) for (let j = 0; j <= nu; j++) { const a = i / nv * PI, b = j / nu * 2 * PI, e = [Math.sin(a) * Math.cos(b), Math.cos(a), Math.sin(a) * Math.sin(b)], z = o.f ? o.f(e) : 1; J.t([p[0] + e[0] * q[0] * z, p[1] + e[1] * q[1] * z, p[2] + e[2] * q[2] * z], V.n([e[0] / q[0], e[1] / q[1], e[2] / q[2]]), m, o.w ? o.w(e) : c, o.ao0 !== undefined ? lrp(o.ao0, 1, e[1] * .5 + .5) : 1, j / nu, i / nv, 0, o.k || 0); } for (let i = 0; i < nv; i++) for (let j = 0; j < nu; j++) { const a = awal + i * (nu + 1) + j, b = a + nu + 1; J.sg(a, a + 1, b); J.sg(a + 1, b + 1, b); } }
+// kemasan bantal (keripik, mi): dua sisi menggembung, ujung atas dan bawah pipih bergerigi
+function bantal(J, x, y, z, l, c, o = {}) {
+  const nx = o.nx || 12, ny = o.ny || 14, seal = o.seal ?? .06, m = o.m ?? B.FOIL, r = acakBiji(o.biji || 5), kr = Array.from({ length: 6 }, () => [r() * 9, r() * 9, r() * 6]); const tebal = (u, v) => { const a = Math.sin(PI * jepit(u, 0, 1)), h = jepit((v - seal) / (1 - 2 * seal), 0, 1), b = Math.sin(PI * h); return Math.pow(a, .62) * Math.pow(b, .55); };
+  const titik = (u, v, s) => { const t = tebal(u, v), tepi = 1 - .055 * Math.sin(PI * jepit((v - seal) / (1 - 2 * seal), 0, 1)); let w = 0; for (const k of kr) w += Math.sin(u * k[0] + v * k[1] + k[2]); return [(u - .5) * x * tepi, v * y, s * (t * z * .5 * (1 + .035 * w) + .0015)]; };
+  for (const s of [1, -1]) { const awal = J.n; for (let i = 0; i <= ny; i++) for (let j = 0; j <= nx; j++) { const u = j / nx, v = i / ny, e = .012, p = titik(u, v, s), dx = V.k(titik(Math.min(1, u + e), v, s), titik(Math.max(0, u - e), v, s)), dy = V.k(titik(u, Math.min(1, v + e), s), titik(u, Math.max(0, v - e), s)); let n = V.n(V.x(dx, dy)); if (n[2] * s < 0) n = V.s(n, -1); J.t(p, n, m, c, 1, (s > 0 ? u : 1 - u) * .75, 1 - v, l, v < seal || v > 1 - seal ? 1 : 0); } for (let i = 0; i < ny; i++) for (let j = 0; j < nx; j++) { const a = awal + i * (nx + 1) + j, b = a + nx + 1; s > 0 ? (J.sg(a, a + 1, b), J.sg(a + 1, b + 1, b)) : (J.sg(a, b, a + 1), J.sg(a + 1, b, b + 1)); } }
+}

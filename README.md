@@ -1,6 +1,6 @@
 # Fun Web
 
-Empat belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTML + JavaScript biasa (tanpa install apa pun).
+Lima belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTML + JavaScript biasa (tanpa install apa pun).
 
 ## Isi sekarang
 
@@ -8,6 +8,14 @@ Empat belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat den
   - Kemajuan tiap game (level, malam, akhir cerita) dibaca langsung dari simpanan game itu di browser.
   - Menambah game: buat potretnya di `seni/`, salin satu blok `<a class="dunia">`, lalu tambah satu baris di `MAJU`.
   - `sw.js` menyimpan halaman utama dan Pulau Langit sejak awal. Game lain tersimpan sesudah dibuka, jadi bisa dimainkan tanpa internet.
+- `kasir/`: game **Kasir Senja**, jadi kasir minimarket Toko Lentera (https://aghzt.github.io/Fun-web/kasir/).
+  - Seret barang lewat kaca pemindai lalu lepas di kantong, dalam satu gerakan. Yang berat dulu, yang gampang remuk terakhir.
+  - Buah ditimbang dan dipilih gambarnya, kopi diisi sampai garis, bakpao diambil dari pengukus.
+  - Bayar tunai memakai laci uang 3D (delapan pecahan, uang rancangan sendiri), atau memindai kode di HP pelanggan.
+  - 19 warga dari game Senja lain jadi pelanggan. Sebelas giliran cerita, tiap giliran menyalakan satu huruf papan neon TOKO LENTERA, lalu giliran bebas tanpa akhir.
+  - Tidak ada kalah. Jam ramai dan menghitung kembalian sendiri bisa dinyalakan di Setelan untuk yang mau lebih menantang.
+  - Upah dipakai untuk 10 hiasan toko, dan tiap warga punya stiker. Kemajuan tersimpan tiap satu pelanggan selesai.
+  - 45 barang dengan merek karangan, tokonya, dan uangnya dibuat dari kode di browser. Cara membuat ulang ada di `kasir/sumber/BACA.md`.
 - `pulau-langit/` — game **Pulau Langit**, RPG aksi pixel art (semua gambar dibuat dengan kode)
   (https://aghzt.github.io/Fun-web/pulau-langit/):
   - **Bab 1 (cerita reinkarnasi):** pekerja kantoran terbangun sebagai penyihir di dunia langit,
