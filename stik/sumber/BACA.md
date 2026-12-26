@@ -31,6 +31,8 @@ node uji/ketik_uji.js                # mengetik dari HP, lama perjalanan tombol,
 node uji/layar_uji.js                # semua tata letak di tujuh ukuran layar HP
 node uji/jalur_uji.js                # server utama mati di salah satu atau kedua sisi, semua mati (perlu papan MQTT lokal di :9300)
 node uji/laptop_uji.js               # laptop tanpa mouse, HP mode desktop, iPad, halaman stik dibuka di laptop
+node uji/kamera_uji.js               # pindai QR di dalam halaman, izin kamera membuka alamat lokal, layar "jalurnya tertutup"
+node uji/penerus_uji.js              # semua data lewat server penerus (TURN), bawaannya node-turn lokal
 node uji/penuh_uji.js                # empat HP, HP kelima ditolak, tempat kosong dipakai lagi
 node uji/semua_uji.js warung igd     # halaman terbuka tanpa galat dan HP menyusul
 ```
@@ -38,6 +40,10 @@ node uji/semua_uji.js warung igd     # halaman terbuka tanpa galat dan HP menyus
 `LUAR=1` memakai perantara internet yang asli, `AKAR=https://aghzt.github.io/Fun-web/` menguji situs yang sudah terbit.
 
 Jalur pertemuan: `0.peerjs.com` dulu, lalu 1,8 detik kemudian tiga papan MQTT umum diketuk bersamaan. Dicoba dan tidak dipakai: `ntfy.sh` menolak permintaan dari situs ini, `mqtt.eclipseprojects.io` port 443 tidak menjawab (Desember 2026). Laptop menunggu di semuanya. Isi pesan di papan umum diacak dengan kunci dari kode ruangan. Kode dan QR dibuat di laptop, jadi tampil walau servernya belum terjangkau.
+
+Kalau tidak ada jalur langsung (beda jaringan, terutama seluler), dibutuhkan server penerus: daftarnya `PENERUS` di `sambung.js`, dipakai juga oleh main bareng di Balap, Tarung, dan Batas Suara.
+
+Laptop yang memakai hotspot HP: browser HP menyembunyikan alamat lokalnya sampai izin kamera diberikan, jadi halaman gagalnya menawarkan itu.
 
 Laptop atau HP ditentukan `js/alat.js` (`?laptop` dan `?hp` memaksa). Halaman `stik/` yang dibuka di laptop langsung menampilkan kode QR.
 
