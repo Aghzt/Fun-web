@@ -1,6 +1,6 @@
 # Fun Web
 
-Tiga belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTML + JavaScript biasa (tanpa install apa pun).
+Empat belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTML + JavaScript biasa (tanpa install apa pun).
 
 ## Isi sekarang
 
@@ -153,6 +153,20 @@ Tiga belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat deng
     `js/tubuh.js` dan `js/pasca.js` (diturunkan dari mesin IGD), `js/rumah.js` (rumah, kaca, langit, hujan), `js/panggung.js`
     (kamera, senter, orang), `js/dekal.js` (papan, poster, foto), `js/suara.js`, `js/main.js`. Model orang diambil dari `igd/aset/`.
     Semua tokoh dan kejadian rekaan.
+- `batas-suara/` — **Batas Suara**, simulator pesawat tempur (https://aghzt.github.io/Fun-web/batas-suara/).
+  - Dunia terbuka 196 x 196 km dengan bentuk lahan hasil simulasi erosi, 7 pangkalan, 17 kota, dua gugus kapal induk. Semua negara, tempat,
+    pesawat, dan tokoh rekaan. Angka kemampuan pesawat mengikuti kelas pesawat sungguhan, senjatanya angka permainan.
+  - 11 pesawat (8 bisa dipilih di misi, ditambah dua pesawat Vesper di duel dan main bareng): jet latih, tempur ringan, tempur kapal induk, superioritas udara,
+    delta, serang darat, siluman, pembom supersonik bersayap lipat. Fisika enam derajat kebebasan: gaya angkat sampai lewat batas,
+    hambatan gelombang kejut, G, bahan bakar, roda, rem, kerusakan per bagian.
+  - Lepas landas dari landasan, dari apron (bisa jalan sendiri), atau dari ketapel kapal induk. Mendarat pakai garis luncur, bola lampu, dan kawat penahan.
+  - Rudal panas dan radar, rudal darat, pemburu radar, anti kapal, bom biasa dan laser, roket, meriam, flare, radar, peringatan radar, rudal darat ke udara,
+    meriam antiudara, wingman yang bisa diperintah, otopilot, percepatan waktu.
+  - Kampanye 12 misi, sekolah pilot 5 pelajaran, duel cepat, perang bebas, dan main bareng sampai 8 orang (duel, dua tim, perang bersama).
+  - Mesin gambar WebGL2 sendiri: tanah bertingkat detail (CDLOD), langit dari hamburan cahaya atmosfer, laut, awan bercahaya enam arah, bayangan, PBR, kokpit 3D.
+  - File: `js/terbang.js` (fisika), `js/dunia.js` (sensor, senjata, kerusakan, dek), `js/pilot.js` (AI dan otopilot), `js/misi.js`, `js/jaring.js` (main bareng, memakai
+    `balap-senja/js/sambung.js`), `js/gambar.js`, `bumi.js`, `model.js`, `adegan.js`, `lukis.js`, `hud.js`, `papan.js` (menu), `main.js`. Pembuat aset dan uji ada di `sumber/`, lihat `sumber/BACA.md`.
+  - Suara radio dibuat dengan Piper (suara id_ID news_tts, data berlisensi CC BY-NC-SA 4.0). Lihat `aset/suara/LISENSI.txt`: folder itu tidak boleh dipakai komersial.
 - `drone/` — **Drone Nekat**, simulator drone di perang mainan plastik
   (https://aghzt.github.io/Fun-web/drone/).
   - Tentara plastik hijau lawan tentara plastik krem, di medan 3D seperti diorama. Semua negara dan tokoh rekaan, sasarannya

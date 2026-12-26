@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fun Web: tiga belas game dalam satu tautan</title>
-<meta name="description" content="RPG pulau melayang, simulasi bedah 3D, belajar anatomi lewat manusia kaca, tarung arena 3D, warung tepi laut, simulator drone, laut cat air, benteng sihir, perang sel imun, jaga malam di IGD, dan kos berhantu. Gratis, langsung main di browser.">
+<title>Fun Web: empat belas game dalam satu tautan</title>
+<meta name="description" content="Simulator pesawat tempur, RPG pulau melayang, simulasi bedah 3D, belajar anatomi lewat manusia kaca, tarung arena 3D, warung tepi laut, simulator drone, laut cat air, benteng sihir, perang sel imun, jaga malam di IGD, dan kos berhantu. Gratis, langsung main di browser.">
 <meta name="theme-color" content="#6fbdff">
-<meta property="og:title" content="Fun Web: tiga belas game dalam satu tautan">
+<meta property="og:title" content="Fun Web: empat belas game dalam satu tautan">
 <meta property="og:description" content="Gratis, langsung main di browser HP atau laptop. Dari pulau melayang sampai kos berhantu.">
 <meta property="og:image" content="https://aghzt.github.io/Fun-web/seni/bagikan.jpg">
 <meta property="og:url" content="https://aghzt.github.io/Fun-web/">
@@ -27,6 +27,7 @@
   @font-face { font-family:Protest; src:url(fonts/protest-strike.woff2) format('woff2'); font-display:swap; } @font-face { font-family:B612; src:url(fonts/b612-700.woff2) format('woff2'); font-weight:700; font-display:swap; } @font-face { font-family:Federo; src:url(fonts/federo.woff2) format('woff2'); font-display:swap; }
   @font-face { font-family:Londrina; src:url(fonts/londrina-solid-900.woff2) format('woff2'); font-weight:900; font-display:swap; }
   @font-face { font-family:Bowlby; src:url(fonts/bowlby-one.woff2) format('woff2'); font-display:swap; }
+  @font-face { font-family:Saira; src:url(fonts/saira-800.woff2) format('woff2'); font-weight:800; font-display:swap; }
   @font-face { font-family:Kalam; src:url(fonts/kalam-400.woff2) format('woff2'); font-weight:400; font-display:swap; }
   :root { --langit:#6fbdff; --tinta:#1c143a; --malam:#0b0b0f; --kr:env(safe-area-inset-right,0px); --kl:env(safe-area-inset-left,0px); --tepi:clamp(18px,3.4vw,44px); }
   * { box-sizing:border-box; margin:0; }
@@ -58,6 +59,7 @@
   .main { flex:none; min-height:46px; padding:0 22px; border-radius:23px; border:2px solid #fff; font-weight:700; display:inline-flex; align-items:center; transition:background .2s,color .2s; }
 
   #pulau { --d:#2a1d52; --pos:50% 34%; } #pulau h2 { font:700 clamp(40px,10.5vw,58px)/1 Pixelify,monospace; text-shadow:0 3px 0 #120b2b; }
+  #batas { --d:#0c2036; --pos:56% 30%; } #batas h2 { font:800 clamp(72px,20.5vw,112px)/.76 Saira,'Arial Narrow',sans-serif; letter-spacing:-.012em; color:#d3dfcf; } #batas h2 span { display:block; }
   #pulang { --d:#17352a; --pos:62% 30%; } #pulang h2 { align-self:flex-start; font:900 clamp(56px,16vw,86px)/.80 Londrina,Impact,sans-serif; color:#fff; -webkit-text-stroke:.13em #17352a; paint-order:stroke fill; padding-left:.05em; } #pulang h2 span { display:block; color:#ffc83d; }
   #balap { --d:#2a1030; --pos:42% 46%; } #balap h2 { align-self:flex-start; font:400 clamp(44px,12.4vw,68px)/.96 Protest,Impact,sans-serif; color:#fff; background:#08663a; border-radius:14px; padding:.16em .30em .20em; box-shadow:inset 0 0 0 4px #08663a,inset 0 0 0 7px #fff; }
   #meja { --d:#0a231f; --pos:46% 40%; } #meja h2 { font:700 clamp(46px,12.6vw,68px)/.92 B612,sans-serif; letter-spacing:-.025em; }
@@ -91,11 +93,12 @@
 <header>
   <h1>Fun Web</h1>
   <button class="bagi" id="bagi" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg>Bagikan</button>
-  <p>Tiga belas game, langsung main di HP atau laptop. Gratis, tanpa pasang aplikasi.</p>
+  <p>Empat belas game, langsung main di HP atau laptop. Gratis, tanpa pasang aplikasi.</p>
 </header>
 <main>
   <a class="dunia" id="pulau" href="pulau-langit/"><img class="seni" src="seni/pulau.webp" alt="" width="1200" height="900"><h2>Pulau Langit</h2><p>Terlahir lagi sebagai penyihir di pulau melayang. Bangun kotamu, lalu murnikan pulau lain dari kabut.</p><div class="bawah"><small><b class="lanjut"></b>RPG piksel</small><span class="main">Main</span></div></a>
-  <a class="dunia" id="pulang" href="pulang-kampung/"><img class="seni" src="seni/pulang.webp" alt="" width="1200" height="900"><h2><span>Pulang</span> Kampung</h2><p>Nenek menitipkan rumah, kebun, dan satu kampung yang mulai sepi. Bercocok tanam, mancing, hias rumah, lalu kenalan sama tetangga.</p><div class="bawah"><small><b class="lanjut"></b>Baru. Santai, 16 tetangga</small><span class="main">Main</span></div></a>
+  <a class="dunia" id="batas" href="batas-suara/"><img class="seni" src="seni/batas-suara.webp" alt="" width="1200" height="900"><h2><span>Batas</span> Suara</h2><p>Simulator pesawat tempur. Lepas landas dari pangkalan atau kapal induk, terbang seratus kilometer ke sasaran, lalu pulang utuh.</p><div class="bawah"><small><b class="lanjut"></b>Baru. 1 sampai 8 pemain</small><span class="main">Main</span></div></a>
+  <a class="dunia" id="pulang" href="pulang-kampung/"><img class="seni" src="seni/pulang.webp" alt="" width="1200" height="900"><h2><span>Pulang</span> Kampung</h2><p>Nenek menitipkan rumah, kebun, dan satu kampung yang mulai sepi. Bercocok tanam, mancing, hias rumah, lalu kenalan sama tetangga.</p><div class="bawah"><small><b class="lanjut"></b>Santai, 16 tetangga</small><span class="main">Main</span></div></a>
   <a class="dunia" id="balap" href="balap-senja/"><img class="seni" src="seni/balap.webp" alt="" width="1200" height="900"><h2>Balap Senja</h2><p>Balapan kart bareng teman, masing-masing pakai HP sendiri. Delapan arena penuh jalan pintas, 22 item buat ngerjain teman.</p><div class="bawah"><small><b class="lanjut"></b>Arena baru. 1 sampai 8 pemain</small><span class="main">Main</span></div></a>
   <a class="dunia" id="meja" href="meja-operasi/"><img class="seni" src="seni/meja.webp" alt="" width="1200" height="900"><h2>Meja Operasi</h2><p>Simulasi bedah dari status pasien sampai laporan operasi. Buka dinding perut lapis demi lapis, klem, ligasi, jahit.</p><div class="bawah"><small><b class="lanjut"></b>3 operasi dan lab jahit</small><span class="main">Main</span></div></a>
   <a class="dunia" id="raga" href="manusia-kaca/"><img class="seni" src="seni/raga.webp" alt="" width="1200" height="900"><h2>Manusia Kaca</h2><p>Belajar anatomi dan fisiologi. Raga, si manusia kaca, kehilangan organnya. Pasang lagi, nyalakan di papan kapur, lalu ujian langsung di badannya.</p><div class="bawah"><small><b class="lanjut"></b>183 bagian tubuh, 8 simulasi</small><span class="main">Main</span></div></a>
@@ -121,6 +124,7 @@
   // Kemajuan dibaca langsung dari simpanan tiap game (satu alamat, satu penyimpanan).
   const MAJU = {
     pulau: () => { const s = baca('pulau-langit-v1'); return s && s.rpg && s.rpg.nama ? `${s.rpg.nama}, level ${s.rpg.lvl || 1}` : ''; },
+    batas: () => { const s = baca('batas-suara-1'), n = s && s.bintang ? Object.keys(s.bintang).filter(k => k[0] === 'm').length : 0; return n ? `${n} dari 12 misi selesai` : ''; },
     pulang: () => { const s = baca('pulangkampung.simpan'); return s && s.hari ? s.bendera && s.bendera.tamat ? `Hari ke-${s.hari}, nenek sudah pulang` : `Hari ke-${s.hari}` : ''; },
     balap: () => { const s = baca('balap.simpan'), r = s && s.rekor ? Object.values(s.rekor) : [], b = Math.min(...r); return r.length ? `Rekormu ${Math.floor(b / 60)}:${(b % 60).toFixed(1).padStart(4, '0')}` : ''; },
     meja: () => { const s = baca('meja.simpan'), n = s && s.op ? Object.values(s.op).filter(o => o.nilai).length : 0; return n ? `${n} dari 4 sudah dikerjakan` : ''; },
@@ -140,7 +144,7 @@
   const kabar = t => { $('kabar').textContent = t; $('kabar').style.opacity = 1; clearTimeout(kabar.t); kabar.t = setTimeout(() => { $('kabar').style.opacity = 0; }, 2200); };
   $('bagi').onclick = async () => {
     const url = location.origin + location.pathname.replace(/index\.html$/, '');
-    try { if (navigator.share) await navigator.share({ title: 'Fun Web', text: 'Tiga belas game, langsung main di browser:', url }); else { await navigator.clipboard.writeText(url); kabar('Tautan disalin'); } } catch (e) { if (e.name !== 'AbortError') kabar(url); }
+    try { if (navigator.share) await navigator.share({ title: 'Fun Web', text: 'Empat belas game, langsung main di browser:', url }); else { await navigator.clipboard.writeText(url); kabar('Tautan disalin'); } } catch (e) { if (e.name !== 'AbortError') kabar(url); }
   };
   let ajakan = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); ajakan = e; $('pasang').hidden = false; }); addEventListener('appinstalled', () => { $('pasang').hidden = true; });
   $('pasang').onclick = async () => { if (!ajakan) return; ajakan.prompt(); await ajakan.userChoice; ajakan = null; $('pasang').hidden = true; };
