@@ -29,13 +29,13 @@ node uji/main_uji.js drone balap     # main dari HP: drone balap tarung batas ko
 node uji/miring_uji.js               # arah kemiringan dihitung dari letak HP sebenarnya, juga untuk Batas Suara
 node uji/ketik_uji.js                # mengetik dari HP, lama perjalanan tombol, HP mendadak diam
 node uji/layar_uji.js                # semua tata letak di tujuh ukuran layar HP
-node uji/jalur_uji.js                # server utama mati, hanya HTTPS, hanya MQTT, semua mati (perlu papan_https.js, dan MQTT=1 untuk papan MQTT)
+node uji/jalur_uji.js                # server utama mati di salah satu atau kedua sisi, semua mati (perlu papan MQTT lokal di :9300)
 node uji/penuh_uji.js                # empat HP, HP kelima ditolak, tempat kosong dipakai lagi
 node uji/semua_uji.js warung igd     # halaman terbuka tanpa galat dan HP menyusul
 ```
 
 `LUAR=1` memakai perantara internet yang asli, `AKAR=https://aghzt.github.io/Fun-web/` menguji situs yang sudah terbit.
 
-Jalur pertemuan: `0.peerjs.com` dulu, lalu 1,8 detik kemudian tiga papan MQTT dan `ntfy.sh` (HTTPS port 443) diketuk bersamaan. Laptop menunggu di semuanya. Isi pesan di papan umum diacak dengan kunci dari kode ruangan. Kode dan QR dibuat di laptop, jadi tampil walau servernya belum terjangkau.
+Jalur pertemuan: `0.peerjs.com` dulu, lalu 1,8 detik kemudian tiga papan MQTT umum diketuk bersamaan. Dicoba dan tidak dipakai: `ntfy.sh` menolak permintaan dari situs ini, `mqtt.eclipseprojects.io` port 443 tidak menjawab (Desember 2026). Laptop menunggu di semuanya. Isi pesan di papan umum diacak dengan kunci dari kode ruangan. Kode dan QR dibuat di laptop, jadi tampil walau servernya belum terjangkau.
 
 Perantara umum `0.peerjs.com` memutus pesan yang bentuknya bukan PeerJS. Pembungkusnya `BUNGKUS` di `sambung.js`, dan perantara lokal menirukan aturan yang sama.

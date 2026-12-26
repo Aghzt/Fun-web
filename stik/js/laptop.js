@@ -7,7 +7,7 @@ const Stik = (() => {
   let atur = null, R = null, alat = null, P = [], kode = '', el = {}, mainKini = null, infoKini = '', tl = 0, tCek = 0, gagal = '';
   const E = (t, c, ...k) => { const e = document.createElement(t); if (c) e.className = c; e.append(...k.filter(x => x !== null && x !== undefined)); return e; };
   // ---------- pemuatan penyambung ----------
-  async function muatAlat() { if (alat) return alat; const [a, b] = await Promise.all(['sambung.js?v=9', 'qr.js?v=5'].map(f => fetch(AKAR + 'balap-senja/js/' + f).then(r => { if (!r.ok) throw new Error('muat'); return r.text(); }))); alat = { ...new Function(a + '\n;return { Ruang, TEMU, PAPAN_MQTT };')(), QR: new Function(b + '\n;return QR;')() }; return alat; }
+  async function muatAlat() { if (alat) return alat; const [a, b] = await Promise.all(['sambung.js?v=10', 'qr.js?v=5'].map(f => fetch(AKAR + 'balap-senja/js/' + f).then(r => { if (!r.ok) throw new Error('muat'); return r.text(); }))); alat = { ...new Function(a + '\n;return { Ruang, TEMU, PAPAN_MQTT };')(), QR: new Function(b + '\n;return QR;')() }; return alat; }
   const kodeAcak = () => { const a = new Uint32Array(5); crypto.getRandomValues(a); return [...a].map(x => HURUF_[x % HURUF_.length]).join(''); };
   // Buka ruangan stik. Kode dibuat di laptop ini, jadi langsung tampil tanpa menunggu server, dan tetap selama tab hidup supaya HP bisa menyusul waktu pindah game.
   let tMulai = 0, tUlang = 0, jejak = null; function siapKode() { kode = kode || sesi.ambil('stik.kode') || kodeAcak(); }
