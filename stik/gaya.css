@@ -43,6 +43,7 @@ button,input{font:inherit;color:inherit}
 .palang .no{width:32px;height:32px;border-radius:16px;background:var(--no);color:#14161c;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}.palang .sela{flex:1}
 .palang.rapat{gap:6px}.palang.rapat .sinyal{display:none}.palang.rapat button{padding:0 10px;font-size:13.500px;letter-spacing:-.01em}
 .bola{position:absolute;width:0;height:0;pointer-events:none}.bola::before,.bola::after{content:"";position:absolute;left:calc(var(--r)*-1);top:calc(var(--r)*-1);width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--tk) 30%,transparent)}.bola::after{border-radius:0;box-shadow:none;background:linear-gradient(color-mix(in srgb,var(--tk) 30%,transparent),color-mix(in srgb,var(--tk) 30%,transparent)) 50% 50%/34% 3px no-repeat,linear-gradient(color-mix(in srgb,var(--tk) 30%,transparent),color-mix(in srgb,var(--tk) 30%,transparent)) 50% 50%/3px 34% no-repeat}.bola i{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:15px;background:var(--ak);box-shadow:0 2px 6px #0005}
+.palang .jeda{font:600 13px/1 Isi,sans-serif;opacity:.8;white-space:nowrap;font-variant-numeric:tabular-nums}.palang .jeda.jauh{color:#ffb3a7;opacity:1}.t-batas .palang .jeda.jauh{color:#a3170f}
 .palang .sinyal{white-space:nowrap;font:600 13px/1 Isi,sans-serif;opacity:.8}
 /* touchpad untuk menu */
 .alas{position:absolute;inset:0;background:var(--l0)}
