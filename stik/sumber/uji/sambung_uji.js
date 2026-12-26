@@ -1,0 +1,18 @@
+'use strict';
+// Sambungan: QR, kode, nomor pemain, penunjuk di menu, pindah halaman, putus sambung, dan kode salah.
+const { buka, laptop, hp, pasangkan, cek, tidur, selesai } = require('./dasar_uji.js');
+(async () => {
+  const b = await buka(), L = await laptop(b, ''); await L.waitForSelector('.stik-pil'); cek('tombol di halaman utama tampil', await L.isVisible('.stik-pil')); await L.click('.stik-pil'); await L.waitForSelector('.stik-qr svg', { timeout: 20000 }); const kode = await L.textContent('.stik-huruf'); cek('kode lima huruf', /^[A-Z]{5}$/.test(kode), kode); if (process.env.GAMBAR) await L.screenshot({ path: process.env.GAMBAR + '/panel.png' });
+  const X = await hp(b, 'ZZZZZ'); await X.waitForSelector('.galat', { timeout: 30000 }); cek('kode salah diberi tahu', /tidak ditemukan/.test(await X.textContent('.galat'))); await X.context().close();
+  const H = await pasangkan(b, L); cek('nomor pertama', await H.evaluate(() => HP_._.no) === 1); cek('di menu jadi touchpad', await H.evaluate(() => HP_._.layar) === 'alas'); await tidur(1700); cek('panel menutup sendiri', !await L.$('.stik-latar'));
+  // penunjuk: geser ke kartu game lalu ketuk PILIH
+  const k0 = await L.evaluate(() => [Stik._.P[0].x, Stik._.P[0].y]); await H.turun(1, 200, 200); for (let i = 1; i <= 10; i++) { await H.geser(1, 200 + i * 6, 200 + i * 3); await tidur(16); } await H.naik(1); await tidur(150); const k1 = await L.evaluate(() => [Stik._.P[0].x, Stik._.P[0].y]); cek('penunjuk bergerak', k1[0] - k0[0] > 60 && k1[1] - k0[1] > 25, `${(k1[0] - k0[0]).toFixed(0)}, ${(k1[1] - k0[1]).toFixed(0)}`);
+  const g0 = await L.evaluate(() => scrollY); const g = await H.zona('gulir'); await H.turun(2, g.x, 320); for (let i = 1; i <= 12; i++) { await H.geser(2, g.x, 320 - i * 14); await tidur(16); } await H.naik(2); await tidur(150); const g1 = await L.evaluate(() => scrollY); cek('menggulir', g1 - g0 > 150, String(g1 - g0));
+  // pindah halaman: HP menyusul sendiri
+  await L.evaluate(() => { scrollTo(0, 0); const r = document.getElementById('tarung').getBoundingClientRect(); Stik._.P[0].x = r.left + r.width / 2; Stik._.P[0].y = Math.min(innerHeight - 10, r.top + r.height / 2); }); await L.evaluate(() => document.getElementById('tarung').scrollIntoView({ block: 'center' })); await L.evaluate(() => { const r = document.getElementById('tarung').getBoundingClientRect(); Stik._.P[0].x = r.left + r.width / 2; Stik._.P[0].y = r.top + r.height / 2; }); const nv = L.waitForURL(/tarung/); const z = await H.zona('pilih'); await H.turun(3, z.x, z.y); await tidur(60); await H.naik(3); await nv; const t0 = Date.now(); await L.waitForFunction(() => typeof Stik !== 'undefined' && Stik.pad().length === 1, null, { timeout: 30000 }); cek('HP menyusul ke game baru', true, `${Date.now() - t0} ms`); await H.waitForFunction(() => HP_._.g === 'tarung' && HP_._.layar === 'alas', null, { timeout: 10000 }); cek('kode tetap sama', await L.evaluate(() => Stik._.kode) === kode); cek('lapisan menunggu hilang', !await H.$('.lapis'));
+  // muat ulang halaman laptop
+  await L.reload(); await L.waitForFunction(() => typeof Stik !== 'undefined' && Stik.pad().length === 1, null, { timeout: 40000 }); cek('sesudah muat ulang tersambung lagi', true);
+  // HP kedua, lalu HP pertama pergi
+  const H2 = await pasangkan(b, L); cek('nomor kedua', await H2.evaluate(() => HP_._.no) === 2); await H.goto('about:blank'); await L.waitForFunction(() => Stik.pad().length === 1, null, { timeout: 20000 }); cek('HP pertama pergi', (await L.evaluate(() => Stik.pad()[0].no)) === 2);
+  cek('tanpa galat', !L.galat.length && !H.galat.length && !H2.galat.length, [...L.galat, ...H.galat, ...H2.galat].slice(0, 3).join(' | ')); await selesai(b);
+})().catch(e => { console.error(e); process.exit(1); });

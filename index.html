@@ -114,6 +114,7 @@
 <footer>
   <p>Kemajuan tiap game tersimpan di browser ini. Game yang sudah pernah dibuka biasanya tetap bisa dimainkan tanpa internet.</p>
   <button id="pasang" type="button" hidden>Pasang di layar utama</button>
+  <p><a href="stik/">Jadikan HP ini stik</a> untuk game yang sedang terbuka di laptop.</p>
   <p>Dibuat oleh Aghzt.</p>
 </footer>
 <div id="kabar" role="status"></div>
@@ -151,5 +152,6 @@
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 </script>
+<script src="stik/js/laptop.js?v=1"></script><script src="stik/js/game/utama.js?v=1"></script>
 </body>
 </html>

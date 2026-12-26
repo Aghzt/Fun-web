@@ -99,7 +99,7 @@ function aturFBO() {
 // ---------------------------------------------------------------------------
 // Masukan
 // ---------------------------------------------------------------------------
-const tombol = {};
+const tombol = {}; let kemudiPad = 0; // kemudiPad diisi stik HP atau gamepad
 const joy = { aktif: false, id: null, x: 0, y: 0, cx: 0, cy: 0 };
 const kam = { yawOff: 0, pitch: 0.26, dist: 46, yaw: 0, tSentuh: -9, seret: null, cubit: null };
 const jari = new Map();
@@ -166,7 +166,7 @@ $('turun').addEventListener('click', () => aturLayar(-1));
 $('peta').addEventListener('click', () => $('peta').classList.toggle('besar'));
 
 function kendali(dt) {
-  let kemudi = 0;
+  let kemudi = kemudiPad;
   if (tombol['a'] || tombol['arrowleft']) kemudi -= 1;
   if (tombol['d'] || tombol['arrowright']) kemudi += 1;
   const mag = Math.hypot(joy.x, joy.y);

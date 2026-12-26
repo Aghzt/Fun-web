@@ -1,0 +1,33 @@
+# Stik HP
+
+HP dan laptop bertemu lewat kode lima huruf, lalu tersambung langsung (WebRTC) memakai `balap-senja/js/sambung.js` dengan awalan nama sendiri (`funstik-`). Laptop yang jadi tuan rumah.
+
+## Alur
+
+1. Laptop: `Stik.pasang({...})` dari `js/game/<game>.js`. Tombol di menu membuka kode QR.
+2. HP: `stik/?k=KODE`, ketuk Mulai (layar penuh, kunci mendatar, sensor, layar tetap menyala).
+3. Laptop mengirim `tata` (game apa, sedang main atau di menu, nomor pemain). HP menggambar stik dari `js/tata.js` atau touchpad.
+4. HP mengirim paket 22 bita lewat jalur cepat: 4 sumbu, gas, 32 tombol, geseran berjalan, nomor urut. Sampai 60 kali sedetik waktu ada gerakan, 10 kali waktu diam. Tidak ada paket 0,9 detik berarti semua tombol dianggap lepas.
+5. Kode disimpan di `sessionStorage` laptop, jadi halaman berikutnya membuka ruangan yang sama dan HP menyusul.
+
+## Menambah game
+
+- Tambah satu entri di `TATA` (`js/tata.js`): warna, huruf, tuas, dan tombol. Nomor `b` mengikuti gamepad standar.
+- Tulis `js/game/<nama>.js`:
+  - `main()` benar kalau pemain sedang mengendalikan sesuatu, salah kalau di menu (HP jadi touchpad).
+  - Game yang sudah membaca gamepad tidak perlu apa-apa lagi. Yang belum, isi `tiap(p, dt)`: `p.x p.y p.x2 p.y2`, `p.tahan(b)`, `p.baru(b)`, `p.lihat()`. Gamepad sungguhan ikut lewat jalan yang sama.
+  - `info()` teks kecil di tombol bertanda `info`. `opsi()` keadaan awal seperti letak gas. `putus()` dipanggil waktu HP hilang, biasanya untuk menjeda. `gaya` CSS tambahan, `body.stik-ada` berarti ada HP.
+- Pasang dua `<script>` di akhir `index.html` gamenya.
+
+## Uji
+
+Perlu server berkas di `http://127.0.0.1:8765/Fun-web/`, perantara lokal (`balap-senja/sumber/uji/perantara.js`), dan Playwright. `GAMBAR=folder` menyimpan potret layar.
+
+```
+node uji/sambung_uji.js              # QR, kode salah, penunjuk, pindah halaman, muat ulang, dua HP
+node uji/main_uji.js drone balap     # main dari HP: drone balap tarung batas kos layar pulang pulau
+node uji/miring_uji.js               # arah kemiringan dihitung dari letak HP sebenarnya, juga untuk Batas Suara
+node uji/ketik_uji.js                # mengetik dari HP, lama perjalanan tombol, HP mendadak diam
+node uji/layar_uji.js                # semua tata letak di tujuh ukuran layar HP
+node uji/semua_uji.js warung igd     # halaman terbuka tanpa galat dan HP menyusul
+```

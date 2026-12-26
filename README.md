@@ -190,6 +190,12 @@ Empat belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat den
     `js/gambar.js` (mesin WebGL2), `js/pasca.js` (pascaproses, layar FPV), `js/panggung.js` dan `js/panggung2.js` (kamera, asap,
     efek), `js/suara.js`, `js/markas.js` (bengkel, medali, peta, tombol aksi), `js/main.js`. Enam file pertama tanpa DOM, jadi bisa
     dimainkan bot di Node (`sumber/bot.js`).
+- `stik/` — **Stik HP**: main di laptop, HP jadi stiknya (https://aghzt.github.io/Fun-web/stik/).
+  - Di laptop, tombol "Main pakai HP sebagai stik" ada di halaman utama dan di menu tiap game yang cocok. Isinya kode QR dan kode lima huruf. Tombol itu tidak muncul di HP.
+  - Stik khusus: Drone Nekat (dua tuas), Balap Senja (miringkan HP seperti setir), Tarung Senja (dua HP jadi dua pemain), Batas Suara (tuas gas dan kemiringan), Kos Nomor 36, Layar Sihir, Pulang Kampung, dan Pulau Langit. Di game lain dan di menu, HP jadi penunjuk seperti touchpad.
+  - Sekali tersambung, HP ikut pindah sendiri waktu laptop membuka game lain. Kalau putus, gamenya dijeda dan HP menyambung lagi sendiri.
+  - `js/laptop.js` dipasang di semua halaman: menampilkan QR, menerima HP, dan menyamarkan HP jadi gamepad (`navigator.getGamepads`). Tiap game punya satu berkas kecil di `js/game/`. Halaman HP memakai `js/hp.js` dan tata letak di `js/tata.js`. Penyambungnya `balap-senja/js/sambung.js`.
+  - Cara menambah game dan daftar uji ada di `stik/sumber/BACA.md`.
 - `layar-penuh.js` — tombol layar penuh bersama untuk `balap-senja/`, `meja-operasi/`, `manusia-kaca/`, `tarung/`, `warung/`, `kota/`, dan `bajak-laut/` (beri atribut `data-penuh` pada tombol). Game lain punya sendiri.
 - `balap-senja/` — **Balap Senja**, balapan kart 3D untuk 1 sampai 8 orang, masing-masing pakai HP sendiri (https://aghzt.github.io/Fun-web/balap-senja/).
   - Delapan arena bercabang: Pasar Senja (kereta lewat), Pantai Layang (dermaga putus), Layang Malam (jalan layang), Sawah Tangga (jembatan gantung), Kawah Geni (gua lava), Hutan Keramat, Meja Raksasa, dan Negeri Awan. 18 pembalap dengan kendaraan dan sifat mesin sendiri, termasuk Lila si putri duyung di bak mandi dan Belang si kucing di kardus paket, 22 item dengan dua kantong, drift tiga tingkat, trik di udara, jurang, lumpur, angin, rintangan bergerak, lawan komputer tiga tingkat.

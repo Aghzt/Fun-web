@@ -1,0 +1,5 @@
+'use strict';
+// Kos Nomor 36: jalan dengan jempol kiri, lihat dengan jempol kanan. Percakapan dilanjutkan dengan tombol yang sama.
+{ let mx = 0, mz = 0, ada = false; const asli = putarKunci; putarKunci = dt => { asli(dt); if (ada && !jr) { input.mx = mx; input.mz = mz; input.lari = Math.hypot(mx, mz) > 0.97; } }; const LANJUT = ['bicara', 'kartu', 'baca', 'tamat'];
+  Stik.pasang({ game: 'kos', letak: { right: '20px', bottom: '20px' }, main: () => (lapis === 'main' ? !!D : LANJUT.includes(lapis)), putus: () => { if (lapis === 'main') menu(); },
+    tiap: p => { mx = p.x; mz = -p.y; ada = !!(mx || mz); const [dx, dy] = p.lihat(), a = p.baru(0), b = p.baru(2), c = p.baru(1), h = p.baru(3), j = p.baru(9); if (lapis !== 'main') { if (a || b || c) Stik.tombol('Space'); return; } if (dx || dy) { D.h -= dx * 0.0056 * SIMPAN.peka; D.pit = jep(D.pit - dy * 0.0048 * SIMPAN.peka, -1.3, 1.3); } if (a) sentuh(); if (b) $('bSenter').click(); if (c) $('bJongkok').click(); if (h) bukaHP(); if (j) menu(); } }); }
