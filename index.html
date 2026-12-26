@@ -43,7 +43,8 @@
   header p { grid-column:1/-1; max-width:34ch; font-size:18px; line-height:1.38; text-wrap:pretty; }
   .bagi { min-height:44px; padding:0 18px; border-radius:22px; background:var(--tinta); color:#fff; font-weight:650; display:inline-flex; align-items:center; gap:8px; }
   .bagi svg { width:18px; height:18px; }
-  .stikhp { background:#ffd21f; color:var(--tinta); justify-self:end; } .stikhp svg { width:26px; height:26px; } .stikhp { display:none; } @media (any-hover:hover) and (any-pointer:fine) and (min-width:640px) { body:not(.hp) .stikhp { display:inline-flex; } body:not(.hp) .stikhp ~ .bagi { grid-column:3; } body:not(.hp) header { grid-template-columns:1fr auto auto; gap:8px 12px; } }
+  .stikhp { background:#ffd21f; color:var(--tinta); justify-self:end; } .stikhp svg { width:26px; height:26px; } .hp .stikhp { display:none; } html:not(.hp) header { grid-template-columns:1fr auto auto; gap:8px 12px; } html:not(.hp) #bagi { grid-column:3; } html:not(.hp) #jadiStik { display:none; }
+  @media (max-width:760px) { html:not(.hp) header { grid-template-columns:1fr auto; } html:not(.hp) .stikhp { grid-column:1/-1; grid-row:3; justify-self:start; } html:not(.hp) #bagi { grid-column:2; } }
   .bagi:focus-visible { outline-offset:3px; outline-color:var(--tinta); }
 
   /* satu game satu dunia, tanpa celah, makin ke bawah makin malam */
@@ -89,6 +90,7 @@
   @media (max-height:480px) and (orientation:landscape) { main { grid-template-columns:1fr 1fr; } .dunia { min-height:300px; padding-top:90px; } }
   @media (prefers-reduced-motion:reduce) { .dunia img.seni { transition:none; } #kos::after { animation:none; } }
 </style>
+<script src="stik/js/alat.js?v=1"></script>
 </head>
 <body>
 <header>
@@ -145,8 +147,7 @@
   segarkan(); addEventListener('pageshow', segarkan);
 
   const kabar = t => { $('kabar').textContent = t; $('kabar').style.opacity = 1; clearTimeout(kabar.t); kabar.t = setTimeout(() => { $('kabar').style.opacity = 0; }, 2200); };
-  // HP dan tablet tidak perlu tombol stik. Di laptop tombolnya langsung bisa diklik walau berkas stiknya belum selesai termuat
-  if (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) && !matchMedia('(hover:hover) and (pointer:fine)').matches) document.body.classList.add('hp');
+  // tombolnya langsung bisa diklik walau berkas stiknya belum selesai termuat
   $('stikHP').onclick = () => { if (typeof Stik !== 'undefined') Stik.buka(); else { kabar('Sebentar, stiknya sedang dimuat'); addEventListener('load', () => { if (typeof Stik !== 'undefined') Stik.buka(); else kabar('Stiknya gagal dimuat. Muat ulang halaman ini'); }, { once: true }); } };
   $('bagi').onclick = async () => {
     const url = location.origin + location.pathname.replace(/index\.html$/, '');
@@ -154,9 +155,9 @@
   };
   let ajakan = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); ajakan = e; $('pasang').hidden = false; }); addEventListener('appinstalled', () => { $('pasang').hidden = true; });
   $('pasang').onclick = async () => { if (!ajakan) return; ajakan.prompt(); await ajakan.userChoice; ajakan = null; $('pasang').hidden = true; };
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { let disentuh = false; for (const n of ['pointerdown', 'keydown', 'wheel']) addEventListener(n, () => { disentuh = true; }, { once: true, passive: true }); navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.baru && !disentuh) location.reload(); }); navigator.serviceWorker.register('sw.js').catch(() => {}); } // halaman lama dari simpanan diganti begitu yang baru tiba
 })();
 </script>
-<script src="stik/js/laptop.js?v=5"></script><script src="stik/js/game/utama.js?v=3"></script>
+<script src="stik/js/laptop.js?v=6"></script><script src="stik/js/game/utama.js?v=4"></script>
 </body>
 </html>

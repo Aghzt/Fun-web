@@ -30,6 +30,7 @@ node uji/miring_uji.js               # arah kemiringan dihitung dari letak HP se
 node uji/ketik_uji.js                # mengetik dari HP, lama perjalanan tombol, HP mendadak diam
 node uji/layar_uji.js                # semua tata letak di tujuh ukuran layar HP
 node uji/jalur_uji.js                # server utama mati di salah satu atau kedua sisi, semua mati (perlu papan MQTT lokal di :9300)
+node uji/laptop_uji.js               # laptop tanpa mouse, HP mode desktop, iPad, halaman stik dibuka di laptop
 node uji/penuh_uji.js                # empat HP, HP kelima ditolak, tempat kosong dipakai lagi
 node uji/semua_uji.js warung igd     # halaman terbuka tanpa galat dan HP menyusul
 ```
@@ -37,5 +38,7 @@ node uji/semua_uji.js warung igd     # halaman terbuka tanpa galat dan HP menyus
 `LUAR=1` memakai perantara internet yang asli, `AKAR=https://aghzt.github.io/Fun-web/` menguji situs yang sudah terbit.
 
 Jalur pertemuan: `0.peerjs.com` dulu, lalu 1,8 detik kemudian tiga papan MQTT umum diketuk bersamaan. Dicoba dan tidak dipakai: `ntfy.sh` menolak permintaan dari situs ini, `mqtt.eclipseprojects.io` port 443 tidak menjawab (Desember 2026). Laptop menunggu di semuanya. Isi pesan di papan umum diacak dengan kunci dari kode ruangan. Kode dan QR dibuat di laptop, jadi tampil walau servernya belum terjangkau.
+
+Laptop atau HP ditentukan `js/alat.js` (`?laptop` dan `?hp` memaksa). Halaman `stik/` yang dibuka di laptop langsung menampilkan kode QR.
 
 Perantara umum `0.peerjs.com` memutus pesan yang bentuknya bukan PeerJS. Pembungkusnya `BUNGKUS` di `sambung.js`, dan perantara lokal menirukan aturan yang sama.

@@ -1,8 +1,8 @@
 // Service worker Fun Web: halaman utama dan Pulau Langit disimpan sejak awal, game lain tersimpan sesudah dibuka.
 // Naikkan nomor versi setiap kali daftar file di bawah berubah.
-const CACHE = 'fun-web-v20';
+const CACHE = 'fun-web-v21';
 const ASSETS = [
-  './', './manifest.webmanifest', './stik/js/laptop.js', './stik/js/game/utama.js',
+  './', './manifest.webmanifest', './stik/js/alat.js', './stik/js/laptop.js', './stik/js/game/utama.js',
   ...['pulau', 'batas-suara', 'pulang', 'balap', 'meja', 'raga', 'tarung', 'warung', 'drone', 'layar', 'imun', 'benteng', 'igd', 'kos'].map(n => `./seni/${n}.webp`), './seni/ikon-192.png', './tubuh/logo.svg',
   ...['unbounded', 'atkinson-next', 'pixelify-sans-400', 'pixelify-sans-700', 'literata', 'antonio', 'big-shoulders', 'kalam-400', 'bowlby-one', 'shrikhand', 'protest-strike', 'federo', 'b612-700', 'saira-800'].map(n => `./fonts/${n}.woff2`),
   './pulau-langit/', './pulau-langit/manifest.webmanifest', './pulau-langit/icons/icon-192.png',
@@ -10,15 +10,18 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'no-cache' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
   // Hanya hapus simpanan milik situs ini (nama lama: pulau-langit-v1 sampai v6).
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE && /^(pulau-langit|fun-web)-v/.test(k)).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
+      .then(async keys => {
+        const lama = keys.filter(k => k !== CACHE && /^(pulau-langit|fun-web)-v/.test(k)); await Promise.all(lama.map(k => caches.delete(k))); await self.clients.claim();
+        // Halaman utama yang masih versi lama dimuat ulang. Game yang sedang dimainkan dibiarkan.
+        if (lama.length) for (const c of await self.clients.matchAll({ type: 'window' })) if (new URL(c.url).pathname === new URL('./', self.location).pathname) c.navigate(c.url).catch(() => { });
+      })
   );
 });
 
@@ -36,11 +39,11 @@ self.addEventListener('fetch', e => {
   // Internet dulu supaya pembaruan cepat sampai. Kalau lambat, pakai simpanan dengan versi yang persis sama;
   // kalau putus sama sekali, versi apa pun yang ada.
   e.respondWith(new Promise(resolve => {
-    let done = false;
+    let done = false, simpanan = null;
     const finish = r => { if (!done && r) { done = true; resolve(r); } };
-    const timer = setTimeout(() => ambil(req, false).then(finish), 4000);
+    const timer = setTimeout(() => ambil(req, false).then(r => { if (!done) simpanan = r; finish(r); }), 4000);
     fetch(req, req.mode === 'navigate' ? { cache: 'no-cache' } : undefined) // halaman selalu diperiksa ulang
-      .then(res => { clearTimeout(timer); simpan(req, res); finish(res); })
+      .then(res => { clearTimeout(timer); simpan(req, res); finish(res); if (simpanan && req.mode === 'navigate' && res.status === 200 && res.headers.get('etag') !== simpanan.headers.get('etag')) self.clients.get(e.resultingClientId).then(c => c && c.postMessage({ baru: 1 })); })
       .catch(() => { clearTimeout(timer); ambil(req, true).then(r => { if (!done) { done = true; resolve(r || Response.error()); } }); });
   }));
 });
