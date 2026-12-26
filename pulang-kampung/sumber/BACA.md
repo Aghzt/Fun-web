@@ -16,5 +16,7 @@ Mesin, tokoh, dan pose dasar dipinjam dari `../tarung/` (shader, wajah, kerangka
 ## Uji
 Jalankan server di folder induk repo, lalu atur `ALAMAT` kalau alamatnya bukan `http://localhost:8765/Fun-web/pulang-kampung/`.
 - `node uji/bot.js 70 .8` memainkan aturannya saja di Node (hari, kerajinan). Dipakai untuk menyeimbangkan harga.
-- `node uji/alur.js` memainkan alur penting di browser: acara, tamat, kebun, mancing, warga, rumah, simpan, musik, jalan. Bisa pilih sebagian, misalnya `node uji/alur.js acara tamat`.
+- `node uji/alur.js` memainkan alur penting di browser: acara, tamat, kebun, mancing, warga, rumah, simpan, musik, jalan, kecil. Bisa pilih sebagian, misalnya `node uji/alur.js acara tamat`.
+- `node uji/jari.js` main dari layar judul memakai sentuhan sungguhan dan putaran bingkai asli.
+- `node uji/putus.js` internet putus waktu memuat tokoh.
 - `node uji/monyet.js benih detik` menekan apa saja secara acak selama beberapa hari dalam game.

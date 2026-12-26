@@ -7,14 +7,14 @@
 <meta name="description" content="Hidupkan lagi kampung nenek: berkebun, memancing, menghias rumah, dan berteman dengan warganya.">
 <meta name="theme-color" content="#17352a">
 <meta property="og:title" content="Pulang Kampung"><meta property="og:description" content="Rumah nenek, kebun yang terlantar, dan satu kampung yang menunggu dihidupkan lagi."><meta property="og:image" content="https://aghzt.github.io/Fun-web/pulang-kampung/bagikan.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="gaya.css?v=2">
+<link rel="stylesheet" href="gaya.css?v=3">
 </head>
 <body class="judul">
 <canvas id="kv"></canvas>
 <div id="hud" hidden>
   <button id="jam" aria-label="Catatan hari ini"><canvas id="langitK" width="88" height="88"></canvas><span><b id="jamT"></b><small id="hariT"></small></span></button>
   <div id="tenaga" role="meter" aria-label="Tenaga"><i></i></div>
-  <button id="tugasH"><span></span><b></b></button>
+  <button id="tugasH"><i id="arah" hidden><svg viewBox="0 0 24 24"><path d="M12 2.500 19.500 20 12 16 4.500 20z"/></svg></i><span></span><b></b></button>
   <div id="kananA"><button id="uang" aria-label="Uang"><i class="koin"></i><b></b></button><button id="menuB" class="bundar" aria-label="Menu"></button></div>
 </div>
 <div id="kendali" hidden>
@@ -22,6 +22,7 @@
   <button id="pegangB" class="bundar" aria-label="Barang yang dipegang"></button>
   <button id="aksi"><span class="ikA"></span><b></b></button>
 </div>
+<div id="gelem" aria-hidden="true"></div>
 <div id="joy" aria-hidden="true"><i></i></div>
 <div id="pancing" hidden aria-hidden="true"><div class="jalur"><i class="zona"></i><i class="ikan"></i></div><div class="maju"><i></i></div><p>Tahan tombol, jaga ikannya tetap di zona</p></div>
 <div id="kabar" role="status" aria-live="polite"></div><div id="pungut"></div><div id="seru" hidden></div>
@@ -38,20 +39,20 @@
 <script>const PETARUNG = {}; // dipakai kerangka tokoh pinjaman</script>
 <script src="../tarung/js/gerak.js?v=5"></script>
 <script src="../tarung/js/gerak2.js?v=5"></script>
-<script src="js/shader.js?v=2"></script>
-<script src="js/peta.js?v=2"></script>
-<script src="js/jala.js?v=2"></script>
-<script src="js/gambar.js?v=2"></script>
-<script src="js/dunia.js?v=2"></script>
-<script src="js/data.js?v=2"></script>
-<script src="js/warga.js?v=2"></script>
-<script src="js/aturan.js?v=2"></script>
-<script src="js/gerak3.js?v=2"></script>
-<script src="js/suara.js?v=2"></script>
-<script src="js/laku.js?v=2"></script>
-<script src="js/acara.js?v=2"></script>
-<script src="js/ui.js?v=2"></script>
-<script src="js/main.js?v=2"></script>
+<script src="js/shader.js?v=3"></script>
+<script src="js/peta.js?v=3"></script>
+<script src="js/jala.js?v=3"></script>
+<script src="js/gambar.js?v=3"></script>
+<script src="js/dunia.js?v=3"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/warga.js?v=3"></script>
+<script src="js/aturan.js?v=3"></script>
+<script src="js/gerak3.js?v=3"></script>
+<script src="js/suara.js?v=3"></script>
+<script src="js/laku.js?v=3"></script>
+<script src="js/acara.js?v=3"></script>
+<script src="js/ui.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
 <script>awal();</script>
 </body>
 </html>

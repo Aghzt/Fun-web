@@ -20,6 +20,8 @@ class Kampung {
   jumlah(id) { return this.S.tas.reduce((a, t) => a + (this.cocok(id, t.i) ? t.n : 0), 0); } cocok(id, i) { return id === '*ikan' ? BARANG[i].j === 'ikan' && !['buntal'].includes(i) : i === id; }
   penuh(id, q = 0) { const S = this.S; return S.tas.length >= S.muat && !S.tas.some(t => t.i === id && (t.q || 0) === q && t.n < 99); }
   beri(id, n = 1, q = 0) { const S = this.S; let s = n; for (const t of S.tas) if (s && t.i === id && (t.q || 0) === q && t.n < 99) { const a = Math.min(99 - t.n, s); t.n += a; s -= a; } while (s && S.tas.length < S.muat) { const a = Math.min(99, s); S.tas.push(q ? { i: id, n: a, q } : { i: id, n: a }); s -= a; } if (s < n) this.catat(id); if (s) this.kabar('tasPenuh'); return n - s; }
+  // beri, dan sisanya dititipkan di Catatan kalau tas penuh
+  titip(i, n) { const g = this.beri(i, n); if (g < n) { this.S.titip = (this.S.titip || []).concat([[i, n - g]]); this.kabar('titip', { i }); } return g; }
   ambil(id, n = 1) { const S = this.S; if (this.jumlah(id) < n) return false; for (let i = S.tas.length - 1; i >= 0 && n; i--) { const t = S.tas[i]; if (!this.cocok(id, t.i)) continue; const a = Math.min(t.n, n); t.n -= a; n -= a; if (!t.n) S.tas.splice(i, 1); } if (S.pegang && !this.jumlah(S.pegang)) S.pegang = null; return true; }
   ambilSlot(i, n = 1) { const t = this.S.tas[i]; if (!t) return null; const a = Math.min(n, t.n); t.n -= a; if (!t.n) this.S.tas.splice(i, 1); if (this.S.pegang && !this.jumlah(this.S.pegang)) this.S.pegang = null; return { ...t, n: a }; }
   catat(id) { const b = BARANG[id]; if (!b || ['bibit', 'perabot', 'bahan', 'aneh'].includes(b.j)) return; if (!this.S.buku[id]) { this.S.buku[id] = this.S.hari; this.kabar('buku', { i: id }); } }
@@ -36,7 +38,7 @@ class Kampung {
   // apa yang bisa dilakukan di petak ini, dengan barang yang sedang dipegang
   aksiPetak(x, z) {
     const S = this.S, k = x + ',' + z, sw = this.sawahDi(x, z); if (S.puing[k]) return { a: { rumput: 'sabit', batu: 'palu', ranting: 'ambilR', tunggul: 'kapak' }[S.puing[k]], k, x, z, p: S.puing[k] }; const q = S.kebun[k], pg = S.pegang && BARANG[S.pegang]; if (!sw && !this.lahanBisa(x, z)) return null; if (!sw && this.hiasDi(x, z)) return null;
-    if (!q) { if (sw) return pg && pg.tanam === 'padi' ? { a: 'tanam', k, x, z, sw, t: 'padi' } : null; return S.pegang && !pg.tanam ? null : { a: 'cangkul', k, x, z }; } const T = q.t && TANAM[q.t]; if (T && q.u >= T.hari) return { a: 'panen', k, x, z, t: q.t }; if (S.pegang === 'kompos' && !q.p) return { a: 'pupuk', k, x, z }; if (!q.t) { if (pg && pg.tanam) return pg.tanam === 'padi' ? { a: 'salahSawah', k, x, z } : { a: 'tanam', k, x, z, t: pg.tanam }; if (!q.b) return { a: 'siram', k, x, z }; return { a: 'kosong', k, x, z }; } if (!q.b && !sw) return { a: 'siram', k, x, z }; return { a: 'tunggu', k, x, z, t: q.t, sisa: T.hari - q.u };
+    if (!q) { if (sw) return pg && pg.tanam === 'padi' ? { a: 'tanam', k, x, z, sw, t: 'padi' } : null; return { a: 'cangkul', k, x, z }; } const T = q.t && TANAM[q.t]; if (T && q.u >= T.hari) return { a: 'panen', k, x, z, t: q.t }; if (S.pegang === 'kompos' && !q.p) return { a: 'pupuk', k, x, z }; if (!q.t) { if (pg && pg.tanam) return pg.tanam === 'padi' ? { a: 'salahSawah', k, x, z } : { a: 'tanam', k, x, z, t: pg.tanam }; if (!q.b) return { a: 'siram', k, x, z }; return { a: 'kosong', k, x, z }; } if (!q.b && !sw) return { a: 'siram', k, x, z }; return { a: 'tunggu', k, x, z, t: q.t, sisa: T.hari - q.u };
   }
   lakukan(A) {
     const S = this.S, k = A.k; switch (A.a) {
@@ -45,7 +47,7 @@ class Kampung {
       case 'palu': if (!this.lelah(S.alat.palu ? 2.5 : 4)) return 0; delete S.puing[k]; this.st('bersih'); this.dapat('batu', S.alat.palu ? 2 : 1); return 1;
       case 'kapak': if (!S.alat.kapak) { this.kabar('butuhAlat', { a: 'kapak' }); return 0; } if (!this.lelah(5)) return 0; delete S.puing[k]; this.st('bersih'); this.dapat('kayu', 5); return 1;
       case 'cangkul': if (!this.lelah(2.2)) return 0; S.kebun[k] = { b: this.basah ? 1 : 0 }; this.st('cangkul'); return 1;
-      case 'tanam': { const T = TANAM[A.t]; if (!T.musim.includes(this.musim)) { this.kabar('salahMusim', { t: A.t }); return 0; } if (!this.lelah(.8)) return 0; if (!this.ambil('b_' + A.t, 1)) return 0; S.kebun[k] = { ...(S.kebun[k] || {}), t: A.t, u: 0, s: 0, b: A.sw || this.basah ? 1 : (S.kebun[k] || {}).b || 0, w: A.sw ? 1 : 0 }; this.st('tanam'); return 1; }
+      case 'tanam': { const T = TANAM[A.t]; if (!T.musim.includes(this.musim)) { this.kabar('salahMusim', { t: A.t }); return 0; } if (!this.lelah(.8)) return 0; if (!this.ambil('b_' + A.t, 1)) return 0; S.kebun[k] = { ...(S.kebun[k] || {}), t: A.t, u: 0, u0: 0, s: 0, b: A.sw || this.basah ? 1 : (S.kebun[k] || {}).b || 0, w: A.sw ? 1 : 0 }; this.st('tanam'); return 1; }
       case 'pupuk': if (!this.ambil('kompos', 1)) return 0; S.kebun[k].p = 1; this.st('pupuk'); return 1;
       case 'siram': if (!this.lelah(1.1)) return 0; S.kebun[k].b = 1; this.st('siram'); return 1;
       case 'panen': { const q = S.kebun[k], T = TANAM[q.t]; const n = T.hasil[0] + Math.floor(this.r() * (T.hasil[1] - T.hasil[0] + 1)), rajin = q.s / Math.max(1, q.u0 || q.u), kl = q.p ? (this.r() < .30 + rajin * .25 ? 2 : 1) : this.r() < rajin * .25 ? 1 : 0; if (this.penuh(q.t, kl)) { this.kabar('tasPenuh'); return 0; } if (!this.lelah(.6)) return 0; this.dapat(q.t, n, kl); this.st('panen', n); this.st('panen_' + q.t, n); if (T.lagi) { q.u = T.hari - T.lagi; } else if (q.w) delete S.kebun[k]; else S.kebun[k] = { b: q.b }; return 1; }
@@ -68,6 +70,7 @@ class Kampung {
   beli(id, n, h) { const S = this.S; if (S.uang < h * n) { this.kabar('uangKurang'); return false; } if (this.penuh(id)) { this.kabar('tasPenuh'); return false; } const g = this.beri(id, n); S.uang -= h * g; this.st('belanja', h * g); return g > 0; }
   jual(i, n) { const t = this.S.tas[i]; if (!t || !BARANG[t.i].h) return 0; const h = this.harga(t), g = this.ambilSlot(i, n); this.uangkan(h * g.n); this.st('jual', g.n); this.kabar('jual', { i: g.i, n: g.n, u: h * g.n }); return h * g.n; }
   taruhKotak(i, n) { const t = this.S.tas[i]; if (!t || !BARANG[t.i].h || BARANG[t.i].j === 'aneh' && t.i === 'botol') return 0; const g = this.ambilSlot(i, n), a = this.S.kotak.find(q => q.i === g.i && (q.q || 0) === (g.q || 0)); a ? a.n += g.n : this.S.kotak.push(g); this.st('jual', g.n); return g.n; }
+  ambilKotak(i) { const S = this.S, t = S.kotak[i]; if (!t) return 0; const g = this.beri(t.i, t.n, t.q || 0); t.n -= g; if (!t.n) S.kotak.splice(i, 1); S.st.jual = Math.max(0, (S.st.jual || 0) - g); return g; }
   // ---------------------------------------------------------------- masak
   bisaMasak(id) { const b = RESEP[id].bahan; return Object.keys(b).every(k => this.jumlah(k) >= b[k]); }
   masak(id) { if (!this.bisaMasak(id)) return false; if (this.penuh('m_' + id)) { this.kabar('tasPenuh'); return false; } const b = RESEP[id].bahan; for (const k in b) this.ambil(k, b[k]); this.dapat('m_' + id, 1); this.st('masak'); return true; }
@@ -93,7 +96,7 @@ class Kampung {
   // ---------------------------------------------------------------- pergantian hari
   tidur(pingsan = false) { const S = this.S, R = { hari: S.hari, jual: S.kotak.map(t => ({ ...t, u: this.harga(t) * t.n })), tumbuh: 0, panen: 0, bangun: [], telur: 0, susu: 0, pingsan }; R.uang = R.jual.reduce((a, t) => a + t.u, 0); S.kotak = []; if (pingsan) { R.denda = Math.min(5000, Math.floor(S.uang * .1 / 100) * 100); S.uang -= R.denda; } this.uangkan(R.uang);
     // tanaman
-    for (const k in S.kebun) { const q = S.kebun[k]; if (q.t) { const T = TANAM[q.t]; if (q.b || q.w) { if (q.u < T.hari) { q.u++; q.u0 = (q.u0 || 0) + 1; q.s++; R.tumbuh++; if (q.u >= T.hari) R.panen++; } } q.b = q.w ? 1 : 0; } else { q.b = 0; if (this.r() < .10) { delete S.kebun[k]; if (this.r() < .4) S.puing[k] = 'rumput'; } } }
+    for (const k in S.kebun) { const q = S.kebun[k]; if (q.t) { const T = TANAM[q.t]; if (q.u < T.hari) { q.u0 = (q.u0 || 0) + 1; if (q.b || q.w) { q.u++; q.s++; R.tumbuh++; if (q.u >= T.hari) R.panen++; } else R.kering = (R.kering || 0) + 1; } q.b = q.w ? 1 : 0; } else { q.b = 0; if (this.r() < .10) { delete S.kebun[k]; if (this.r() < .4) S.puing[k] = 'rumput'; } } }
     // ternak makan dulu, lalu memberi
     for (const h of S.hewan) { h.u++; if (S.pakan > 0) { S.pakan--; h.s = Math.min(100, h.s + 2); if (h.u % HEWAN[h.j].tiap === 0 && this.r() < .55 + h.s / 220) { HEWAN[h.j].hasil === 'telur' ? (S.telur++, R.telur++) : (S.susu++, R.susu++); } } else { h.s = Math.max(0, h.s - 12); R.lapar = 1; } }
     // bangunan yang bahannya lengkap dikerjakan semalam
@@ -109,7 +112,7 @@ class Kampung {
   // ---------------------------------------------------------------- surat dan tugas
   suratPagi() { for (const s of typeof SURAT !== 'undefined' ? SURAT : []) if (!this.S.surat.includes(s.id) && s.cek(this)) { this.S.surat.push(s.id); if (s.isi_) for (const [i, n] of s.isi_) (this.S.suratIsi = this.S.suratIsi || {})[s.id] = 1; this.kabar('surat', { id: s.id }); break; } }
   tugasKini() { return TUGAS[this.S.tugas] || null; }
-  cekTugas() { if (this.lagiCek) return; this.lagiCek = true; for (; ;) { const t = this.tugasKini(); if (!t || !t.cek(this)) break; this.S.tugas++; if (t.beri) for (const [i, n] of t.beri) this.beri(i, n); if (t.uang) this.S.uang += t.uang; this.kabar('tugas', { t }); } this.lagiCek = false; }
+  cekTugas() { if (this.lagiCek) return; this.lagiCek = true; for (; ;) { const t = this.tugasKini(); if (!t || !t.cek(this)) break; this.S.tugas++; if (t.beri) for (const [i, n] of t.beri) this.titip(i, n); if (t.uang) this.S.uang += t.uang; this.kabar('tugas', { t }); } this.lagiCek = false; }
   semuaJadi() { return Object.keys(GOTONG).every(k => this.jadi(k)) && this.S.rumah >= 2; }
   // ---------------------------------------------------------------- simpanan
   simpan() { try { localStorage.setItem(KUNCI_SIMPAN, JSON.stringify(this.S)); return true; } catch (e) { return false; } } static muat() { try { const S = JSON.parse(localStorage.getItem(KUNCI_SIMPAN) || 'null'); if (!S || !S.v || !S.hari) return null; for (const k of ['dalam', 'halaman']) if (Array.isArray(S[k])) S[k] = S[k].filter(h => h && PERABOT[h.n]); if (Array.isArray(S.tas)) S.tas = S.tas.filter(t => t && BARANG[t.i] && t.n > 0); const D = Kampung.bawaan || {}; return new Kampung({ ...D, ...S }); } catch (e) { return null; } }

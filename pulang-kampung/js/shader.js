@@ -66,7 +66,7 @@ const F_DUNIA = INTI + NAUNG + `
 in vec3 P,N,C,L; in vec2 U; in float A,K; in vec2 G; flat in int m; flat in float X; out vec4 o; uniform sampler2D uPapan,uDaun; uniform vec3 uDn; uniform float uDalam;
 vec3 tonjol(vec3 n,float h,float k){ vec3 dx=dFdx(P),dy=dFdy(P),r1=cross(dy,n),r2=cross(n,dx); float d=dot(dx,r1); vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2); return normalize(abs(d)*n-k*g+n*1e-9); }
 void main(){ vec3 n=normalize(N),E=normalize(uMata-P); float J=length(uMata-P),dk=smoothstep(36.,10.,J); vec3 c=lin(C),em=vec3(0.); float ao=A,kas=.7,kl=0.,tb=0.; vec2 id=floor(U),q=fract(U);
-  if(X<0.){ float g=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); if(g<-X) discard; }
+  if(X<0.){ float g=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); if(g<-X*smoothstep(uPst.y+.50,uPst.y+.86,P.y)) discard; } // yang menghalangi kamera dihilangkan dari atas mata kaki
   if(m==8){ vec4 t=texture(uDaun,U); if(t.a<.42) discard; if(dot(n,E)<0.&&K<.5) n=normalize(n+E*.6); float v=t.r; c*=mix(.62,1.30,v)*uDn*mix(.86,1.16,G.y); c=mix(c,c*vec3(1.25,1.12,.62),smoothstep(.75,1.,G.y)*.5); tb=1.; kas=.6; kl=.10; ao*=.35+.65*A; }
   else if(m==2){ vec2 g=vec2(U.x+.5*mod(id.y,2.),U.y); float gl=pow(abs(sin(g.x*3.14159)),.55); float aa=smoothstep(.9,.25,fwidth(U.x)+fwidth(U.y)); if(J<40.) n=tonjol(n,(gl*.055-fract(U.y)*.05)*aa,1.); c*=1.+aa*(-.34*smoothstep(.80,1.,fract(U.y))+.30*(ac(floor(vec2(g.x,U.y)))-.5)); c=mix(c,c*vec3(.55,.75,.45),smoothstep(.6,.85,bn(P.xz*1.1+P.y))*.45); kas=.62; kl=.16; }
   else if(m==3){ em=c*uLampu*2.6*(1.+K); c*=.55; kas=.3; kl=.3; }
