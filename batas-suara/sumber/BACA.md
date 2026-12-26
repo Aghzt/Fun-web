@@ -35,6 +35,11 @@ node otomatis.js                 # lepas landas dan mendarat otomatis, darat dan
 node taksi_uji.js                # jalan dari apron ke landasan
 node tempur.js duel|sam|serang   # AI lawan AI, rudal darat, serangan darat dan laut
 node misi_uji.js [id misi]       # semua misi dimainkan pilot komputer di kursi pemain. R=1 mencetak radio dan kejadian, B=7 mengganti benih acak
+node acak_uji.js 1               # pemain ngawur di semua misi, mencari galat dan angka rusak
+node angin_uji.js                # lepas landas dengan angin samping
+node angin_mendarat_uji.js       # mendarat otomatis dengan angin samping, darat dan dek
+node putar_uji.js                # mendarat, isi ulang, putar balik, berangkat lagi di tiap pangkalan
+node manual_uji.js 8             # pemain tiruan yang tangannya goyang mendarat di mode Arahkan
 node kena_uji.js 20 taring       # peluang kena rudal menurut jarak, arah, dan kemahiran sasaran
 node kapal_uji.js                # rudal anti kapal terhadap kapal diam dan bergerak
 ```
@@ -46,6 +51,8 @@ node main_uji.js pc|hp|monyet    # papan ketik, sentuhan, pencet acak
 node misi_buka.js 0 16           # buka semua pelajaran dan misi di browser
 node layar_uji.js 844 390        # semua layar menu
 node suara_uji.js                # keras suara tiap keadaan
+node darat_uji.js fajar|dek      # mendarat lewat putaran utama game
+node susul_uji.js susul|ganti|buruk|muat|empat   # main bareng: pemain telat, ganti pesawat, jaringan jelek, keluar saat memuat, empat pemain
 node bareng_uji.js duel 2        # dua browser atau lebih lewat perantara lokal (balap-senja/sumber/uji/perantara.js)
 ```
 

@@ -162,7 +162,8 @@ Empat belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat den
   - Lepas landas dari landasan, dari apron (bisa jalan sendiri), atau dari ketapel kapal induk. Mendarat pakai garis luncur, bola lampu, dan kawat penahan.
   - Rudal panas dan radar, rudal darat, pemburu radar, anti kapal, bom biasa dan laser, roket, meriam, flare, radar, peringatan radar, rudal darat ke udara,
     meriam antiudara, wingman yang bisa diperintah, otopilot, percepatan waktu.
-  - Kampanye 12 misi, sekolah pilot 5 pelajaran, duel cepat, perang bebas, dan main bareng sampai 8 orang (duel, dua tim, perang bersama).
+  - Kampanye 12 misi, sekolah pilot 5 pelajaran, duel cepat, perang bebas, dan main bareng sampai 8 orang (duel, dua tim, perang bersama). Teman bisa menyusul di tengah pertandingan.
+  - Waktu roda turun, lingkaran bidik mengatur arah gerak pesawat (bukan arah hidung) dan gas dijaga sendiri, jadi mendarat manual masuk akal di HP. Ada radar kecil di semua kamera.
   - Mesin gambar WebGL2 sendiri: tanah bertingkat detail (CDLOD), langit dari hamburan cahaya atmosfer, laut, awan bercahaya enam arah, bayangan, PBR, kokpit 3D.
   - File: `js/terbang.js` (fisika), `js/dunia.js` (sensor, senjata, kerusakan, dek), `js/pilot.js` (AI dan otopilot), `js/misi.js`, `js/jaring.js` (main bareng, memakai
     `balap-senja/js/sambung.js`), `js/gambar.js`, `bumi.js`, `model.js`, `adegan.js`, `lukis.js`, `hud.js`, `papan.js` (menu), `main.js`. Pembuat aset dan uji ada di `sumber/`, lihat `sumber/BACA.md`.
