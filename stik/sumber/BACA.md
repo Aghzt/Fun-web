@@ -32,11 +32,13 @@ node uji/layar_uji.js                # semua tata letak di tujuh ukuran layar HP
 node uji/jalur_uji.js                # server utama mati di salah satu atau kedua sisi, semua mati (perlu papan MQTT lokal di :9300)
 node uji/laptop_uji.js               # laptop tanpa mouse, HP mode desktop, iPad, halaman stik dibuka di laptop
 node uji/kamera_uji.js               # pindai QR di dalam halaman, izin kamera membuka alamat lokal, layar "jalurnya tertutup"
-node uji/penerus_uji.js              # semua data lewat server penerus (TURN), bawaannya node-turn lokal
+node uji/penerus_uji.js              # semua data lewat server penerus (TURN), bawaannya coturn lokal
 node uji/cek_uji.js                  # halaman cek.html: penerus hidup, sandi salah, server mati
 node uji/penuh_uji.js                # empat HP, HP kelima ditolak, tempat kosong dipakai lagi
 node uji/semua_uji.js warung igd     # halaman terbuka tanpa galat dan HP menyusul
 ```
+
+Penerus lokal: `turnserver -n -L 127.0.0.1 -E 127.0.0.1 -p 3478 -a -u uji:uji -r uji --allow-loopback-peers --no-tls --no-dtls` (paket `coturn`). Jangan pakai `node-turn` dari npm: putus sendiri sesudah sekitar 40 detik.
 
 `LUAR=1` memakai perantara internet yang asli, `AKAR=https://aghzt.github.io/Fun-web/` menguji situs yang sudah terbit.
 
