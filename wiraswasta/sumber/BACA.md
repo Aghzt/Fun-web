@@ -1,0 +1,24 @@
+# Wiraswasta: cara membuat ulang
+
+Shader dasar, alat bentuk, dan pose dipinjam dari `../pulang-kampung/js/{shader,jala,gerak3}.js`. Kerangka, wajah, dan model 19 tokoh dari `../tarung/`. Potret warga dari `../pulang-kampung/aset/`. Kalau berkas itu berubah, jalankan lagi uji di bawah.
+
+## Isi `js/`
+- `peta.js` jalan, blok, bahan tanah, letak bangunan, pencari jalan, jalur kendaraan. `kota.js` semua bangunan dan benda jalan. `shader.js` aspal, trotoar, etalase berisi ruangan. `gambar.js` penggambar WebGL2. `dunia.js` isi kota.
+- `toko3d.js` ruang dalam dan rak. `toko.js` pembeli, antrean, kasir. `kerja.js` kerja sampingan dan memancing. `laku.js` gerak, motor, lalu lintas, warga, kamera.
+- `data.js` isi cerita dan harga. `aturan.js` hitungan (tanpa DOM). `cerita.js` tempat yang bisa disentuh, obrolan, pembuka, wisuda. `ui.js` dan `hp.js` antarmuka.
+- `barang.js` hasil salinan barang Kasir Senja: `python3 salin-barang.py`. Jangan diubah tangan.
+
+## Model dan gambar
+- `CEP=.8 TRI=.5 python tokoh.py bapak|ibu|gita` dan versi ringan `CEP=.5 TRI=.16 AKH=_r python tokoh.py ...`, lalu `KERJA=/folder/sementara python kemas.py tokoh`.
+- `python kendaraan.py i/n` lalu `KERJA=... python kemas.py benda`. Benda pinjaman ditulis di `pinjam.txt`.
+- `node potret.js` potret tokoh. `node sampul.js` gambar kartu dan gambar bagikan. `lihat.html` halaman untuk memotret sudut kota.
+
+## Musik dan suara
+- `python suara/lagu.py judul pagi siang sore malam toko kerja cerita tamat`. Tempo dan jumlah birama di tabel `LAGU` (`js/suara.js`) harus sama.
+- `python suara/bunyi.py efek s-kota`. Suara hujan, malam, dan air sama dengan Pulang Kampung.
+
+## Uji
+Jalankan server di folder induk repo, alamatnya `http://127.0.0.1:8765/Fun-web/`.
+- `node uji-aturan.js` hitungan dan bot di Node untuk menyeimbangkan harga (`L=.5` menampilkan hari demi hari).
+- `node uji-main.js 412 808 1` bot memainkan seluruh cerita di browser dari judul sampai wisuda. Angka terakhir bibit acak.
+- `node uji-monyet.js 1 70 simpanan.json` menekan apa saja secara acak, lalu memastikan pemain tidak terkunci.

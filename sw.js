@@ -1,10 +1,10 @@
 // Service worker Fun Web: halaman utama dan Pulau Langit disimpan sejak awal, game lain tersimpan sesudah dibuka.
 // Naikkan nomor versi setiap kali daftar file di bawah berubah.
-const CACHE = 'fun-web-v23';
+const CACHE = 'fun-web-v24';
 const ASSETS = [
   './', './manifest.webmanifest', './stik/js/alat.js', './stik/js/laptop.js', './stik/js/game/utama.js',
-  ...['pulau', 'kasir', 'batas-suara', 'pulang', 'balap', 'meja', 'raga', 'tarung', 'warung', 'drone', 'layar', 'imun', 'benteng', 'igd', 'kos'].map(n => `./seni/${n}.webp`), './seni/ikon-192.png', './tubuh/logo.svg',
-  ...['unbounded', 'atkinson-next', 'pixelify-sans-400', 'pixelify-sans-700', 'literata', 'antonio', 'big-shoulders', 'kalam-400', 'bowlby-one', 'shrikhand', 'protest-strike', 'federo', 'b612-700', 'saira-800', 'dela-gothic'].map(n => `./fonts/${n}.woff2`),
+  ...['pulau', 'wiraswasta', 'kasir', 'batas-suara', 'pulang', 'balap', 'meja', 'raga', 'tarung', 'warung', 'drone', 'layar', 'imun', 'benteng', 'igd', 'kos'].map(n => `./seni/${n}.webp`), './seni/ikon-192.png', './tubuh/logo.svg',
+  ...['unbounded', 'atkinson-next', 'pixelify-sans-400', 'pixelify-sans-700', 'literata', 'antonio', 'big-shoulders', 'kalam-400', 'bowlby-one', 'shrikhand', 'protest-strike', 'federo', 'b612-700', 'saira-800', 'dela-gothic', 'bungee'].map(n => `./fonts/${n}.woff2`),
   './pulau-langit/', './pulau-langit/manifest.webmanifest', './pulau-langit/icons/icon-192.png',
   ...['gambar', 'sprite-rpg', 'sprite-warga', 'sprite-liar', 'suara', 'kota', 'dunia', 'rpg', 'jiwa', 'warga', 'main'].map(n => `./pulau-langit/js/${n}.js`),
 ];

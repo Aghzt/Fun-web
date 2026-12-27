@@ -1,6 +1,6 @@
 # Fun Web
 
-Lima belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTML + JavaScript biasa (tanpa install apa pun).
+Enam belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat dengan HTML + JavaScript biasa (tanpa install apa pun).
 
 ## Isi sekarang
 
@@ -8,6 +8,12 @@ Lima belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat deng
   - Kemajuan tiap game (level, malam, akhir cerita) dibaca langsung dari simpanan game itu di browser.
   - Menambah game: buat potretnya di `seni/`, salin satu blok `<a class="dunia">`, lalu tambah satu baris di `MAJU`.
   - `sw.js` menyimpan halaman utama dan Pulau Langit sejak awal. Game lain tersimpan sesudah dibuka, jadi bisa dimainkan tanpa internet.
+- `wiraswasta/`: game **Wiraswasta**, hidup sebagai pemilik minimarket kecil di Kota Senja (https://aghzt.github.io/Fun-web/wiraswasta/).
+  - Kota 3D 144 x 128 meter dengan kamera ala Pulang Kampung: ruko, kompleks, taman, pasar grosir, empang, sungai, lalu lintas yang patuh lampu merah, siang dan malam, hujan.
+  - Toko empat tahap. Pembeli berkeliling rak, antre, lalu dilayani: ketuk barang untuk memindai, pilih kembalian yang benar. Bisa kulakan lewat HP, atur harga, dan menerima karyawan.
+  - Enam kerja sampingan (angkat karung, laundry, potong rumput, antar paket, jaga parkir, cuci motor) dan memancing 11 macam tangkapan.
+  - Cerita 25 hari: Gita kuliah arsitektur di kota lain dan mengirim pesan. Delapan semester harus dibayar, rancangannya dipakai untuk merenovasi toko, dan ceritanya berakhir di hari wisuda. Terlambat membayar tidak membuat kalah.
+  - 12 tetangga dengan jadwal, permintaan, dan hadiah persahabatan. Kemajuan tersimpan otomatis. Cara membuat ulang ada di `wiraswasta/sumber/BACA.md`.
 - `kasir/`: game **Kasir Senja**, jadi kasir minimarket Toko Lentera (https://aghzt.github.io/Fun-web/kasir/).
   - Seret barang lewat kaca pemindai lalu lepas di kantong, dalam satu gerakan. Yang berat dulu, yang gampang remuk terakhir.
   - Buah ditimbang dan dipilih gambarnya, kopi diisi sampai garis, bakpao diambil dari pengukus.
@@ -55,7 +61,7 @@ Lima belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat deng
   `js/rpg.js` (pertarungan & cerita), `js/sprite-liar.js` (sprite pulau liar & penjaga), `js/jiwa.js` (Cermin Jiwa & AI penjaga),
   `js/warga.js` (warga, toko, misi sampingan), `js/main.js` (layar, input, gambar).
 - `fonts/` — huruf pixel Pixelify Sans (lisensi OFL, lihat `fonts/OFL-pixelify-sans.txt`).
-  Unbounded dan Atkinson Hyperlegible Next dipakai di `tubuh/`, Big Shoulders, IBM Plex Sans Condensed, dan Kalam di `igd/`, Londrina Solid dan Karla di `pulang-kampung/`, Protest Strike di `tarung/` dan `balap-senja/`, Federo, Alegreya, Alegreya Sans, dan Patrick Hand di `manusia-kaca/`, B612 dan Kalam di `meja-operasi/`, Antonio, Literata, Patrick Hand, dan Special Elite (Apache 2.0) di `kos/`, Bowlby One, Barlow Semi Condensed (juga di `balap-senja/`), dan VT323 di `drone/`, serta Shrikhand di `warung/` (selebihnya OFL, lihat `fonts/OFL-*.txt`).
+  Unbounded dan Atkinson Hyperlegible Next dipakai di `tubuh/`, Bungee dan VT323 di `wiraswasta/`, Big Shoulders, IBM Plex Sans Condensed, dan Kalam di `igd/`, Londrina Solid dan Karla di `pulang-kampung/`, Protest Strike di `tarung/` dan `balap-senja/`, Federo, Alegreya, Alegreya Sans, dan Patrick Hand di `manusia-kaca/`, B612 dan Kalam di `meja-operasi/`, Antonio, Literata, Patrick Hand, dan Special Elite (Apache 2.0) di `kos/`, Bowlby One, Barlow Semi Condensed (juga di `balap-senja/`), dan VT323 di `drone/`, serta Shrikhand di `warung/` (selebihnya OFL, lihat `fonts/OFL-*.txt`).
 
 - `style-preview.html` — perbandingan 6 gaya art dengan peta kota yang sama:
   1. Isometrik Cozy

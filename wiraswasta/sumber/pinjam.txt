@@ -1,0 +1,4 @@
+a_pancing a_palu f_mujair f_nila f_gabus f_gurame f_mas f_lele f_belut f_arwana f_bulan f_udang f_wader sandal i_botol
+r_ranjang r_kasur r_meja r_kursi r_lemari r_rak r_mejabelajar r_tv r_kipas r_kulkas r_dapur r_sofarotan r_karpet r_monstera r_lidah r_lukisan r_akuarium r_gitar r_cermin r_kursigoyang
+h_bangku h_ayunan h_pot1 h_airmancur h_jemuran h_mejapiknik kotaksurat batu1 batu3 ayam kardus karung kerupuk
+w_miegoreng w_nasigoreng w_mug w_radio w_kaktus w_meja w_bangku w_koin w_kompor w_wajan w_panci angkot gerobak gerobakbakso balon payungpantai jukung i_surat m_eskelapa kopi m_tumpeng

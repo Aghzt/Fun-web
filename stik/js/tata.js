@@ -1,7 +1,7 @@
 'use strict';
 // Tata letak stik tiap game. Tombol: b nomor tombol gamepad, letak dihitung dari tepi (kn kanan, kr kiri, at atas, bw bawah, tg dari tengah), j jari-jari.
 // Ukuran ditulis untuk layar setinggi 390, lalu disesuaikan. `lama` artinya boleh ditahan, `sedang` artinya hanya sekali tekan.
-const HURUF_G = { bowlby: ['Bowlby', 'bowlby-one', 400], protest: ['Protest', 'protest-strike', 400], saira: ['Saira', 'saira-800', 800], kos: ['Elite', 'special-elite', 400], literata: ['Literata', 'literata', 600], londrina: ['Londrina', 'londrina-solid-900', 900], pixel: ['Pixelify', 'pixelify-sans-700', 700], unbounded: ['Unbounded', 'unbounded', 800] };
+const HURUF_G = { bowlby: ['Bowlby', 'bowlby-one', 400], protest: ['Protest', 'protest-strike', 400], saira: ['Saira', 'saira-800', 800], kos: ['Elite', 'special-elite', 400], literata: ['Literata', 'literata', 600], londrina: ['Londrina', 'londrina-solid-900', 900], pixel: ['Pixelify', 'pixelify-sans-700', 700], unbounded: ['Unbounded', 'unbounded', 800], bungee: ['Bungee', 'bungee', 400] };
 const TATA = {
   utama: { n: 'Fun Web', huruf: 'unbounded', w: ['#2566a8', '#1c528a', '#ffffff', '#ffd21f', '#1c143a'], alas: 1 },
   drone: { n: 'Drone Nekat', huruf: 'bowlby', w: ['#3b4a2a', '#2f3b21', '#f3ecd2', '#f6c12d', '#20291a'], tuas: [{ ax: [0, 1], z: [0, .16, .40, 1], n: 'GAS DAN PUTAR', gas: 1 }, { ax: [2, 3], z: [.60, .16, 1, 1], n: 'MAJU DAN GESER' }],
@@ -18,6 +18,8 @@ const TATA = {
     tombol: [{ b: 0, n: 'Layar naik', kn: 82, bw: 200, j: 54, u: 1 }, { b: 1, n: 'Layar turun', kn: 82, bw: 78, j: 54 }, { b: 2, n: 'Berhenti', kn: 206, bw: 76, j: 42, g: 1 }], atas: [{ b: 3, n: 'Peta' }], jeda: 0 },
   pulang: { n: 'Pulang Kampung', huruf: 'londrina', w: ['#2c6b4c', '#23573d', '#fffaf0', '#ffc83d', '#17352a'], tuas: [{ ax: [0, 1], z: [0, .16, .46, 1], n: 'JALAN' }],
     tombol: [{ b: 0, n: 'KERJAKAN', kn: 96, bw: 104, j: 74, u: 1 }, { b: 2, n: 'TAS', kn: 226, bw: 82, j: 46 }, { b: 4, n: 'PUTAR KIRI', kn: 236, bw: 196, j: 36, g: 1 }, { b: 5, n: 'PUTAR KANAN', kn: 146, bw: 226, j: 36, g: 1 }], atas: [{ b: 3, n: 'Peta' }, { b: 1, n: 'Catatan' }] },
+  wira: { n: 'Wiraswasta', huruf: 'bungee', w: ['#1f3c88', '#1a3376', '#fbf6e9', '#ffd23f', '#16224a'], tuas: [{ ax: [0, 1], z: [0, .16, .46, 1], n: 'JALAN' }],
+    tombol: [{ b: 0, n: 'AKSI', kn: 96, bw: 104, j: 74, u: 1 }, { b: 2, n: 'HP', kn: 226, bw: 82, j: 46 }, { b: 4, n: 'KIRI', kn: 236, bw: 196, j: 40, g: 1 }, { b: 5, n: 'KANAN', kn: 146, bw: 226, j: 40, g: 1 }], atas: [{ b: 3, n: 'Peta' }] },
   pulau: { n: 'Pulau Langit', huruf: 'pixel', w: ['#4a3492', '#3b2979', '#ffffff', '#7ff5ff', '#1c1238'], tuas: [{ ax: [0, 1], z: [0, .16, .42, 1], n: 'JALAN' }],
     tombol: [{ b: 0, n: 'SERANG', kn: 84, bw: 88, j: 62, u: 1 }, { b: 1, n: 'BICARA', kn: 62, bw: 208, j: 42 }, { b: 3, n: 'MELESAT', kn: 198, bw: 62, j: 42 }, { b: 2, n: 'ANGIN', kn: 160, bw: 172, j: 40, m: 1 }, { b: 4, n: 'BINTANG', kn: 254, bw: 150, j: 40, m: 1 }, { b: 5, n: 'RAMUAN', kn: 290, bw: 58, j: 36 }, { b: 6, n: 'JIWA 1', kn: 226, bw: 238, j: 34, m: 1 }, { b: 7, n: 'JIWA 2', kn: 310, bw: 222, j: 34, m: 1 }], atas: [{ b: 8, n: 'Status' }] },
 };
