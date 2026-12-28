@@ -8,7 +8,7 @@ Enam belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat deng
   - Kemajuan tiap game (level, malam, akhir cerita) dibaca langsung dari simpanan game itu di browser.
   - Menambah game: buat potretnya di `seni/`, salin satu blok `<a class="dunia">`, lalu tambah satu baris di `MAJU`.
   - `sw.js` menyimpan halaman utama dan Pulau Langit sejak awal. Game lain tersimpan sesudah dibuka, jadi bisa dimainkan tanpa internet.
-- `wiraswasta/`: game **Wiraswasta**, hidup sebagai pemilik minimarket kecil di Kota Senja (https://aghzt.github.io/Fun-web/wiraswasta/).
+- `wiraswasta/`: game **Wiraswasta**, hidup sebagai pemilik minimarket kecil di Kota Senja (https://aghzt.github.io/Fun-web/wiraswasta/). Kotanya sekitar 400 x 340 meter: pusat kota, stasiun dengan kereta dan palang, kampus, telaga, pantai, pelabuhan, dan pasar malam. Bisa beli motor, ikut ujian SIM, lalu narik ojol; menyewa perahu untuk memancing di laut lepas; dan membuka cabang toko.
   - Kota 3D 144 x 128 meter dengan kamera ala Pulang Kampung: ruko, kompleks, taman, pasar grosir, empang, sungai, lalu lintas yang patuh lampu merah, siang dan malam, hujan.
   - Toko empat tahap. Pembeli berkeliling rak, antre, lalu dilayani: angkat barang satu per satu, lewatkan di kaca pemindai, taruh di kantong, jumlahkan totalnya sendiri, lalu ambil kembalian dari laci uang. Tingkat latihan hitungnya bisa diatur di menu Jeda. Bisa kulakan lewat HP, atur harga, dan menerima karyawan.
   - Enam kerja sampingan (angkat karung, laundry, potong rumput, antar paket, jaga parkir, cuci motor) dan memancing 11 macam tangkapan.

@@ -5,20 +5,24 @@ Shader dasar, alat bentuk, dan pose dipinjam dari `../pulang-kampung/js/{shader,
 ## Isi `js/`
 - `peta.js` jalan, blok, bahan tanah, letak bangunan, pencari jalan, jalur kendaraan. `kota.js` semua bangunan dan benda jalan. `shader.js` aspal, trotoar, etalase berisi ruangan. `gambar.js` penggambar WebGL2. `dunia.js` isi kota.
 - `toko3d.js` ruang dalam dan rak. `toko.js` pembeli, antrean, kasir. `kerja.js` kerja sampingan dan memancing. `laku.js` gerak, motor, lalu lintas, warga, kamera.
+- `peta.js` juga menyimpan daftar jalan (`JALAN`), simpang, rute kendaraan (`Peta.rute`), dan bahan tanah per seperempat meter. `tanah.js` jaring jalan, blok, kerb, pantai, dan air. `kota2.js` bangunan distrik baru. `ramai.js` kereta, bianglala, asap, dan angkot. `peta2.js` peta kecil, rute, dan peta di HP.
+- `ojol.js` motor, ujian SIM, pesanan Ngeng, bensin. `kail.js` memancing di semua air, perahu, lelang, lomba. `wahana.js` mesin capit, pasar malam, bianglala, kerang. `ui2.js` antarmukanya. `data2.js` dan `aturan2.js` isi dan hitungannya (tanpa DOM).
 - `data.js` isi cerita dan harga. `aturan.js` hitungan (tanpa DOM). `cerita.js` tempat yang bisa disentuh, obrolan, pembuka, wisuda. `ui.js` dan `hp.js` antarmuka.
 - `barang.js` hasil salinan barang Kasir Senja: `python3 salin-barang.py`. Jangan diubah tangan.
 
 ## Model dan gambar
 - `CEP=.8 TRI=.5 python tokoh.py bapak|ibu|gita` dan versi ringan `CEP=.5 TRI=.16 AKH=_r python tokoh.py ...`, lalu `KERJA=/folder/sementara python kemas.py tokoh`.
+- `KELUAR=/folder node motor.js` foto motor untuk dealer, lalu ubah ke `aset/m-*.webp`.
 - `python kendaraan.py i/n` lalu `KERJA=... python kemas.py benda`. Benda pinjaman ditulis di `pinjam.txt`.
 - `node potret.js` potret tokoh. `node sampul.js` gambar kartu dan gambar bagikan. `lihat.html` halaman untuk memotret sudut kota.
 
 ## Musik dan suara
-- `python suara/lagu.py judul pagi siang sore malam toko kerja cerita tamat`. Tempo dan jumlah birama di tabel `LAGU` (`js/suara.js`) harus sama.
-- `python suara/bunyi.py efek s-kota`. Suara hujan, malam, dan air sama dengan Pulang Kampung.
+- `python suara/lagu.py judul pagi siang sore malam toko kerja cerita tamat ngeng pantai pasar`. Tempo dan jumlah birama di tabel `LAGU` (`js/suara.js`) harus sama.
+- `python suara/bunyi.py efek s-kota`. Suara hujan, malam, air, dan laut sama dengan Pulang Kampung.
 
 ## Uji
 Jalankan server di folder induk repo, alamatnya `http://127.0.0.1:8765/Fun-web/`.
 - `node uji-aturan.js` hitungan dan bot di Node untuk menyeimbangkan harga (`L=.5` menampilkan hari demi hari).
 - `node uji-main.js 412 808 1` bot memainkan seluruh cerita di browser dari judul sampai wisuda. Angka terakhir bibit acak.
+- `node uji-kota.js 412 808 3 5` bot kota besar: ujian SIM, beli motor, narik ojol, bensin, perahu, lelang, capit, pasar malam, cabang. Angka terakhir jumlah pesanan.
 - `node uji-monyet.js 1 70 simpanan.json` menekan apa saja secara acak, lalu memastikan pemain tidak terkunci.

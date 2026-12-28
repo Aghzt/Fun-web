@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <title>Wiraswasta</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="description" content="Buka minimarket kecil di pojok kota, kerja sampingan, kenal tetangga, dan kirim uang kuliah untuk anakmu yang jauh.">
+<meta name="description" content="Buka minimarket kecil di kota yang luas, narik ojol, melaut, main di pasar malam, dan kirim uang kuliah untuk anakmu yang jauh.">
 <meta name="theme-color" content="#1f3c88">
 <meta property="og:title" content="Wiraswasta"><meta property="og:description" content="Satu toko kecil di pojok Kota Senja, satu motor tua, dan satu anak yang harus jadi sarjana."><meta property="og:image" content="https://aghzt.github.io/Fun-web/wiraswasta/bagikan.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="../fonts/bungee.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="gaya.css?v=3">
+<link rel="preload" href="../fonts/bungee.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="gaya.css?v=4">
 </head>
 <body class="judul">
 <canvas id="kv"></canvas>
@@ -16,10 +16,12 @@
   <button id="slip" aria-label="Catatan hari ini"><span class="jam" id="jamT">06.30</span><span class="hari" id="hariT"></span><span id="bintang" aria-label="Reputasi"></span><span id="tenaga" role="meter" aria-label="Tenaga"><i></i><b></b></span></button>
   <button id="misiH" hidden></button>
   <div id="kananA"><span id="uangH" aria-label="Uang"></span><button id="jedaB" class="bundar" aria-label="Jeda"></button></div>
+  <canvas id="mini" hidden></canvas>
   <div id="arah" hidden><i><svg viewBox="0 0 24 24"><path d="M12 2.500 20 20.500 12 16 4 20.500z"/></svg></i><b></b></div>
 </div>
 <button id="tokoU" hidden></button>
 <div id="kendali" hidden><button id="hpB" class="bundar" aria-label="Buka HP"><em hidden></em></button><button id="aksi"><b></b><small></small></button></div>
+<div id="ojolU" hidden></div><div id="meterU" hidden></div><div id="obrO" hidden role="status"></div><div id="tawarO" hidden></div><div id="strukO" hidden role="status"></div><div id="bensinU" hidden></div><div id="kilat"></div>
 <div id="joy" aria-hidden="true"><i></i></div>
 <div id="kabar" role="status" aria-live="polite"></div><div id="seru" hidden></div>
 <div id="dialog" hidden><img id="dFoto" alt=""><b id="dNama"></b><p id="dTeks"></p><div id="dPilih"></div><i id="dLanjut"></i></div>
@@ -37,25 +39,35 @@
 <script src="../tarung/js/gerak.js?v=5"></script>
 <script src="../tarung/js/gerak2.js?v=5"></script>
 <script src="../pulang-kampung/js/shader.js?v=3"></script>
-<script src="js/peta.js?v=3"></script>
-<script src="js/shader.js?v=3"></script>
+<script src="js/peta.js?v=4"></script>
+<script src="js/shader.js?v=4"></script>
 <script src="../pulang-kampung/js/jala.js?v=3"></script>
-<script src="js/barang.js?v=3"></script>
-<script src="js/data.js?v=3"></script>
-<script src="js/aturan.js?v=3"></script>
-<script src="js/kota.js?v=3"></script>
-<script src="js/toko3d.js?v=3"></script>
-<script src="js/gambar.js?v=3"></script>
-<script src="js/dunia.js?v=3"></script>
+<script src="js/barang.js?v=4"></script>
+<script src="js/data.js?v=4"></script>
+<script src="js/data2.js?v=1"></script>
+<script src="js/aturan.js?v=4"></script>
+<script src="js/aturan2.js?v=1"></script>
+<script src="js/kota.js?v=4"></script>
+<script src="js/kota2.js?v=1"></script>
+<script src="js/toko3d.js?v=4"></script>
+<script src="js/gambar.js?v=4"></script>
+<script src="js/tanah.js?v=1"></script>
+<script src="js/dunia.js?v=4"></script>
 <script src="../pulang-kampung/js/gerak3.js?v=3"></script>
-<script src="js/suara.js?v=3"></script>
-<script src="js/laku.js?v=3"></script>
-<script src="js/toko.js?v=3"></script>
-<script src="js/kerja.js?v=3"></script>
-<script src="js/cerita.js?v=3"></script>
-<script src="js/ui.js?v=3"></script>
-<script src="js/hp.js?v=3"></script>
-<script src="js/main.js?v=3"></script>
+<script src="js/suara.js?v=4"></script>
+<script src="js/laku.js?v=4"></script>
+<script src="js/ramai.js?v=1"></script>
+<script src="js/toko.js?v=4"></script>
+<script src="js/kerja.js?v=4"></script>
+<script src="js/ojol.js?v=1"></script>
+<script src="js/kail.js?v=1"></script>
+<script src="js/wahana.js?v=1"></script>
+<script src="js/cerita.js?v=4"></script>
+<script src="js/ui.js?v=4"></script>
+<script src="js/hp.js?v=4"></script>
+<script src="js/peta2.js?v=1"></script>
+<script src="js/ui2.js?v=1"></script>
+<script src="js/main.js?v=4"></script>
 <script>awal();</script>
 <script src="../stik/js/laptop.js?v=8"></script><script src="../stik/js/game/wira.js?v=2"></script>
 </body>
