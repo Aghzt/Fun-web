@@ -1,7 +1,7 @@
 // Putaran utama Wiraswasta: judul, masukan, waktu, cuaca, dan urutan menggambar tiap bingkai.
 'use strict';
 const sentuhHP = () => matchMedia('(pointer:coarse)').matches || document.body.classList.contains('sentuh');
-const ATUR = Object.assign({ suara: .8, musik: .55, mutu: 'oto', miniatur: 1, getar: 1, hitung: 'penuh' }, (() => { try { return JSON.parse(localStorage.getItem('wiraswasta.atur') || '{}'); } catch (e) { return {}; } })()), simpanAtur = () => { try { localStorage.setItem('wiraswasta.atur', JSON.stringify(ATUR)); } catch (e) { /* penyimpanan penuh atau dimatikan */ } };
+const ATUR = Object.assign({ suara: .8, musik: .55, mutu: 'oto', miniatur: 1, getar: 1, latih: 'kembali' }, (() => { try { return JSON.parse(localStorage.getItem('wiraswasta.atur') || '{}'); } catch (e) { return {}; } })()), simpanAtur = () => { try { localStorage.setItem('wiraswasta.atur', JSON.stringify(ATUR)); } catch (e) { /* penyimpanan penuh atau dimatikan */ } };
 const getar = n => { if (ATUR.getar && navigator.vibrate) try { navigator.vibrate(n); } catch (e) { /* tidak didukung */ } };
 let tl = 0, tFps = 0, nFps = 0, tHud = 0, tSim = 0;
 // ---------------------------------------------------------------- satu bingkai

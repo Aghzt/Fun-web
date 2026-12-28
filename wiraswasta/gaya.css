@@ -201,3 +201,7 @@ body.judul #hud,body.judul #kendali{display:none}
 body.motor #kabar{top:auto;bottom:calc(132px + var(--ab))}
 @media (orientation:landscape){body.motor #kabar{bottom:calc(104px + var(--ab))}}
 .koran{border-top:3px double var(--gelap);border-bottom:3px double var(--gelap);padding:9px 0;margin:4px 0 2px;font-size:14.5px;line-height:1.38}.koran ul{padding-left:18px;margin:6px 0 0}.koran li{margin:4px 0}
+#nota .tot.jln{font-size:27px}
+/* layar rebah yang pendek: semua barang harus terlihat, lebih dari tiga jadi dua kolom */
+@media (orientation:landscape) and (max-height:440px){#nota ol,#nota.hitung ol{max-height:none;flex:none;overflow:visible}#nota.hitung ol.byk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;font-size:16.5px}#nota.hitung ol.byk li{gap:6px;min-width:0}#nota li span:last-child{white-space:nowrap;flex:none}#nota.laci ol{display:none}#nota .tot.jln{font-size:24px;padding-top:4px;margin-top:4px}}
+@media (orientation:landscape) and (max-height:375px){#nota{top:calc(54px + var(--at));max-height:calc(100dvh - 56px);padding-top:3px;padding-bottom:5px}#nota .plh button,#nota .angkaP button{min-height:30px;padding:0 4px}#nota .laciP button{min-height:41px}#nota .laciP .lbr{height:23px}#nota .laciP .koin{height:24px}#nota .besar{padding:7px 8px 6px;margin-top:4px}#nota .ket{min-height:0}}
