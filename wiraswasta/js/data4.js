@@ -3,7 +3,7 @@
 // berat: bobot hukuman. cr: curiga yang bertambah kalau ada saksi atau gagal
 const GELAP = {
   copet: { n: 'Copet', k: 'Dekati orang lewat dari belakang, tarik dompetnya pelan-pelan.', jam: 'Kapan saja', u: 'Rp10 rb sampai Rp70 rb', berat: 1, cr: 14, w: '#c79a5a' },
-  begal: { n: 'Begal', k: 'Cegat orang yang jalan sendirian. Kamu tidak punya senjata, cuma pisang di balik jaket.', jam: 'Mulai jam 20.00', u: 'Rp60 rb sampai Rp240 rb', berat: 3, cr: 24, w: '#d7452f' },
+  begal: { n: 'Begal', k: 'Cegat orang dari depan. Kamu tidak punya senjata, cuma pisang di balik jaket.', jam: 'Mulai jam 20.00', u: 'Rp60 rb sampai Rp240 rb', berat: 3, cr: 24, w: '#d7452f' },
   kurir: { n: 'Kurir narkoba', k: 'Ambil koper di satu tempat, antar ke tempat lain. Jangan sampai dilihat patroli.', jam: '18.00 sampai 23.00', u: 'Rp170 rb sampai Rp340 rb', berat: 4, cr: 20, w: '#6f3fb0' },
   kebun: { n: 'Kebun ganja', k: 'Enam pot di hutan kecil, di balik Jalan Telaga. Siram tiap hari, panen hari ketiga, jual ke Bang Licin.', jam: 'Kapan saja', u: 'Rp110 rb per pot', berat: 4, cr: 18, w: '#3fae6a' },
   bobol: { n: 'Bobol rumah', k: 'Masuk rumah kosong, ambil sebanyak yang berani. Makin lama di dalam, makin besar risikonya.', jam: 'Mulai jam 20.00', u: 'Rp80 rb sampai Rp600 rb', berat: 3, cr: 22, w: '#2f8fd0' },

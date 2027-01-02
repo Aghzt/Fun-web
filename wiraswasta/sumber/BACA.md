@@ -33,3 +33,5 @@ Jalankan server di folder induk repo, alamatnya `http://127.0.0.1:8765/Fun-web/`
 - `node uji-gelap.js 412 808 1 kenal,copet,begal,kurir,kebun` dan `844 390 2 bobol,palsu,tangkap,sel,tobat` bot Jalan Gelap. Bagian `lari` mengukur seberapa sering pemain lolos dari kejaran.
 - `node potret2.js` membuat foto petugas dan Bang Licin (tokoh yang sama ditambah topi).
 - `node uji-monyet.js 1 70 simpanan.json` menekan apa saja secara acak, lalu memastikan pemain tidak terkunci.
+
+Tambahan untuk jalan gelap: `CARI='^gelap' node uji-aneh.js 1` hanya mengganggu kejadian jalan gelap, dan `CURIGA=70 node uji-gelap.js 412 808 1 lari` mengukur peluang lolos pada tingkat curiga tertentu. Bagian `antar` mengukur seberapa sering kurir ketahuan, `aplikasi` membuka semua aplikasi HP dalam berbagai keadaan.
