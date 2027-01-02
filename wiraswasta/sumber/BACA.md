@@ -29,4 +29,5 @@ Jalankan server di folder induk repo, alamatnya `http://127.0.0.1:8765/Fun-web/`
 - `node uji-main.js 412 808 1` bot memainkan seluruh cerita di browser dari judul sampai wisuda. Angka terakhir bibit acak.
 - `node uji-kota.js 412 808 3 5` bot kota besar: ujian SIM, beli motor, narik ojol, bensin, perahu, lelang, capit, pasar malam, cabang. Angka terakhir jumlah pesanan.
 - `node uji-hari.js 412 808 5 kejutan,tema,kisah,istimewa` bot semua kejutan, hari bertema, permainan kecil, kisah, dan pembeli istimewa.
+- `node uji-aneh.js 1 1/2` lalu `1 2/2` mengganggu tiap kejutan, permainan kecil, kegiatan tema, dan pembeli istimewa dengan jeda, pingsan, larut malam, putar layar, muat ulang, dan tombol Berhenti (180 kasus).
 - `node uji-monyet.js 1 70 simpanan.json` menekan apa saja secara acak, lalu memastikan pemain tidak terkunci.
