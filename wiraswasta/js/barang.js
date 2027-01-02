@@ -177,8 +177,8 @@ const pasangBarang = J => { for (const id in BARANG) { const q = BARANG[id], l =
 const UANG = [
   { n: 100000, t: '100', w: ['#e2574c', '#f6b7a0', '#7d1f2a'], g: 'matahari' }, { n: 50000, t: '50', w: ['#3f7fd0', '#a9d0f2', '#17396e'], g: 'perahu' }, { n: 20000, t: '20', w: ['#45a266', '#bfe5b4', '#175033'], g: 'daun' },
   { n: 10000, t: '10', w: ['#8a5cc4', '#d8c0f0', '#3f2272'], g: 'bulan' }, { n: 5000, t: '5', w: ['#d08a3a', '#f3d8a4', '#6d3c10'], g: 'kucing' }, { n: 2000, t: '2', w: ['#7f8c98', '#d6dde2', '#333d48'], g: 'awan' }, { n: 1000, t: '1000', koin: 1 }, { n: 500, t: '500', koin: 1 }];
-function gambarUang(i) {
-  const q = UANG[i], c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'), A = Label.alat(g);
+function gambarUang(i, ubah) {
+  const q = ubah ? { ...UANG[i], ...ubah } : UANG[i], c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'), A = Label.alat(g);
   if (q.koin) { const [a, b, d] = i === 6 ? ['#c9ccd2', '#e9ebef', '#6b7079'] : ['#e0b048', '#f3d384', '#7d5a14']; g.save(); g.scale(2, 1); A.bulat(128, 128, 126, a); A.bulat(128, 128, 108, null, d, 4); for (let k = 0; k < 40; k++) A.bulat(128 + Math.cos(k * .157) * 117, 128 + Math.sin(k * .157) * 117, 2.6, d); A.tulis(q.t, 128, 132, i === 6 ? 78 : 84, { c: d, w: 176, bay: b }); A.tulis('SENJA', 128, 194, 26, { c: d, w: 120 }); A.bulat(128, 62, 15, d); g.restore(); return c; }
   const [a, b, d] = q.w; A.landai(b, [a, b], 0, 0, 512, 256, 0); g.globalAlpha = .34; for (let k = 0; k < 26; k++) A.jalan([[-20, 20 + k * 10], [130, -30 + k * 12, 256, 30 + k * 9], [390, 90 + k * 7, 540, 10 + k * 11]], null, k % 2 ? d : '#fff', 1.6); g.globalAlpha = 1; A.kotak(9, 9, 494, 238, 10, null, d, 5); A.kotak(18, 18, 476, 220, 6, null, '#fff', 2);
   A.elips(372, 128, 92, 96, '#fffaf0'); g.save(); g.beginPath(); g.ellipse(372, 128, 86, 90, 0, 0, 7); g.clip(); A.landai(b, a, 280, 30, 190, 200); const x = 372, y = 128;
@@ -189,7 +189,7 @@ function gambarUang(i) {
   if (q.g === 'kucing') { A.bulat(x, y + 14, 58, '#ffb35c'); A.jalan([[x - 54, y - 4], [x - 52, y - 62, x - 34, y - 46], [x - 14, y - 36, x - 10, y - 34]], '#ffb35c'); A.jalan([[x + 54, y - 4], [x + 52, y - 62, x + 34, y - 46], [x + 14, y - 36, x + 10, y - 34]], '#ffb35c'); A.muka(x, y + 14, 52, { mata: 'senyum' }); }
   if (q.g === 'awan') { for (const [u, v, r] of [[-34, 14, 28], [2, -6, 38], [38, 14, 28], [0, 22, 30]]) A.bulat(x + u, y + v, r, '#fff'); A.muka(x + 2, y + 6, 38, { mata: 'tidur' }); }
   g.restore(); A.elips(x, y, 0, 0, d); g.beginPath(); g.ellipse(372, 128, 89, 93, 0, 0, 7); g.strokeStyle = d; g.lineWidth = 5; g.stroke();
-  A.tulis(q.t, 36, 100, 118, { rata: 'left', c: '#fff', gs: d, gw: 16, w: 226 }); A.tulis('RIBU', 40, 176, 38, { rata: 'left', c: d, w: 200 }); A.tulis('UANG SENJA', 40, 214, 22, { rata: 'left', c: d, w: 220 }); A.tulis('hanya laku di toko ini', 40, 38, 17, { rata: 'left', c: d, f: 'Isi', tebal: 800, w: 220 }); return c;
+  A.tulis(q.t, 36, 100, 118, { rata: 'left', c: '#fff', gs: d, gw: 16, w: 226 }); A.tulis(q.r || 'RIBU', 40, 176, 38, { rata: 'left', c: d, w: 200 }); A.tulis('UANG SENJA', 40, 214, 22, { rata: 'left', c: d, w: 220 }); A.tulis('hanya laku di toko ini', 40, 38, 17, { rata: 'left', c: d, f: 'Isi', tebal: 800, w: 220 }); return c;
 }
   // salin semua model barang ke jaring kota. b_<id> utuh, b_<id>_r ringan. Bahan diterjemahkan ke bahan kota.
   const PETA = { 2: 28, 3: 28, 8: 27, 9: 27, 10: 28 };

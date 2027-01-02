@@ -9,11 +9,14 @@ Enam belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat deng
   - Menambah game: buat potretnya di `seni/`, salin satu blok `<a class="dunia">`, lalu tambah satu baris di `MAJU`.
   - `sw.js` menyimpan halaman utama dan Pulau Langit sejak awal. Game lain tersimpan sesudah dibuka, jadi bisa dimainkan tanpa internet.
 - `wiraswasta/`: game **Wiraswasta**, hidup sebagai pemilik minimarket kecil di Kota Senja (https://aghzt.github.io/Fun-web/wiraswasta/). Kotanya sekitar 400 x 340 meter: pusat kota, stasiun dengan kereta dan palang, kampus, telaga, pantai, pelabuhan, dan pasar malam. Bisa beli motor, ikut ujian SIM, lalu narik ojol; menyewa perahu untuk memancing di laut lepas; dan membuka cabang toko.
-  - Kota 3D 144 x 128 meter dengan kamera ala Pulang Kampung: ruko, kompleks, taman, pasar grosir, empang, sungai, lalu lintas yang patuh lampu merah, siang dan malam, hujan.
+  - Kota 3D dengan kamera ala Pulang Kampung: ruko, kompleks, taman, pasar grosir, empang, sungai, lalu lintas yang patuh lampu merah, siang dan malam, hujan.
   - Toko empat tahap. Pembeli berkeliling rak, antre, lalu dilayani: angkat barang satu per satu, lewatkan di kaca pemindai, taruh di kantong, lalu hitung sendiri kembaliannya dan ambil dari laci uang. Tingkat latihan hitungnya bisa diatur di menu Jeda. Bisa kulakan lewat HP, atur harga, dan menerima karyawan.
   - Enam kerja sampingan (angkat karung, laundry, potong rumput, antar paket, jaga parkir, cuci motor) dan memancing 11 macam tangkapan.
   - Cerita 25 hari: Gita kuliah arsitektur di kota lain dan mengirim pesan. Delapan semester harus dibayar, rancangannya dipakai untuk merenovasi toko, dan ceritanya berakhir di hari wisuda. Terlambat membayar tidak membuat kalah.
-  - 12 tetangga dengan jadwal, permintaan, dan hadiah persahabatan. Kemajuan tersimpan otomatis. Cara membuat ulang ada di `wiraswasta/sumber/BACA.md`.
+  - Tiap hari berbeda. Ada 16 macam hari: lomba kampung (balap karung, makan kerupuk, tarik tambang), pawai, jalan tergenang, listrik padam, kabut, hari bebas kendaraan, syuting, hujan bintang, dan lainnya. Tiga tantangan baru tiap pagi.
+  - Sepuluh kejutan di jalan (mengejar pencopet, menangkap ayam, layangan putus, tebak gelas, dan lainnya) dan sembilan pembeli istimewa di kasir (menawar, berutang, bayar recehan, lupa nama barang, berpantun, uang mainan palsu).
+  - Naik tingkat berarti memilih satu dari tiga keahlian. Ada toko saingan yang dihitung tiap minggu, 18 bab kisah warga, serta hiasan toko dan topi yang dibeli dengan bintang.
+  - 15 tetangga dengan jadwal, permintaan, dan hadiah persahabatan. Kemajuan tersimpan otomatis. Cara membuat ulang ada di `wiraswasta/sumber/BACA.md`.
 - `kasir/`: game **Kasir Senja**, jadi kasir minimarket Toko Lentera (https://aghzt.github.io/Fun-web/kasir/).
   - Seret barang lewat kaca pemindai lalu lepas di kantong, dalam satu gerakan. Yang berat dulu, yang gampang remuk terakhir.
   - Buah ditimbang dan dipilih gambarnya, kopi diisi sampai garis, bakpao diambil dari pengukus.
