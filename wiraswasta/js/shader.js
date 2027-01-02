@@ -54,3 +54,6 @@ const F_ORANGK = F_ORANG.replace('uniform vec3 uKlT;', 'uniform vec3 uKlT; unifo
 
 // rumput yang belum dipotong bisa lebih tinggi
 const V_RUMPUTK = V_RUMPUT.replace('uGr.z*k*(', 'uGr.z*k*mix(1.,2.7,smoothstep(1.,1.7,t.g))*('); if (V_RUMPUTK === V_RUMPUT) throw new Error('shader rumput berubah');
+
+// penanda lantai tambahan: j 3 sorotan patroli, berbentuk kipas
+const F_TANDA4 = F_TANDA.replace('else { float r=length(q);', 'else if(uTj==3){ float r=length(q), g=abs(atan(q.x,q.y)), m=smoothstep(.70,.62,g)*smoothstep(1.,.965,r); a=m*(.22+.30*smoothstep(.15,1.,r))+m*(smoothstep(.030,.0,abs(r-.965))+smoothstep(.035,.0,abs(g-.645)*r))*.45; } else { float r=length(q);');

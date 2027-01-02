@@ -16,6 +16,7 @@ Enam belas game dalam satu tautan: https://aghzt.github.io/Fun-web/. Dibuat deng
   - Tiap hari berbeda. Ada 16 macam hari: lomba kampung (balap karung, makan kerupuk, tarik tambang), pawai, jalan tergenang, listrik padam, kabut, hari bebas kendaraan, syuting, hujan bintang, dan lainnya. Tiga tantangan baru tiap pagi.
   - Sepuluh kejutan di jalan (mengejar pencopet, menangkap ayam, layangan putus, tebak gelas, dan lainnya) dan sembilan pembeli istimewa di kasir (menawar, berutang, bayar recehan, lupa nama barang, berpantun, uang mainan palsu).
   - Naik tingkat berarti memilih satu dari tiga keahlian. Ada toko saingan yang dihitung tiap minggu, 18 bab kisah warga, serta hiasan toko dan topi yang dibeli dengan bintang.
+  - **Jalan Gelap**: copet, begal pakai pisang, kurir koper, kebun terlarang, bobol rumah, dan barang tiruan. Uangnya panas dan harus dicuci lewat kasir. Patroli punya sorotan di tanah, bisa mengejar jalan kaki atau naik motor, lalu ada sidang, denda, sel beberapa hari, catatan kriminal, koran, dan kabar ke Gita. Bisa menyerahkan diri atau membantu polisi menangkap bandarnya. Semua karangan, dan bisa dihilangkan lewat menu Jeda.
   - 15 tetangga dengan jadwal, permintaan, dan hadiah persahabatan. Kemajuan tersimpan otomatis. Cara membuat ulang ada di `wiraswasta/sumber/BACA.md`.
 - `kasir/`: game **Kasir Senja**, jadi kasir minimarket Toko Lentera (https://aghzt.github.io/Fun-web/kasir/).
   - Seret barang lewat kaca pemindai lalu lepas di kantong, dalam satu gerakan. Yang berat dulu, yang gampang remuk terakhir.

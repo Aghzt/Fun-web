@@ -73,7 +73,7 @@ Object.assign(Mini, {
 function bubarSemua() { if (Mini.a) Mini.usai(null); if (Capit.a) Capit.usai(); if (Malam.a) Malam.usai(); if (Malam.bl) { Malam.bl = 0; Malam.blF = null; Malam.blY = null; G.pose = null; } if (Tema.lari) { Tema.lari = null; G.pelan = 0; G.ngebut = 0; UI.kerja(null); } if (Kejutan.a) Kejutan.bersih(); if (Istimewa.sb) { Istimewa.sb = null; Istimewa.uiSerbu(); G.bus = null; } if (Kail.lm) { Kail.lm = null; UI.kerja(null); } }
 // permainan singkat yang sebaiknya selesai dulu sebelum pemain boleh pingsan
 // paling lama ditunggu 25 detik
-function bolehTidur(dt) { if (!(Mini.a || Malam.bl || Tema.lari || G.kjOb)) { G.seruT = 0; return true; } G.seruT = (G.seruT || 0) + dt; return G.seruT > 25; }
+function bolehTidur(dt) { if (!(Mini.a || Malam.bl || Tema.lari || G.kjOb || Polisi.kj || Gelap.kini)) { G.seruT = 0; return true; } G.seruT = (G.seruT || 0) + dt; return G.seruT > 25; }
 // ---------------------------------------------------------------- hiasan yang dibeli dengan bintang
 const Hias = {
   ada(id) { const P = W.S && W.S.plus; return P && P.hias[id] === 1; },

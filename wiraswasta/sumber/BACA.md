@@ -30,4 +30,6 @@ Jalankan server di folder induk repo, alamatnya `http://127.0.0.1:8765/Fun-web/`
 - `node uji-kota.js 412 808 3 5` bot kota besar: ujian SIM, beli motor, narik ojol, bensin, perahu, lelang, capit, pasar malam, cabang. Angka terakhir jumlah pesanan.
 - `node uji-hari.js 412 808 5 kejutan,tema,kisah,istimewa` bot semua kejutan, hari bertema, permainan kecil, kisah, dan pembeli istimewa.
 - `node uji-aneh.js 1 1/2` lalu `1 2/2` mengganggu tiap kejutan, permainan kecil, kegiatan tema, dan pembeli istimewa dengan jeda, pingsan, larut malam, putar layar, muat ulang, dan tombol Berhenti (180 kasus).
+- `node uji-gelap.js 412 808 1 kenal,copet,begal,kurir,kebun` dan `844 390 2 bobol,palsu,tangkap,sel,tobat` bot Jalan Gelap. Bagian `lari` mengukur seberapa sering pemain lolos dari kejaran.
+- `node potret2.js` membuat foto petugas dan Bang Licin (tokoh yang sama ditambah topi).
 - `node uji-monyet.js 1 70 simpanan.json` menekan apa saja secara acak, lalu memastikan pemain tidak terkunci.
